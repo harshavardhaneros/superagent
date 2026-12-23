@@ -1,0 +1,54 @@
+{
+  "note": "Synthetic fixtures shaped like documented Gemini usage payloads. They are not live API captures.",
+  "interactions_with_modality_details": {
+    "id": "int_fixture_full",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1130,
+      "output_tokens": 1140,
+      "total_tokens": 2280,
+      "thoughts_token_count": 10,
+      "prompt_tokens_details": [
+        { "modality": "TEXT", "token_count": 10 },
+        { "modality": "IMAGE", "token_count": 1120 }
+      ],
+      "candidates_tokens_details": [
+        { "modality": "TEXT", "token_count": 20 },
+        { "modality": "IMAGE", "token_count": 1120 }
+      ]
+    },
+    "usageMetadata": {
+      "promptTokenCount": 1130,
+      "candidatesTokenCount": 1140,
+      "thoughtsTokenCount": 10,
+      "totalTokenCount": 2280,
+      "promptTokensDetails": [
+        { "modality": "TEXT", "tokenCount": 10 },
+        { "modality": "IMAGE", "tokenCount": 1120 }
+      ],
+      "candidatesTokensDetails": [
+        { "modality": "TEXT", "tokenCount": 20 },
+        { "modality": "IMAGE", "tokenCount": 1120 }
+      ]
+    },
+    "steps": []
+  },
+  "interactions_totals_without_modality_split": {
+    "id": "int_fixture_totals_only",
+    "usage": {
+      "input_tokens": 1200,
+      "output_tokens": 1160,
+      "total_tokens": 2360
+    },
+    "steps": []
+  },
+  "response_without_usage": {
+    "id": "int_fixture_no_usage",
+    "steps": [
+      {
+        "type": "model_output",
+        "content": [{ "type": "text", "text": "fixture" }]
+      }
+    ]
+  }
+}

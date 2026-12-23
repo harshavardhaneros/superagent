@@ -1,0 +1,3459 @@
+{
+  "version": "world-handoff-v1",
+  "handoff_id": "928b7763-ce89-4104-8ec5-cc555f73b2a0",
+  "project": "PRJ_1147_CALL",
+  "bible_id": "d578733f-2206-4007-b2a1-8aa3a61be956",
+  "breakdown_id": "63c70dba-7d23-4b26-8dc1-d51546be632c",
+  "bible_rev": 57,
+  "handed_off_at": "2026-12-21T06:39:50.693Z",
+  "by": "guest@eros.local",
+  "sha256": "d5f5cb7b9fb9aa5a7715cfee8375573198dbcc686cb9e98e579e61b08bfd674d",
+  "world": {
+    "version": "world-v1",
+    "project": "PRJ_1147_CALL",
+    "breakdown_id": "63c70dba-7d23-4b26-8dc1-d51546be632c",
+    "characters": [
+      {
+        "code": "ANANYA",
+        "name": "Ananya",
+        "appears": "on_screen",
+        "variant_of": null,
+        "inherits": [],
+        "age": {
+          "value": "34 years old",
+          "source": "script",
+          "quote": {
+            "page": 1,
+            "text": "ANANYA (34)"
+          }
+        },
+        "age_years": 34,
+        "scale_cue": {
+          "value": "Slightly taller than her mother Meera, shorter than an average adult man at the desk or doorway",
+          "source": "inferred",
+          "basis": "Adult woman of about 165 cm in scenes with Meera and Rahul."
+        },
+        "description": {
+          "value": "Lean, alert woman in her mid-thirties with dark shoulder-length hair and a guarded, observant manner",
+          "source": "inferred",
+          "basis": "Role 'Intelligent, independent' crime journalist living alone, age 34."
+        },
+        "features": {
+          "face": {
+            "value": "Oval face, strong straight brows, alert and watchful expression, faint tired lines under the eyes",
+            "source": "inferred",
+            "basis": "Age 34, crime journalist described as intelligent and independent; late-night desk work in SC001 suggests tired eyes."
+          },
+          "skin": {
+            "value": "Warm medium brown skin, natural texture",
+            "source": "inferred",
+            "basis": "Mumbai setting, Indian family (brother Rohan, mother Meera); neutral, non-stereotyped."
+          },
+          "hair": {
+            "value": "Black, shoulder-length, straight with slight wave, usually tied back loosely",
+            "source": "inferred",
+            "basis": "Working journalist, practical independent style; age 34."
+          },
+          "eyes": {
+            "value": "Dark brown, almond-shaped",
+            "source": "inferred",
+            "basis": "Consistent with family and setting; reused for young version."
+          },
+          "build": {
+            "value": "Slim, lean, medium build",
+            "source": "inferred",
+            "basis": "Age 34, active field reporter."
+          },
+          "height": {
+            "value": "About 165 cm",
+            "source": "inferred",
+            "basis": "Average adult height for the setting; no script statement."
+          }
+        },
+        "marks": [],
+        "handedness": {
+          "value": "Right-handed",
+          "source": "inferred",
+          "basis": "Default; no scene hinges on it."
+        },
+        "looks": [
+          {
+            "look_code": "ANANYA_LOOK_01",
+            "era": "PRESENT",
+            "costume_code": null,
+            "story_days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "scenes": [
+              "SC001",
+              "SC002",
+              "SC003",
+              "SC005",
+              "SC006",
+              "SC008",
+              "SC010",
+              "SC011",
+              "SC012"
+            ],
+            "costume": {
+              "value": "Plain dark kurta or simple shirt with jeans, comfortable flat shoes, a light shoulder bag when out",
+              "source": "inferred",
+              "basis": "Present-day working journalist in Mumbai, scenes SC001-SC012 across days 1-5; practical clothing."
+            },
+            "hair_makeup": {
+              "value": "Minimal make-up, kajal, hair loosely tied back; tired look at night",
+              "source": "inferred",
+              "basis": "Independent working journalist; late-night scenes (SC001)."
+            }
+          }
+        ],
+        "voice": {
+          "language": {
+            "value": "Hindi with natural English words (Mumbai urban)",
+            "source": "inferred",
+            "basis": "Mumbai-based journalist; script dialogue is in English as translation."
+          },
+          "accent": {
+            "value": "Mumbai urban Hindi-English, neutral",
+            "source": "inferred",
+            "basis": "Lives in Mumbai, educated profession."
+          },
+          "age_sound": {
+            "value": "Early thirties, adult woman",
+            "source": "inferred",
+            "basis": "Script age is 34, so an adult woman's voice."
+          },
+          "timbre": {
+            "value": "Mid-range, slightly husky, controlled",
+            "source": "inferred",
+            "basis": "Intelligent, independent investigator; calm under pressure."
+          },
+          "pace": {
+            "value": "Measured, quickening when confronting",
+            "source": "inferred",
+            "basis": "Interrogation scenes (SC003, SC005, SC006) versus calm routine."
+          }
+        }
+      },
+      {
+        "code": "ANANYA_YOUNG",
+        "name": "Young Ananya",
+        "appears": "on_screen",
+        "variant_of": "ANANYA",
+        "inherits": [],
+        "age": {
+          "value": "19 years old",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "Ananya, now 19"
+          }
+        },
+        "age_years": 19,
+        "scale_cue": {
+          "value": "Taller than Rohan (18) by a few centimetres; he calls her 'Didi'",
+          "source": "inferred",
+          "basis": "Elder sister to Rohan, scene SC004; adult height 165 cm."
+        },
+        "description": {
+          "value": "Slim 19-year-old with long loose dark hair, same face and eyes as adult Ananya, angry and impulsive",
+          "source": "inferred",
+          "basis": "SC004 dialogue ('Stay out of my life!'), age 19, variant of ANANYA."
+        },
+        "features": {
+          "face": {
+            "value": "Same oval face and strong straight brows as adult Ananya, rounder cheeks, no tired lines, defiant expression",
+            "source": "inferred",
+            "basis": "Variant of ANANYA, 19 ('Ananya, now 19'); same face as adult, 15 years younger."
+          },
+          "skin": {
+            "value": "Warm medium brown, same as adult, smoother",
+            "source": "inferred",
+            "basis": "Same person as ANANYA, younger."
+          },
+          "hair": {
+            "value": "Black, same colour as adult, longer past shoulders, worn loose",
+            "source": "inferred",
+            "basis": "Same person; 19-year-old, 2011, leaving home in anger (SC004). Not the adult tied-back style."
+          },
+          "eyes": {
+            "value": "Dark brown, almond-shaped, same as adult",
+            "source": "inferred",
+            "basis": "Same person as ANANYA."
+          },
+          "build": {
+            "value": "Slim, slightly slighter than adult",
+            "source": "inferred",
+            "basis": "Age 19 version of slim adult."
+          },
+          "height": {
+            "value": "About 165 cm, same as adult",
+            "source": "inferred",
+            "basis": "Adult height reached by 19."
+          }
+        },
+        "marks": [],
+        "handedness": {
+          "value": "Right-handed",
+          "source": "inferred",
+          "basis": "Same as adult ANANYA; she slaps his hand away in SC004 with no side stated."
+        },
+        "looks": [
+          {
+            "look_code": "ANANYA_YOUNG_OUTFIT_01",
+            "era": "FLASHBACK_1",
+            "costume_code": "ANANYA_YOUNG_OUTFIT_01",
+            "story_days": [
+              6
+            ],
+            "scenes": [
+              "SC007"
+            ],
+            "costume": {
+              "value": "soaked clothes",
+              "source": "script",
+              "quote": {
+                "page": 6,
+                "text": "Her clothes are soaked."
+              }
+            },
+            "hair_makeup": {
+              "value": "No make-up, long hair loose and wet, plastered to shoulders",
+              "source": "inferred",
+              "basis": "SC007 'Her clothes are soaked' after the river night; SC004 rain."
+            }
+          },
+          {
+            "look_code": "ANANYA_YOUNG_LOOK_01",
+            "era": "FLASHBACK_1",
+            "costume_code": null,
+            "story_days": [
+              6
+            ],
+            "scenes": [
+              "SC004",
+              "SC009"
+            ],
+            "costume": {
+              "value": "Plain casual kurta top and jeans, simple flat footwear, no bag; same garments as OUTFIT_01 when dry (rain-dampening only)",
+              "source": "inferred",
+              "basis": "SC004 same night as SC007 (story day 6) as she is leaving home; 2011 student wardrobe; it is the dry/rain state of the SC007 outfit."
+            },
+            "hair_makeup": {
+              "value": "No make-up, long hair loose, damp from rain",
+              "source": "inferred",
+              "basis": "SC004 'Rohan remains standing in the rain'; leaving home upset."
+            }
+          }
+        ],
+        "voice": null
+      },
+      {
+        "code": "DOCTOR",
+        "name": "Doctor",
+        "appears": "on_screen",
+        "variant_of": null,
+        "inherits": [],
+        "age": {
+          "value": "about 40",
+          "source": "inferred",
+          "basis": "Role: emergency-ward doctor who handles a night case and speaks with authority to a teenage girl; script gives no age."
+        },
+        "age_years": null,
+        "scale_cue": {
+          "value": "Adult standing, head clearly above seated teenage Ananya; about a head taller than her",
+          "source": "inferred",
+          "basis": "SC007: Ananya sits outside the ward, 'A doctor approaches', so the doctor stands over her."
+        },
+        "description": {
+          "value": "Tired night-shift emergency doctor in his early 40s, composed and kind but weary, in a white coat with a stethoscope",
+          "source": "inferred",
+          "basis": "SC007: night, emergency ward; 'The doctor hesitates' before 'He's being treated.'"
+        },
+        "features": {
+          "face": {
+            "value": "Oval face, light stubble, faint shadows under the eyes, gentle expression",
+            "source": "inferred",
+            "basis": "Night shift, hesitant compassionate delivery in SC007; script gives no face; fictional, not a real person."
+          },
+          "skin": {
+            "value": "Medium brown, slightly dull from fatigue",
+            "source": "inferred",
+            "basis": "South Asian setting implied by the names Rohan and Ananya; night-shift tiredness."
+          },
+          "hair": {
+            "value": "Short black hair, neatly cut, a few grey strands at the temples",
+            "source": "inferred",
+            "basis": "Age about 40 and a professional hospital role; 2011 period."
+          },
+          "eyes": {
+            "value": "Dark brown",
+            "source": "inferred",
+            "basis": "Consistent with the setting and skin tone; not stated in the script."
+          },
+          "build": {
+            "value": "Average, slightly lean",
+            "source": "inferred",
+            "basis": "Role and age; nothing in SC007 suggests otherwise."
+          },
+          "height": {
+            "value": "About 175 cm",
+            "source": "inferred",
+            "basis": "Average adult height, taller than seated teenage Ananya in SC007."
+          }
+        },
+        "marks": [],
+        "handedness": {
+          "value": "Right-handed",
+          "source": "inferred",
+          "basis": "Default; SC007 has no action that depends on it."
+        },
+        "looks": [
+          {
+            "look_code": "DOCTOR_LOOK_01",
+            "era": "FLASHBACK_1",
+            "costume_code": null,
+            "story_days": [
+              6
+            ],
+            "scenes": [
+              "SC007"
+            ],
+            "costume": {
+              "value": "Slightly creased white doctor's coat over a plain pale blue shirt and dark trousers, stethoscope round the neck, hospital ID badge, 2011-era plain styling",
+              "source": "inferred",
+              "basis": "Role 'A doctor approaches' in a hospital corridor; flashback 2011, so no modern details."
+            },
+            "hair_makeup": {
+              "value": "No make-up; hair neat but slightly dishevelled; faint sweat sheen and tired eyes",
+              "source": "inferred",
+              "basis": "SC007 is night in a hospital; the doctor is mid-shift in 2011."
+            }
+          }
+        ],
+        "voice": {
+          "language": {
+            "value": "English, with Indian cadence",
+            "source": "inferred",
+            "basis": "His lines in SC007 are written in English; the names point to an Indian setting."
+          },
+          "accent": {
+            "value": "Indian English, educated and neutral",
+            "source": "inferred",
+            "basis": "Physician in an Indian setting speaking English lines in SC007."
+          },
+          "age_sound": {
+            "value": "Around 40, mature",
+            "source": "inferred",
+            "basis": "Inferred age about 40."
+          },
+          "timbre": {
+            "value": "Medium-low, warm but tired baritone",
+            "source": "inferred",
+            "basis": "Calm bearer of bad news; 'The doctor hesitates'."
+          },
+          "pace": {
+            "value": "Measured and steady, with a pause before 'He's being treated.'",
+            "source": "inferred",
+            "basis": "SC007: 'The doctor hesitates.'"
+          }
+        }
+      },
+      {
+        "code": "MEERA",
+        "name": "Meera",
+        "appears": "on_screen",
+        "variant_of": null,
+        "inherits": [],
+        "age": {
+          "value": "58 years old",
+          "source": "script",
+          "quote": {
+            "page": 1,
+            "text": "MEERA (58)"
+          }
+        },
+        "age_years": 58,
+        "scale_cue": {
+          "value": "Slightly shorter than Ananya; stands in the doorway at about door-frame height minus a hand.",
+          "source": "inferred",
+          "basis": "Mother of adult Ananya; SC002 'Meera opens the door', SC005 'Her mother stands at the doorway'; a neutral framing cue."
+        },
+        "description": {
+          "value": "A 58-year-old Indian widowed-looking matriarch of a modest ancestral home, guarded and tired, carrying a long-held secret.",
+          "source": "inferred",
+          "basis": "Age 58 (MEERA (58)), Ananya's mother, SC002 'Meera looks uncomfortable', SC005 'Meera looks away'."
+        },
+        "features": {
+          "face": {
+            "value": "Lined, expressive face with deep nasolabial lines and tired, watchful expression.",
+            "source": "inferred",
+            "basis": "Age 58; SC002 'Meera looks uncomfortable', SC005 'Meera starts crying' need readable emotion."
+          },
+          "skin": {
+            "value": "Warm medium brown, matte, with age lines and slight under-eye shadow.",
+            "source": "inferred",
+            "basis": "Indian family setting (Ananya, Rohan, Meera), age 58."
+          },
+          "hair": {
+            "value": "Dark hair streaked with grey, long, worn in a low bun.",
+            "source": "inferred",
+            "basis": "Age 58, traditional ancestral-home setting; same hair across story days 2-3 (SC002, SC005, SC008)."
+          },
+          "eyes": {
+            "value": "Dark brown, slightly reddened rims.",
+            "source": "inferred",
+            "basis": "Age 58, Indian setting; SC005 'Meera starts crying'."
+          },
+          "build": {
+            "value": "Slight to medium, slightly stooped.",
+            "source": "inferred",
+            "basis": "Age 58, domestic older woman; no script build stated; neutral choice."
+          },
+          "height": {
+            "value": "About 160 cm.",
+            "source": "inferred",
+            "basis": "Average adult woman height for the setting, age 58; script gives none."
+          }
+        },
+        "marks": [],
+        "handedness": {
+          "value": "Right-handed.",
+          "source": "inferred",
+          "basis": "Default; SC008 'Meera takes a photograph from an old cupboard' no hand stated, no conflict."
+        },
+        "looks": [
+          {
+            "look_code": "MEERA_LOOK_01",
+            "era": "PRESENT",
+            "costume_code": null,
+            "story_days": [
+              2,
+              3
+            ],
+            "scenes": [
+              "SC002",
+              "SC005",
+              "SC008"
+            ],
+            "costume": {
+              "value": "Plain cotton saree in muted dusty blue with a simple border, cardigan-free, worn daily at home.",
+              "source": "inferred",
+              "basis": "Present-day home scenes SC002, SC005, SC008 over story days 2-3; a modest older woman at an ancestral house."
+            },
+            "hair_makeup": {
+              "value": "No make-up; hair in low bun; natural tear-reddened eyes in SC005 and SC008.",
+              "source": "inferred",
+              "basis": "SC005 'Meera starts crying'; domestic night scenes, age 58."
+            }
+          }
+        ],
+        "voice": {
+          "language": {
+            "value": "Hindi, with occasional English.",
+            "source": "inferred",
+            "basis": "Dialogue in English script is rendered for an Indian family; names Ananya, Rohan, Meera."
+          },
+          "accent": {
+            "value": "Neutral Indian-English / Hindi-inflected.",
+            "source": "inferred",
+            "basis": "Indian family setting; age 58."
+          },
+          "age_sound": {
+            "value": "Late 50s, slightly worn.",
+            "source": "inferred",
+            "basis": "Age 58 (MEERA (58))."
+          },
+          "timbre": {
+            "value": "Low-mid, slightly husky, breaks when upset.",
+            "source": "inferred",
+            "basis": "Age 58; SC005 'Meera starts crying'; SC002 'Don't start this again.'"
+          },
+          "pace": {
+            "value": "Measured and clipped, slowing on admissions.",
+            "source": "inferred",
+            "basis": "SC002 curt lines, SC008 'He recovered. He left the hospital.' deliberate confession."
+          }
+        }
+      },
+      {
+        "code": "ROHAN",
+        "name": "Rohan",
+        "appears": "on_screen",
+        "variant_of": null,
+        "inherits": [],
+        "age": {
+          "value": "18 years old; 18 years old in flashbacks",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "Rohan, 18, follows her, holding a small backpack."
+          },
+          "note": "Also: “ROHAN (18 in flashbacks)”"
+        },
+        "age_years": 18,
+        "scale_cue": {
+          "value": "Slightly shorter or level with Ananya at shoulder-to-eyebrow height; the small backpack reads small on his frame",
+          "source": "inferred",
+          "basis": "SC004 'holding a small backpack' and sister 19 vs brother 18; framing cue only."
+        },
+        "description": {
+          "value": "face partially covered; disappeared on 14 August 2011; his clothes were found near the river",
+          "source": "script",
+          "quote": {
+            "page": 6,
+            "text": "His face is partially covered."
+          },
+          "note": "Also: “Your brother disappeared on 14 August 2011.”"
+        },
+        "features": {
+          "face": {
+            "value": "face partially covered",
+            "source": "script",
+            "quote": {
+              "page": 6,
+              "text": "His face is partially covered."
+            }
+          },
+          "skin": {
+            "value": "Medium brown, warm undertone",
+            "source": "inferred",
+            "basis": "Indian family world (sister Ananya); no script statement; neutral choice consistent with sibling."
+          },
+          "hair": {
+            "value": "Short, dark, slightly tousled black hair, school-boy cut",
+            "source": "inferred",
+            "basis": "Age 18 (p.3), 'Playful, curious' younger brother in an Indian family, 2011 world; wet in SC004/SC009 rain and river."
+          },
+          "eyes": {
+            "value": "Dark brown",
+            "source": "inferred",
+            "basis": "Indian family of siblings, no contrary script text; matches sister default."
+          },
+          "build": {
+            "value": "Slim, lean teenage build, not yet filled out",
+            "source": "inferred",
+            "basis": "Age 18 (p.3), younger brother, schoolbag-carrying teenager; shoved Ananya clear in SC009."
+          },
+          "height": {
+            "value": "About 172 cm, slightly taller than or level with Ananya (19)",
+            "source": "inferred",
+            "basis": "Age 18 male; he grabs her wrist and pushes her in SC004/SC009; no script height."
+          }
+        },
+        "marks": [],
+        "handedness": {
+          "value": "Right-handed",
+          "source": "inferred",
+          "basis": "No script text; default; he grabs her wrist in SC004 and no scene depends on side."
+        },
+        "looks": [
+          {
+            "look_code": "ROHAN_LOOK_01",
+            "era": "FLASHBACK_1",
+            "costume_code": null,
+            "story_days": [
+              6
+            ],
+            "scenes": [
+              "SC004",
+              "SC007",
+              "SC009"
+            ],
+            "costume": {
+              "value": "Plain casual school-age clothes: dark half-sleeve shirt over a t-shirt, dark trousers, sneakers; clothes soaked in SC004 rain and SC009; hospital gown/blanket in SC007 and SC009 bed scenes",
+              "source": "inferred",
+              "basis": "SC004 backpack and 'follows her' leaving home at night; 2011 teen; SC007/SC009 hospital bed; script says clothes were found near the river."
+            },
+            "hair_makeup": {
+              "value": "Hair wet and flat in SC004 rain and after river; SC007 face partially covered by dressing or oxygen mask; SC009 pale, bruised cheek and scrapes, no heavy make-up",
+              "source": "inferred",
+              "basis": "SC004 'standing in the rain'; SC007 'His face is partially covered'; SC009 motorcycle hit and river fall."
+            }
+          }
+        ],
+        "voice": {
+          "language": {
+            "value": "Hindi (conversational, with occasional English words)",
+            "source": "inferred",
+            "basis": "Dialogue 'Didi! Wait!', 'Papa didn't deserve...' in family setting; script in English."
+          },
+          "accent": {
+            "value": "Neutral Indian urban accent",
+            "source": "inferred",
+            "basis": "Indian family and 2011 world; no accent given."
+          },
+          "age_sound": {
+            "value": "Late teen, around 18, youthful and slightly breaking",
+            "source": "inferred",
+            "basis": "Age 18 (p.3) and 'A teenage Rohan's voice emerges'."
+          },
+          "timbre": {
+            "value": "Light tenor, warm, earnest; urgent in SC004, weak and hoarse in SC009",
+            "source": "inferred",
+            "basis": "'Playful, curious' character note; SC004 shouting after sister; SC009 'slowly opens his eyes'."
+          },
+          "pace": {
+            "value": "Quick and impulsive in SC004; slow and halting in SC009",
+            "source": "inferred",
+            "basis": "SC004 chasing argument; SC009 just woken injured."
+          }
+        }
+      },
+      {
+        "code": "VIKRAM",
+        "name": "Inspector Vikram",
+        "appears": "on_screen",
+        "variant_of": null,
+        "inherits": [],
+        "age": {
+          "value": "52 years old",
+          "source": "script",
+          "quote": {
+            "page": 1,
+            "text": "INSPECTOR VIKRAM (52)"
+          }
+        },
+        "age_years": 52,
+        "scale_cue": {
+          "value": "Sits across a desk from Ananya in SC006 and handles a case file and a single-page statement, hands about the size of the file's width",
+          "source": "inferred",
+          "basis": "SC006: 'He opens an old case file.' 'He takes out a statement.' Props give a scale reference."
+        },
+        "description": {
+          "value": "retired police inspector",
+          "source": "script",
+          "quote": {
+            "page": 5,
+            "text": "Ananya meets retired Inspector Vikram."
+          },
+          "note": "Who: Retired police inspector"
+        },
+        "features": {
+          "face": {
+            "value": "Lined, weathered oval face with deep nasolabial folds, a trimmed grey-flecked moustache, heavy-lidded watchful expression",
+            "source": "inferred",
+            "basis": "Age 52 (INSPECTOR VIKRAM (52)), long career of case work, retired; SC006 'Vikram hesitates' implies a guarded, thoughtful face."
+          },
+          "skin": {
+            "value": "Medium brown, slightly sun-weathered with fine creases around the eyes",
+            "source": "inferred",
+            "basis": "Age 52, Indian setting (river, police station), former field officer."
+          },
+          "hair": {
+            "value": "Short, thinning, mostly grey hair, neatly combed to one side",
+            "source": "inferred",
+            "basis": "Age 52 and retired; neat habit carried from police service; no contrary script statement."
+          },
+          "eyes": {
+            "value": "Dark brown, tired, with faint bags beneath",
+            "source": "inferred",
+            "basis": "Age 52; case reopened with 2011 file; 'Vikram hesitates' in SC006."
+          },
+          "build": {
+            "value": "Medium, slightly stocky frame, a little heavy at the middle, upright posture",
+            "source": "inferred",
+            "basis": "Age 52 and retired from desk-and-field work; neutral build chosen as script gives none."
+          },
+          "height": {
+            "value": "About 172 cm, slightly taller than Ananya",
+            "source": "inferred",
+            "basis": "Average adult male height for the setting; script gives none; only a framing cue in a two-person SC006 conversation."
+          }
+        },
+        "marks": [],
+        "handedness": {
+          "value": "Right-handed",
+          "source": "inferred",
+          "basis": "Most common default; no script action contradicts it; he opens the file and takes out the statement in SC006 and no later scene depends on it."
+        },
+        "looks": [
+          {
+            "look_code": "VIKRAM_LOOK_01",
+            "era": "PRESENT",
+            "costume_code": null,
+            "story_days": [
+              3
+            ],
+            "scenes": [
+              "SC006"
+            ],
+            "costume": {
+              "value": "Plain full-sleeve cotton shirt in muted blue-grey, untucked-looking but neat, dark trousers, worn leather sandals or old black shoes; no uniform",
+              "source": "inferred",
+              "basis": "SC006 calls him 'retired Inspector Vikram' meeting Ananya in a police station in the afternoon; retired so no uniform; muted civilian clothes."
+            },
+            "hair_makeup": {
+              "value": "No make-up; grey hair combed flat, moustache trimmed, light natural skin texture and under-eye shadows",
+              "source": "inferred",
+              "basis": "Age 52, present-day scene SC006 (story day 3), naturalistic look."
+            }
+          }
+        ],
+        "voice": {
+          "language": {
+            "value": "English, with occasional Hindi words",
+            "source": "inferred",
+            "basis": "SC006 dialogue is in English; Indian setting."
+          },
+          "accent": {
+            "value": "Indian English, North Indian inflection, measured",
+            "source": "inferred",
+            "basis": "Indian setting and English dialogue in SC006."
+          },
+          "age_sound": {
+            "value": "Early 50s, slightly rough",
+            "source": "inferred",
+            "basis": "Age 52 from INSPECTOR VIKRAM (52)."
+          },
+          "timbre": {
+            "value": "Low, dry baritone with a slight rasp",
+            "source": "inferred",
+            "basis": "Age 52, long career as questioner of witnesses; calm factual delivery in SC006 ('Correct.')."
+          },
+          "pace": {
+            "value": "Slow and deliberate, with a pause before difficult answers",
+            "source": "inferred",
+            "basis": "SC006: 'Vikram hesitates.' then 'Because someone identified him.'"
+          }
+        }
+      },
+      {
+        "code": "VOICE",
+        "name": "Rahul",
+        "appears": "on_screen",
+        "variant_of": null,
+        "inherits": [],
+        "age": {
+          "value": "35 years old",
+          "source": "script",
+          "quote": {
+            "page": 1,
+            "text": "THE STRANGER (35)"
+          }
+        },
+        "age_years": 35,
+        "scale_cue": {
+          "value": "Slightly taller than Ananya, roughly a head over her shoulder when they face each other on the bridge",
+          "source": "inferred",
+          "basis": "SC011 two-person bridge framing; he approaches and faces Ananya; typical adult male/female height difference."
+        },
+        "description": {
+          "value": "A quiet man of 35 with a lean build and watchful dark eyes, plain and unremarkable, carrying an old photograph and a phone.",
+          "source": "inferred",
+          "basis": "THE STRANGER (35): 'A mysterious man'; SC011 props; role as a low-key messenger."
+        },
+        "features": {
+          "face": {
+            "value": "SC011 – Rahul's resemblance to Rohan: Rahul does NOT physically resemble Rohan. Ananya mistakes him for Rohan because of the familiar phone voice, darkness, rain and her emotional expectation of seeing her brother. Rahul is a separate character with a distinct appearance.",
+            "source": "writer",
+            "by": "guest@eros.local",
+            "question_id": "e8a8a20b-a95f-4b4e-8afb-db423dab241e",
+            "note": "Asked: SC011: \"Ananya recognises him immediately.\" and she calls him \"Rohan?\", but he answers \"My name is Rahul.\" Should Rahul physically resemble Rohan (casting and make-up built so he could pass for him as an adult), or does Ananya mistake him only because of the dark, the rain and the familiar phone voice?"
+          },
+          "skin": {
+            "value": "Medium brown, South Asian skin tone, light stubble shadow",
+            "source": "inferred",
+            "basis": "Setting (Indian family, Ananya/Rohan/Didi) and age 35; neutral, no script contradiction."
+          },
+          "hair": {
+            "value": "Short, dark, neatly cut black hair, slightly tousled",
+            "source": "inferred",
+            "basis": "Age 35 (script), South Asian contemporary urban setting; plain choice that does not clash with SC011 where Ananya recognises him."
+          },
+          "eyes": {
+            "value": "Dark brown, tired and steady",
+            "source": "inferred",
+            "basis": "Role: quiet messenger carrying Rohan's phone and photo in SC011; age 35."
+          },
+          "build": {
+            "value": "Medium, lean-athletic build",
+            "source": "inferred",
+            "basis": "He pulled Rohan out of the river (SC009, SC011 quote), implying fitness; age 35."
+          },
+          "height": {
+            "value": "Around 175 cm",
+            "source": "inferred",
+            "basis": "Average adult male height for the setting; nothing in script specifies."
+          }
+        },
+        "marks": [],
+        "handedness": {
+          "value": "right-handed",
+          "source": "inferred",
+          "basis": "Default; he takes out the photograph and phone in SC011, no script statement either way."
+        },
+        "looks": [
+          {
+            "look_code": "VOICE_LOOK_01",
+            "era": "PRESENT",
+            "costume_code": null,
+            "story_days": [
+              4
+            ],
+            "scenes": [
+              "SC011"
+            ],
+            "costume": {
+              "value": "Dark charcoal jacket over a plain dark shirt, dark trousers and worn leather shoes, rain-dampened",
+              "source": "inferred",
+              "basis": "SC011 night rain on the bridge; he pockets a photograph and phone; understated mysterious figure."
+            },
+            "hair_makeup": {
+              "value": "Short dark hair damp from rain, light stubble, no cosmetic makeup, tired under-eyes",
+              "source": "inferred",
+              "basis": "SC011 'She stands in the rain'; age 35."
+            }
+          }
+        ],
+        "voice": {
+          "language": {
+            "value": "Hindi with natural English words",
+            "source": "inferred",
+            "basis": "Lines like 'Didi?' and 'My name is Rahul.' in an Indian family drama; script is in English with Hindi kinship terms."
+          },
+          "accent": {
+            "value": "Neutral urban Indian English/Hindi accent",
+            "source": "inferred",
+            "basis": "Setting and character names; nothing specific in script."
+          },
+          "age_sound": {
+            "value": "Mid-30s adult male",
+            "source": "inferred",
+            "basis": "THE STRANGER (35); 'a familiar male voice' (SC001)."
+          },
+          "timbre": {
+            "value": "Warm, low-medium male, slightly husky, soft and familiar",
+            "source": "inferred",
+            "basis": "'Then a familiar male voice.' (SC001); Ananya mistakes it for Rohan, so it is gentle, not menacing."
+          },
+          "pace": {
+            "value": "Slow, measured, with pauses",
+            "source": "inferred",
+            "basis": "Lines like 'At the place where you left me.' and 'I did.' (SC010, SC011) are quiet and deliberate; phone-call mystery."
+          },
+          "notes": {
+            "value": "Familiar male voice",
+            "source": "script",
+            "quote": {
+              "page": 2,
+              "text": "Then a familiar male voice."
+            }
+          }
+        }
+      },
+      {
+        "code": "YOUNG_RAHUL",
+        "name": "Young Rahul",
+        "appears": "on_screen",
+        "variant_of": "VOICE",
+        "inherits": [],
+        "age": {
+          "value": "About 20 years old in 2011 (35 in 2026).",
+          "source": "writer",
+          "by": "guest@eros.local",
+          "question_id": "1348177b-cc1d-464d-a27f-ff9f11679cf2",
+          "note": "Writer's answer: SC009 – Young Rahul: Rahul was approximately 20 years old in 2011 and 35 in 2026. He should be portrayed as a younger version of the present-day character, preferably through separate casting or appropriate age makeup."
+        },
+        "age_years": 20,
+        "scale_cue": {
+          "value": "Slimmer and slightly shorter than present-day Rahul; clearly taller than young Ananya, and visibly different in face and frame from Rohan.",
+          "source": "inferred",
+          "basis": "Present-day Rahul is about 175 cm and a head over Ananya; a 20-year-old version, kept distinct from Rohan per the writer's answer."
+        },
+        "description": {
+          "value": "Young Rahul",
+          "source": "script",
+          "quote": {
+            "page": 7,
+            "text": "A man jumps into the water."
+          }
+        },
+        "features": {
+          "face": {
+            "value": "Younger version of present-day Rahul: smooth clean-shaven face, softer jaw, no tired lines, open and determined expression. Distinct from Rohan's face.",
+            "source": "inferred",
+            "basis": "Writer: a younger version of present-day Rahul (about 20 in 2011); writer: Rahul does not look like Rohan. Present-day stubble and tired under-eyes not carried back."
+          },
+          "skin": {
+            "value": "Medium brown, South Asian skin tone, smooth and clean-shaven, wet with rain and river water.",
+            "source": "inferred",
+            "basis": "Matches present-day Rahul's medium brown skin, made 15 years younger; SC009 is a rainy night and he jumps into the river."
+          },
+          "hair": {
+            "value": "Short dark black hair, a little longer and fuller than at 35, soaked flat after the jump.",
+            "source": "inferred",
+            "basis": "Present-day Rahul has short dark hair; age 20; writer: costume and hair end up soaked."
+          },
+          "eyes": {
+            "value": "Dark brown, wide and alert.",
+            "source": "inferred",
+            "basis": "Present-day Rahul has dark brown eyes; at 20 without the tired look."
+          },
+          "build": {
+            "value": "Lean, athletic, slighter than at 35.",
+            "source": "inferred",
+            "basis": "Present-day Rahul is lean-athletic; he jumps in and later pulls Rohan out (SC011), implying fitness; age 20."
+          },
+          "height": {
+            "value": "Around 173 cm.",
+            "source": "inferred",
+            "basis": "Present-day Rahul is about 175 cm; a 20-year-old is slightly shorter. Nothing in the script specifies."
+          }
+        },
+        "marks": [],
+        "handedness": {
+          "value": "right-handed",
+          "source": "inferred",
+          "basis": "Matches present-day Rahul; the script gives no statement either way and it is not visible in SC009."
+        },
+        "looks": [
+          {
+            "look_code": "YOUNG_RAHUL_LOOK_01",
+            "era": "FLASHBACK_1",
+            "costume_code": null,
+            "story_days": [
+              6
+            ],
+            "scenes": [
+              "SC009"
+            ],
+            "costume": {
+              "value": "Plain dark casual shirt and dark trousers, simple everyday shoes, completely soaked from the river. Nothing carried from the present (no photograph, no phone, no charcoal jacket). Dressed apart from Rohan's outfit.",
+              "source": "inferred",
+              "basis": "SC009 is a rainy night, the same as SC004; he jumps into the water, so clothes are soaked (writer); a young man in 2011 in everyday clothes; present-day items not carried into 2011."
+            },
+            "hair_makeup": {
+              "value": "Dark hair plastered wet to the forehead, water running down the face, clean-shaven, no cosmetic makeup; age 20 through smooth skin.",
+              "source": "inferred",
+              "basis": "Writer: hair soaked after the jump on the rainy night; age 20; no stubble, to read younger than present-day Rahul."
+            }
+          }
+        ],
+        "voice": null
+      }
+    ],
+    "locations": [
+      {
+        "code": "LOC_ANANYA_APARTMENT",
+        "name": "Ananya's Apartment",
+        "parent_code": null,
+        "int_ext": "INT",
+        "scenes": [
+          "SC001",
+          "SC012"
+        ],
+        "description": {
+          "value": "high-rise apartment",
+          "source": "script",
+          "quote": {
+            "page": 1,
+            "text": "high-rise apartment"
+          }
+        },
+        "floor_plan": {
+          "size": {
+            "value": "Compact one-bedroom high-rise flat, roughly 45 sq m, open living area with a desk against the window wall",
+            "source": "inferred",
+            "basis": "Script: 'high-rise apartment', one woman living alone, desk by windows; scenes only use the desk area."
+          },
+          "features": [
+            {
+              "kind": "furniture",
+              "what": "Desk",
+              "where": "as the script places it (see the quote)",
+              "source": "script",
+              "quote": {
+                "page": 1,
+                "text": "ANANYA sits at her desk, reviewing photographs from a recent crime investigation."
+              }
+            },
+            {
+              "kind": "window",
+              "what": "Windows, rain on glass",
+              "where": "high-rise exterior wall, rain hitting the glass",
+              "source": "script",
+              "quote": {
+                "page": 1,
+                "text": "Rain hits the windows of a high-rise apartment."
+              }
+            },
+            {
+              "kind": "other",
+              "what": "Crime investigation photographs",
+              "where": "on the desk, where Ananya sits reviewing them",
+              "source": "script",
+              "quote": {
+                "page": 1,
+                "text": "reviewing photographs from a recent crime investigation"
+              }
+            },
+            {
+              "kind": "other",
+              "what": "Framed childhood photograph",
+              "where": "on the desk (face down end of SC001, upright in SC012)",
+              "source": "script",
+              "quote": {
+                "page": 2,
+                "text": "A framed childhood photograph sits on her desk."
+              }
+            },
+            {
+              "kind": "other",
+              "what": "Laptop",
+              "where": "on the desk where Ananya sits in the morning",
+              "source": "script",
+              "quote": {
+                "page": 10,
+                "text": "She opens her laptop and creates a new folder."
+              }
+            },
+            {
+              "kind": "other",
+              "what": "Ananya's phone",
+              "where": "on or beside the desk, within her reach",
+              "source": "script",
+              "quote": {
+                "page": 1,
+                "text": "Her phone vibrates."
+              }
+            }
+          ]
+        },
+        "lighting": [
+          {
+            "time_of_day": "night",
+            "era": "PRESENT",
+            "key": {
+              "value": "Low warm desk lamp over the desk as key, soft and directional, rest of room in shadow",
+              "source": "inferred",
+              "basis": "SC001 night, she works on photographs at her desk; rain at the windows implies dim overcast city glow; mood of unease."
+            },
+            "practicals": {
+              "value": "Desk lamp, phone screen glow (INCOMING CALL), faint hallway light in background",
+              "source": "inferred",
+              "basis": "SC001: phone screen text 'INCOMING CALL – UNKNOWN NUMBER'; VOICE asks about the hallway light, so a dim hallway light is plausible; desk work at night."
+            },
+            "colour": {
+              "value": "Warm tungsten amber at the desk against cool blue-grey rain light from the windows",
+              "source": "inferred",
+              "basis": "SC001: 'Rain hits the windows' gives cool exterior light; lamp gives warm contrast."
+            }
+          },
+          {
+            "time_of_day": "morning",
+            "era": "PRESENT",
+            "key": {
+              "value": "Soft diffused daylight from the windows, falling across the desk",
+              "source": "inferred",
+              "basis": "SC012 morning, desk by high-rise windows; story day 5, no weather stated, so soft overcast-neutral daylight."
+            },
+            "practicals": {
+              "value": "Laptop screen and phone screen lighting up; lamp off",
+              "source": "inferred",
+              "basis": "SC012: laptop opened, 'Her phone screen lights up'; daylight makes lamp unnecessary."
+            },
+            "colour": {
+              "value": "Clean neutral-cool daylight with a gentle warm lift, hopeful against SC001's night",
+              "source": "inferred",
+              "basis": "SC012 ends with 'Ananya smiles through her tears', a release of the SC001 mood."
+            }
+          }
+        ],
+        "eras": []
+      },
+      {
+        "code": "LOC_ANCESTRAL_HOUSE",
+        "name": "Ancestral House",
+        "parent_code": null,
+        "int_ext": "INT/EXT",
+        "scenes": [
+          "SC002",
+          "SC010"
+        ],
+        "description": {
+          "value": "Ananya's childhood home; it looks older than she remembers.",
+          "source": "script",
+          "quote": {
+            "page": 2,
+            "text": "The house looks older than she remembers."
+          }
+        },
+        "floor_plan": {
+          "size": {
+            "value": "Modest two-storey family home with a small front yard and a doorstep porch; about 120 sq m inside.",
+            "source": "inferred",
+            "basis": "Ordinary family home implied by 'childhood home' (SC002); exterior shots of door and entrance only, so no plot depends on size."
+          },
+          "features": [
+            {
+              "kind": "door",
+              "what": "Front door",
+              "where": "At the house entrance, where Meera meets Ananya",
+              "source": "script",
+              "quote": {
+                "page": 2,
+                "text": "Meera opens the door."
+              }
+            }
+          ]
+        },
+        "lighting": [
+          {
+            "time_of_day": "afternoon",
+            "era": "PRESENT",
+            "key": {
+              "value": "Natural daylight from a high afternoon sun, soft and slightly overcast, falling on the front facade.",
+              "source": "inferred",
+              "basis": "SC002 heading says EXT. AFTERNOON, present day; soft light suits the weathered look of the house."
+            },
+            "practicals": {
+              "value": "None lit; a dim interior glow visible through the open door.",
+              "source": "inferred",
+              "basis": "Daylight exterior in SC002; Meera opens the door, so the dim hall is visible."
+            },
+            "colour": {
+              "value": "Neutral to slightly warm, desaturated daylight.",
+              "source": "inferred",
+              "basis": "Afternoon exterior (SC002); desaturation supports 'looks older than she remembers' and the uneasy tone."
+            }
+          },
+          {
+            "time_of_day": "night",
+            "era": "PRESENT",
+            "key": {
+              "value": "Low motivated key from a single warm lamp, with cool moonlit window spill, leaving deep shadows.",
+              "source": "inferred",
+              "basis": "SC010 is INT. NIGHT, Ananya alone staring at a photograph, then a phone call; the phone screen is a secondary source."
+            },
+            "practicals": {
+              "value": "One table or ceiling lamp in the room; the glow of Ananya's phone screen during the call.",
+              "source": "inferred",
+              "basis": "SC010 has Ananya's phone vibrate with an incoming call on its screen (INCOMING CALL – UNKNOWN NUMBER)."
+            },
+            "colour": {
+              "value": "Warm tungsten amber against cool blue window light.",
+              "source": "inferred",
+              "basis": "Night interior in SC010; warm lamp versus cool night is the standard motivated look and fits the isolated mood."
+            }
+          }
+        ],
+        "eras": []
+      },
+      {
+        "code": "LOC_ANCESTRAL_HOUSE_KITCHEN",
+        "name": "Ancestral House – Kitchen",
+        "parent_code": "LOC_ANCESTRAL_HOUSE",
+        "int_ext": "INT",
+        "scenes": [
+          "SC008"
+        ],
+        "description": {
+          "value": "has an old cupboard",
+          "source": "script",
+          "quote": {
+            "page": 6,
+            "text": "an old cupboard"
+          },
+          "note": "Also in the script: setting “Kitchen of ancestral house”"
+        },
+        "floor_plan": {
+          "size": {
+            "value": "Small, about 3 x 4 m, enough for a table and the old cupboard.",
+            "source": "inferred",
+            "basis": "SC008: a family house kitchen holding a table and an old cupboard; two characters in a close confrontation."
+          },
+          "features": [
+            {
+              "kind": "furniture",
+              "what": "Old cupboard",
+              "where": "In the kitchen; the photograph is kept inside it",
+              "source": "script",
+              "quote": {
+                "page": 6,
+                "text": "Meera takes a photograph from an old cupboard."
+              }
+            },
+            {
+              "kind": "furniture",
+              "what": "Kitchen table",
+              "where": "In the kitchen, where Meera sets the photograph down",
+              "source": "script",
+              "quote": {
+                "page": 7,
+                "text": "Meera places the photograph on the table."
+              }
+            }
+          ]
+        },
+        "lighting": [
+          {
+            "time_of_day": "night",
+            "era": "PRESENT",
+            "key": {
+              "value": "Single overhead light, slightly dim, with hard shadows under the brows.",
+              "source": "inferred",
+              "basis": "SC008 is INT. KITCHEN NIGHT (present day), a tense confrontation and revelation; an old house suggests a simple fixture."
+            },
+            "practicals": {
+              "value": "One ceiling bulb or tube light; no other lights lit.",
+              "source": "inferred",
+              "basis": "Old house kitchen at night (SC008); keeps the photograph on the table the focus."
+            },
+            "colour": {
+              "value": "Warm, slightly yellowed tungsten.",
+              "source": "inferred",
+              "basis": "Night interior of an old house (SC008); yellowed bulb fits the aged setting."
+            }
+          }
+        ],
+        "eras": []
+      },
+      {
+        "code": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
+        "name": "Ancestral House – Rohan's Bedroom",
+        "parent_code": "LOC_ANCESTRAL_HOUSE",
+        "int_ext": "INT",
+        "scenes": [
+          "SC003",
+          "SC005"
+        ],
+        "description": {
+          "value": "untouched bedroom",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "Rohan's untouched bedroom."
+          },
+          "note": "Also in the script: appearance “Untouched bedroom”"
+        },
+        "floor_plan": {
+          "size": {
+            "value": "Small teenager's bedroom, about 3.5 m x 3.5 m, with a table and desk along one wall, a doorway on another, and clear floor in the middle where Ananya can sit.",
+            "source": "inferred",
+            "basis": "A teenage boy's room in an ancestral house, kept untouched for 15 years (SC003 'Rohan's untouched bedroom'). It holds a table, desk, cricket bat, and Ananya sits on the floor in SC005 with Meera at the doorway."
+          },
+          "features": [
+            {
+              "kind": "furniture",
+              "what": "Cricket bat",
+              "where": "resting against the wall",
+              "source": "script",
+              "quote": {
+                "page": 3,
+                "text": "A cricket bat rests against the wall."
+              }
+            },
+            {
+              "kind": "furniture",
+              "what": "Table with old schoolbooks stacked on it",
+              "where": "in the room; schoolbooks stacked on top",
+              "source": "script",
+              "quote": {
+                "page": 3,
+                "text": "Old schoolbooks are stacked on the table."
+              }
+            },
+            {
+              "kind": "furniture",
+              "what": "Desk drawer holding the old cassette player and the photograph of the two siblings",
+              "where": "in Rohan's desk, opened by Ananya",
+              "source": "script",
+              "quote": {
+                "page": 3,
+                "text": "Inside is an old cassette player and a photograph of the two siblings."
+              }
+            },
+            {
+              "kind": "door",
+              "what": "Doorway",
+              "where": "where Meera stands, facing Ananya on the floor",
+              "source": "script",
+              "quote": {
+                "page": 4,
+                "text": "Her mother stands at the doorway."
+              }
+            }
+          ]
+        },
+        "lighting": [
+          {
+            "time_of_day": "evening",
+            "era": "PRESENT",
+            "key": {
+              "value": "Dim, low evening daylight through the room's curtained window, soft and fading, falling across the table and desk.",
+              "source": "inferred",
+              "basis": "SC003 is EVENING, present day, with rain heard. A room kept as it was when Rohan disappeared 15 years ago would have closed curtains and little light, so the key is weak and dusty."
+            },
+            "practicals": {
+              "value": "Old bedside or desk lamp with a dusty shade, switched on by Ananya or already on; no other lights.",
+              "source": "inferred",
+              "basis": "SC003 heading is EVENING and the desk drawer is searched. A period teenager's lamp fits a room kept as it was 15 years ago. Does not alter any line."
+            },
+            "colour": {
+              "value": "Muted amber-grey, warm lamp against cool rainy dusk.",
+              "source": "inferred",
+              "basis": "Rain is heard in SC003 and the room is stale and untouched. Warm practical against cool dusk gives a faded, preserved feel."
+            }
+          },
+          {
+            "time_of_day": "night",
+            "era": "PRESENT",
+            "key": {
+              "value": "Very low light: faint cool moonlit or street glow at the window, with the doorway giving a spill of corridor light on Meera.",
+              "source": "inferred",
+              "basis": "SC005 is NIGHT, present day. Meera stands at the doorway and Ananya sits on the floor, so light entering from the doorway fits the staging. A closed, untouched room keeps outside light minimal."
+            },
+            "practicals": {
+              "value": "Corridor light behind Meera at the doorway; the room lamp left off or barely glowing.",
+              "source": "inferred",
+              "basis": "SC005 puts Meera at the doorway at NIGHT. Keeps the tense confrontation in shadow and carries no plot information."
+            },
+            "colour": {
+              "value": "Cool blue-grey shadow with a thin warm-yellow edge from the corridor.",
+              "source": "inferred",
+              "basis": "SC005 is NIGHT, present day, and Ananya has just woken from a memory of heavy rain, so a cool palette suits. The warm corridor spill separates Meera from the dark room."
+            }
+          }
+        ],
+        "eras": []
+      },
+      {
+        "code": "LOC_HOSPITAL",
+        "name": "Hospital",
+        "parent_code": null,
+        "int_ext": null,
+        "scenes": [],
+        "description": {
+          "value": "A hospital; its interior holds the emergency ward corridor (SC007) and Rohan's bedside (SC009, second half).",
+          "source": "script",
+          "quote": {
+            "page": 7,
+            "text": "The scene cuts to the hospital."
+          }
+        },
+        "floor_plan": {
+          "size": {
+            "value": "Mid-size public hospital wing: a long corridor, an emergency ward with glassed bays, and a recovery bed area; roughly 25 m x 12 m playable.",
+            "source": "inferred",
+            "basis": "SC007 emergency ward and corridor, SC009 bedside; a rescued river accident victim in 2011 implies a general hospital, sized for coverage of both scenes."
+          },
+          "features": []
+        },
+        "lighting": [],
+        "eras": []
+      },
+      {
+        "code": "LOC_HOSPITAL_CORRIDOR",
+        "name": "Hospital Corridor",
+        "parent_code": "LOC_HOSPITAL",
+        "int_ext": "INT",
+        "scenes": [
+          "SC007"
+        ],
+        "description": {
+          "value": "corridor outside emergency ward",
+          "source": "script",
+          "quote": {
+            "page": 6,
+            "text": "outside an emergency ward"
+          }
+        },
+        "floor_plan": {
+          "size": {
+            "value": "Narrow corridor about 15 m long x 2.5 m wide, with the emergency room glass on one side.",
+            "source": "inferred",
+            "basis": "SC007: Ananya sits outside the ward, a doctor approaches, and the bed is seen through the glass; a typical hospital corridor suffices."
+          },
+          "features": [
+            {
+              "kind": "window",
+              "what": "Glass wall/window into the emergency room",
+              "where": "Corridor side facing the emergency room; through it the hospital bed with Rohan is seen",
+              "source": "script",
+              "quote": {
+                "page": 6,
+                "text": "Through the glass, a young man lies on a hospital bed."
+              }
+            },
+            {
+              "kind": "door",
+              "what": "Emergency ward entrance",
+              "where": "Corridor wall beside which Ananya sits, outside the ward",
+              "source": "script",
+              "quote": {
+                "page": 6,
+                "text": "Ananya sits outside an emergency ward."
+              }
+            }
+          ]
+        },
+        "lighting": [
+          {
+            "time_of_day": "night",
+            "era": "FLASHBACK_1",
+            "key": {
+              "value": "Overhead fluorescent tube light, dim and slightly flat, with spill from the brighter emergency room through the glass.",
+              "source": "inferred",
+              "basis": "Heading says NIGHT; a 2011 Indian public hospital corridor would use ceiling fluorescents; no light is stated in the scene."
+            },
+            "practicals": {
+              "value": "Ceiling fluorescent tube fittings along the corridor and the lit emergency room behind the glass.",
+              "source": "inferred",
+              "basis": "Night interior in 2011 hospital; practicals match period fittings, no LED panels."
+            },
+            "colour": {
+              "value": "Cool greenish-white fluorescent, slightly desaturated, to suit a tense night.",
+              "source": "inferred",
+              "basis": "Fluorescent hospital lighting of ~2011 and the distressed mood of SC007 (Ananya breaks down)."
+            }
+          }
+        ],
+        "eras": [
+          {
+            "era": "FLASHBACK_1",
+            "description": {
+              "value": "2011 flashback, same night: the corridor outside an emergency ward, where Ananya sits in soaked clothes; the emergency room is glassed so the bed is visible from the corridor.",
+              "source": "script",
+              "quote": {
+                "page": 6,
+                "text": "Ananya sits outside an emergency ward."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "code": "LOC_POLICE_STATION",
+        "name": "Police Station",
+        "parent_code": null,
+        "int_ext": "INT",
+        "scenes": [
+          "SC006"
+        ],
+        "description": {
+          "value": "Interior of a police station, present day, where retired Inspector Vikram receives Ananya and reopens an old case.",
+          "source": "script",
+          "quote": {
+            "page": 5,
+            "text": "SCENE 6 – INT. POLICE STATION – AFTERNOON"
+          }
+        },
+        "floor_plan": {
+          "size": {
+            "value": "Small to mid-size room, about 5 m x 4 m, one desk with two chairs facing each other",
+            "source": "inferred",
+            "basis": "Scene is a two-person conversation with one file and one statement; no other cast or set action is stated."
+          },
+          "features": [
+            {
+              "kind": "furniture",
+              "what": "Old case file, with the witness statement kept inside it",
+              "where": "In Vikram's hands at the meeting; he opens it, then takes the statement out of it",
+              "source": "script",
+              "quote": {
+                "page": 5,
+                "text": "He opens an old case file."
+              }
+            }
+          ]
+        },
+        "lighting": [
+          {
+            "time_of_day": "afternoon",
+            "era": "PRESENT",
+            "key": {
+              "value": "Soft daylight from a side window, camera-left, mid-intensity, diffused through blinds",
+              "source": "inferred",
+              "basis": "Heading says AFTERNOON, INT.; a police office with daylight as the main source is the plain reading, and nothing in the scene contradicts it."
+            },
+            "practicals": {
+              "value": "Ceiling fluorescent tubes switched on at low contribution, plus a desk lamp over the file",
+              "source": "inferred",
+              "basis": "Present-day public office world; the desk lamp serves reading the case file and statement in the scene's words."
+            },
+            "colour": {
+              "value": "Neutral to slightly cool daylight (about 5000 K) mixed with greenish fluorescent fill",
+              "source": "inferred",
+              "basis": "Afternoon daylight combined with institutional fluorescent fixtures typical of a police station; a sober tone suits the scene's revelation."
+            }
+          }
+        ],
+        "eras": []
+      },
+      {
+        "code": "LOC_RIVERSIDE_BRIDGE",
+        "name": "Riverside Bridge",
+        "parent_code": null,
+        "int_ext": "EXT",
+        "scenes": [
+          "SC004",
+          "SC009",
+          "SC011"
+        ],
+        "description": {
+          "value": "bridge railing overlooking river",
+          "source": "script",
+          "quote": {
+            "page": 7,
+            "text": "bridge railing into the river"
+          },
+          "note": "Also in the script: appearance “deserted bridge”"
+        },
+        "floor_plan": {
+          "size": {
+            "value": "Single-span road bridge, about 60 m long and 8 m wide, one lane each way with a narrow pavement and a waist-high railing",
+            "source": "inferred",
+            "basis": "SC004 has a truck passing and people running across; SC009 a motorcycle speeding; so it carries vehicles."
+          },
+          "features": [
+            {
+              "kind": "fixture",
+              "what": "Bridge railing over the river",
+              "where": "along the bridge edge, the drop to the river beyond it",
+              "source": "script",
+              "quote": {
+                "page": 7,
+                "text": "He falls over the bridge railing into the river."
+              }
+            },
+            {
+              "kind": "other",
+              "what": "Open bridge edge",
+              "where": "side of the bridge, away from where Rohan stands",
+              "source": "script",
+              "quote": {
+                "page": 4,
+                "text": "he notices something near the edge of the bridge"
+              }
+            }
+          ]
+        },
+        "lighting": [
+          {
+            "time_of_day": "night",
+            "era": "FLASHBACK_1",
+            "key": {
+              "value": "Low, dim cool moonlit ambient from above with rain haze, sparse and dark",
+              "source": "inferred",
+              "basis": "SC004 is NIGHT, in the rain, on a deserted bridge; only the truck gives a brief extra light."
+            },
+            "practicals": {
+              "value": "Headlights of a passing truck, briefly lighting the faces",
+              "source": "script",
+              "quote": {
+                "page": 4,
+                "text": "A truck passes, briefly illuminating their faces."
+              }
+            },
+            "colour": {
+              "value": "Cool blue-grey, with warm sodium-yellow spill from the lamps and white truck headlights",
+              "source": "inferred",
+              "basis": "SC004 night in the rain; era-2011 roads typically had sodium street lamps."
+            }
+          },
+          {
+            "time_of_day": "night",
+            "era": "PRESENT",
+            "key": {
+              "value": "Dim cool ambient night light with rain haze, sparse and quiet, phone glow on Ananya's face",
+              "source": "inferred",
+              "basis": "SC011 is NIGHT (PRESENT DAY), 11:46 PM on her phone, she stands in the rain."
+            },
+            "practicals": {
+              "value": "Bridge street lamps; phone screen glow",
+              "source": "inferred",
+              "basis": "SC011 phone clock reads 11:46 PM; lamps as the world-typical bridge fixture."
+            },
+            "colour": {
+              "value": "Cool blue-grey with warm lamp pools",
+              "source": "inferred",
+              "basis": "SC011 night rain, matches the flashback's cool palette so the same place reads as the same bridge."
+            }
+          }
+        ],
+        "eras": [
+          {
+            "era": "FLASHBACK_1",
+            "description": {
+              "value": "A deserted bridge at night in the rain, 15 years earlier (2011), with a railing over the river and an edge Rohan runs toward.",
+              "source": "script",
+              "quote": {
+                "page": 3,
+                "text": "deserted bridge"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "props": [
+      {
+        "code": "PROP_ANANYA_LAPTOP",
+        "name": "Ananya's Laptop",
+        "scenes": [
+          "SC012"
+        ],
+        "description": {
+          "value": "laptop computer; Laptop computer",
+          "source": "script",
+          "quote": {
+            "page": 10,
+            "text": "She opens her laptop and creates a new folder."
+          },
+          "note": "Also: “She opens her laptop and creates a new folder.”"
+        }
+      },
+      {
+        "code": "PROP_ANANYA_PHONE",
+        "name": "Ananya's phone",
+        "scenes": [
+          "SC001",
+          "SC010",
+          "SC011",
+          "SC012"
+        ],
+        "description": {
+          "value": "mobile phone receiving calls; displays digital clock 11:46 PM; Displays notification for 1 new voice message; Mobile phone; Displays time 11:46 PM",
+          "source": "script",
+          "quote": {
+            "page": 1,
+            "text": "Her phone vibrates."
+          },
+          "note": "Also: “The clock on Ananya's phone reads 11:46 PM.” “A notification appears: 1 NEW VOICE MESSAGE” “Her phone vibrates.” “The clock on Ananya's phone reads 11:46 PM.”"
+        }
+      },
+      {
+        "code": "PROP_CRICKET_BAT",
+        "name": "Cricket bat",
+        "scenes": [
+          "SC003"
+        ],
+        "description": {
+          "value": "cricket bat; Cricket bat resting against wall",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "A cricket bat rests against the wall."
+          },
+          "note": "Also: “A cricket bat rests against the wall.”"
+        }
+      },
+      {
+        "code": "PROP_CRIME_INVESTIGATION_PHOTOGRAPHS",
+        "name": "Crime investigation photographs",
+        "scenes": [
+          "SC001"
+        ],
+        "description": {
+          "value": "crime investigation photos; Photographs from a crime investigation",
+          "source": "script",
+          "quote": {
+            "page": 1,
+            "text": "photographs from a recent crime investigation"
+          },
+          "note": "Also: “reviewing photographs from a recent crime investigation.”"
+        }
+      },
+      {
+        "code": "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH",
+        "name": "Framed childhood photograph",
+        "scenes": [
+          "SC001",
+          "SC012"
+        ],
+        "description": {
+          "value": "Framed photo of Ananya and Rohan outside old house; framed photo of young Ananya and Rohan outside old house; Turned upright on desk",
+          "source": "script",
+          "quote": {
+            "page": 2,
+            "text": "A framed childhood photograph sits on her desk. It shows Ananya and Rohan standing together outside their old house."
+          },
+          "note": "Also: “A framed childhood photograph sits on her desk. It shows Ananya and Rohan standing together outside their old house.” “The childhood photograph is now upright.”"
+        }
+      },
+      {
+        "code": "PROP_HOSPITAL_BED",
+        "name": "Hospital Bed",
+        "scenes": [
+          "SC007",
+          "SC009"
+        ],
+        "description": {
+          "value": "Hospital bed where Rohan recovers; Hospital bed in emergency room",
+          "source": "script",
+          "quote": {
+            "page": 8,
+            "text": "Ananya sits beside Rohan's bed."
+          },
+          "note": "Also: “Through the glass, a young man lies on a hospital bed.”"
+        }
+      },
+      {
+        "code": "PROP_KITCHEN_CUPBOARD",
+        "name": "Kitchen Cupboard",
+        "scenes": [
+          "SC008"
+        ],
+        "description": {
+          "value": "Old cupboard in kitchen; old kitchen cupboard",
+          "source": "script",
+          "quote": {
+            "page": 6,
+            "text": "Meera takes a photograph from an old cupboard."
+          },
+          "note": "Also: “an old cupboard”"
+        }
+      },
+      {
+        "code": "PROP_OLD_CASSETTE_PLAYER",
+        "name": "Old cassette player",
+        "scenes": [
+          "SC003"
+        ],
+        "description": {
+          "value": "old cassette player with playable tape; Cassette player with recording of Rohan",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "an old cassette player"
+          },
+          "note": "Also: “Inside is an old cassette player and a photograph of the two siblings. She presses PLAY.”"
+        }
+      },
+      {
+        "code": "PROP_OLD_SCHOOLBOOKS",
+        "name": "Old schoolbooks",
+        "scenes": [
+          "SC003"
+        ],
+        "description": {
+          "value": "stack of old schoolbooks; Stack of old schoolbooks on table",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "Old schoolbooks are stacked on the table."
+          },
+          "note": "Also: “Old schoolbooks are stacked on the table.”"
+        }
+      },
+      {
+        "code": "PROP_PASSING_TRUCK",
+        "name": "Passing Truck",
+        "scenes": [
+          "SC004"
+        ],
+        "description": {
+          "value": "Truck driving across bridge; passing truck with headlights",
+          "source": "script",
+          "quote": {
+            "page": 4,
+            "text": "A truck passes, briefly illuminating their faces."
+          },
+          "note": "Also: “A truck passes, briefly illuminating their faces.”"
+        }
+      },
+      {
+        "code": "PROP_PHOTOGRAPH_OF_ROHAN_AND",
+        "name": "Photograph of Rohan and unknown woman",
+        "scenes": [
+          "SC008",
+          "SC010"
+        ],
+        "description": {
+          "value": "photo showing older Rohan next to unknown woman; Shows Rohan standing beside a woman Ananya does not recognise; Photograph placed on table; Photograph of Rohan with an unknown woman",
+          "source": "script",
+          "quote": {
+            "page": 6,
+            "text": "It shows Rohan standing beside a woman Ananya doesn't recognise."
+          },
+          "note": "Also: “It shows Rohan standing beside a woman Ananya doesn't recognise.” “Ananya stares at the photograph.” “It shows Rohan standing beside a woman Ananya doesn't recognise.”"
+        }
+      },
+      {
+        "code": "PROP_PHOTOGRAPH_OF_ROHAN_AND_2",
+        "name": "Photograph of Rohan and Rahul",
+        "scenes": [
+          "SC011"
+        ],
+        "description": {
+          "value": "photo showing Rohan beside Rahul in hospital corridor; Photograph of Rohan and Rahul in hospital corridor",
+          "source": "script",
+          "quote": {
+            "page": 9,
+            "text": "He takes out an old photograph. It shows Rohan standing beside him in a hospital corridor."
+          },
+          "note": "Also: “He takes out an old photograph. It shows Rohan standing beside him in a hospital corridor.”"
+        }
+      },
+      {
+        "code": "PROP_PHOTOGRAPH_OF_THE_TWO",
+        "name": "Photograph of the two siblings",
+        "scenes": [
+          "SC003"
+        ],
+        "description": {
+          "value": "Photograph of Ananya and Rohan in drawer; photo showing Ananya and Rohan",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "and a photograph of the two siblings."
+          },
+          "note": "Also: “a photograph of the two siblings”"
+        }
+      },
+      {
+        "code": "PROP_ROHAN_CASE_FILE",
+        "name": "Rohan's Case File",
+        "scenes": [
+          "SC006"
+        ],
+        "description": {
+          "value": "Police file for Rohan's disappearance; police file folder",
+          "source": "script",
+          "quote": {
+            "page": 5,
+            "text": "He opens an old case file."
+          },
+          "note": "Also: “He opens an old case file.”"
+        }
+      },
+      {
+        "code": "PROP_ROHAN_DESK_DRAWER",
+        "name": "Rohan's Desk Drawer",
+        "scenes": [
+          "SC003"
+        ],
+        "description": {
+          "value": "table drawer; Drawer containing cassette player and photograph",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "She opens a drawer."
+          },
+          "note": "Also: “She opens a drawer.”"
+        }
+      },
+      {
+        "code": "PROP_ROHAN_OLD_PHONE",
+        "name": "Rohan's old phone",
+        "scenes": [
+          "SC011"
+        ],
+        "description": {
+          "value": "Rohan's phone holding the messages he recorded for Ananya; Rahul plays the final recording on it; old mobile phone containing audio recordings",
+          "source": "script",
+          "quote": {
+            "page": 9,
+            "text": "He recorded messages for you. He asked me to deliver them if I ever found you."
+          },
+          "note": "Also: “He takes out Rohan's old phone.”"
+        }
+      },
+      {
+        "code": "PROP_ROHAN_SMALL_BACKPACK",
+        "name": "Rohan's Small Backpack",
+        "scenes": [
+          "SC004"
+        ],
+        "description": {
+          "value": "Small backpack held by Rohan; small backpack",
+          "source": "script",
+          "quote": {
+            "page": 3,
+            "text": "holding a small backpack."
+          },
+          "note": "Also: “holding a small backpack”"
+        }
+      },
+      {
+        "code": "PROP_SPEEDING_MOTORCYCLE",
+        "name": "Speeding Motorcycle",
+        "scenes": [
+          "SC009"
+        ],
+        "description": {
+          "value": "speeding motorcycle; Motorcycle that hits Rohan",
+          "source": "script",
+          "quote": {
+            "page": 7,
+            "text": "a motorcycle speeding towards her"
+          },
+          "note": "Also: “Rohan sees a motorcycle speeding towards her. He runs forward and pushes her away. The motorcycle hits him.”"
+        }
+      },
+      {
+        "code": "PROP_WITNESS_STATEMENT",
+        "name": "Witness statement",
+        "scenes": [
+          "SC006"
+        ],
+        "description": {
+          "value": "Police statement document with Ananya's signature; written statement bearing Ananya's signature; signed at the bottom with Ananya's signature (she says she never signed it)",
+          "source": "script",
+          "quote": {
+            "page": 5,
+            "text": "He takes out a statement. Ananya reads it. The signature at the bottom belongs to her."
+          },
+          "note": "Also: “He takes out a statement. Ananya reads it. The signature at the bottom belongs to her.” “The signature at the bottom belongs to her.”"
+        }
+      }
+    ],
+    "style": {
+      "aspect_ratio": {
+        "value": "2.39:1",
+        "source": "inferred",
+        "basis": "A cinematic drama with wide exterior compositions on the riverside bridge (SC004, SC009, SC011) and two-person intimate interiors; nothing in the script asks for a different frame. A production choice, to confirm at G1."
+      },
+      "fps": 24,
+      "look": {
+        "value": "Grounded, intimate psychological drama-thriller: naturalistic handheld-leaning camera close to Ananya, low-key interiors, heavy rain and wet reflective surfaces outdoors, practical-motivated light (desk lamps, phone glow, headlights, fluorescents), restrained contrast with deep but not crushed blacks.",
+        "source": "inferred",
+        "basis": "The script is a missing-brother mystery told through a night phone call, rain on the apartment windows (SC001), a rainy bridge (SC004, SC011), an untouched bedroom and a police case file; the inferred set lighting is already practical-motivated (desk lamp, truck headlights, ward fluorescents)."
+      },
+      "palette": {
+        "value": "Present day: desaturated cool blue-grey and slate, with warm amber practicals (lamps, kitchen light) as the only warmth; skin tones kept natural.",
+        "source": "inferred",
+        "basis": "Rain, night and grief carry most present-day scenes (SC001, SC003, SC005, SC008, SC010, SC011); the inferred set colours already pair cool rain light with warm amber practicals."
+      },
+      "references": {
+        "value": "Visual direction only, no specific film to copy: rain-soaked urban night drama, naturalistic Indian family interiors, observational hospital realism.",
+        "source": "inferred",
+        "basis": "Settings in the script: high-rise apartment, ancestral house, police station, hospital corridor, riverside bridge; Indian family names and 'Didi' in SC009."
+      },
+      "rules": [],
+      "timelines": [
+        {
+          "era": "FLASHBACK_1",
+          "look": {
+            "value": "2011 flashbacks: slightly softer image with gentle halation on highlights and fine grain, period-correct 2011 details (older phones, CRT-era fittings, tube lights), same naturalistic camera so the SC009 replay reads as the same event seen anew.",
+            "source": "inferred",
+            "basis": "SC004, SC007, SC009 are headed FLASHBACK – 2011; SC009 replays the earlier scene 'from a different perspective', so the flashback must be clearly distinct from the present yet consistent with itself."
+          },
+          "palette": {
+            "value": "Warmer and slightly greener than the present: sodium-orange street and headlight spill, green-white hospital fluorescents, lifted blacks.",
+            "source": "inferred",
+            "basis": "Night bridge with truck headlights (SC004 'A truck passes, briefly illuminating their faces.') and the emergency ward under fluorescents (SC007); contrasts with the cool present-day palette."
+          }
+        }
+      ]
+    },
+    "continuity": [
+      {
+        "scene_code": "SC001",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC001",
+        "entity_code": "VOICE",
+        "state_in": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC002",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC002",
+        "entity_code": "MEERA",
+        "state_in": {
+          "look_code": "MEERA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "MEERA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC003",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC003",
+        "entity_code": "ROHAN",
+        "state_in": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC004",
+        "entity_code": "ANANYA_YOUNG",
+        "state_in": {
+          "look_code": "ANANYA_YOUNG_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_YOUNG_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC004",
+        "entity_code": "ROHAN",
+        "state_in": {
+          "look_code": "ROHAN_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ROHAN_LOOK_01",
+          "holding": [
+            "PROP_ROHAN_SMALL_BACKPACK"
+          ],
+          "condition": [
+            "standing in the rain, clothes wet"
+          ]
+        },
+        "evidence": [
+          {
+            "page": 4,
+            "text": "Rohan remains standing in the rain."
+          }
+        ]
+      },
+      {
+        "scene_code": "SC005",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC005",
+        "entity_code": "MEERA",
+        "state_in": {
+          "look_code": "MEERA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "MEERA_LOOK_01",
+          "holding": [],
+          "condition": [
+            "crying, tearful"
+          ]
+        },
+        "evidence": [
+          {
+            "page": 5,
+            "text": "Meera starts crying."
+          }
+        ]
+      },
+      {
+        "scene_code": "SC006",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC006",
+        "entity_code": "VIKRAM",
+        "state_in": {
+          "look_code": "VIKRAM_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "VIKRAM_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC007",
+        "entity_code": "ANANYA_YOUNG",
+        "state_in": {
+          "look_code": "ANANYA_YOUNG_OUTFIT_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_YOUNG_OUTFIT_01",
+          "holding": [],
+          "condition": [
+            "clothes soaked"
+          ]
+        },
+        "evidence": [
+          {
+            "page": 6,
+            "text": "Her clothes are soaked."
+          }
+        ]
+      },
+      {
+        "scene_code": "SC007",
+        "entity_code": "DOCTOR",
+        "state_in": {
+          "look_code": "DOCTOR_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "DOCTOR_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC007",
+        "entity_code": "ROHAN",
+        "state_in": {
+          "look_code": "ROHAN_LOOK_01",
+          "holding": [
+            "PROP_ROHAN_SMALL_BACKPACK"
+          ],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ROHAN_LOOK_01",
+          "holding": [],
+          "condition": [
+            "unconscious on hospital bed",
+            "face partially covered"
+          ]
+        },
+        "evidence": [
+          {
+            "page": 6,
+            "text": "Through the glass, a young man lies on a hospital bed."
+          },
+          {
+            "page": 6,
+            "text": "His face is partially covered."
+          }
+        ]
+      },
+      {
+        "scene_code": "SC008",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC008",
+        "entity_code": "MEERA",
+        "state_in": {
+          "look_code": "MEERA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "MEERA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC009",
+        "entity_code": "ANANYA_YOUNG",
+        "state_in": {
+          "look_code": "ANANYA_YOUNG_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_YOUNG_LOOK_01",
+          "holding": [],
+          "condition": [
+            "crying",
+            "clothes soaked"
+          ]
+        },
+        "evidence": [
+          {
+            "page": 8,
+            "text": "Ananya starts crying."
+          }
+        ]
+      },
+      {
+        "scene_code": "SC009",
+        "entity_code": "ROHAN",
+        "state_in": {
+          "look_code": "ROHAN_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ROHAN_LOOK_01",
+          "holding": [],
+          "condition": [
+            "injured (hit by motorcycle, fell into river)",
+            "in hospital bed, awake"
+          ]
+        },
+        "evidence": [
+          {
+            "page": 7,
+            "text": "The motorcycle hits him."
+          },
+          {
+            "page": 8,
+            "text": "He slowly opens his eyes."
+          }
+        ]
+      },
+      {
+        "scene_code": "SC009",
+        "entity_code": "YOUNG_RAHUL",
+        "state_in": {
+          "look_code": "YOUNG_RAHUL_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "YOUNG_RAHUL_LOOK_01",
+          "holding": [],
+          "condition": [
+            "soaked from the river, hair and clothes wet, on the rainy night"
+          ]
+        },
+        "evidence": [
+          {
+            "page": 7,
+            "text": "A man jumps into the water."
+          }
+        ]
+      },
+      {
+        "scene_code": "SC010",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [
+            "PROP_ANANYA_PHONE"
+          ],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC010",
+        "entity_code": "VOICE",
+        "state_in": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC011",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC011",
+        "entity_code": "VOICE",
+        "state_in": {
+          "look_code": "VOICE_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "VOICE_LOOK_01",
+          "holding": [
+            "PROP_PHOTOGRAPH_OF_ROHAN_AND_2",
+            "PROP_ROHAN_OLD_PHONE"
+          ],
+          "condition": [
+            "out in the rain at night"
+          ]
+        },
+        "evidence": [
+          {
+            "page": 9,
+            "text": "She stands in the rain."
+          },
+          {
+            "page": 9,
+            "text": "A man approaches from the other side of the bridge."
+          }
+        ]
+      },
+      {
+        "scene_code": "SC011",
+        "entity_code": "ROHAN",
+        "state_in": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC012",
+        "entity_code": "ANANYA",
+        "state_in": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": "ANANYA_LOOK_01",
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      },
+      {
+        "scene_code": "SC012",
+        "entity_code": "ROHAN",
+        "state_in": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "state_out": {
+          "look_code": null,
+          "holding": [],
+          "condition": []
+        },
+        "evidence": []
+      }
+    ],
+    "eras": [
+      {
+        "id": "FLASHBACK_1",
+        "kind": "flashback",
+        "when": "15 years ago",
+        "scenes": [
+          "SC004",
+          "SC007",
+          "SC009"
+        ]
+      }
+    ],
+    "writer_answers": [
+      {
+        "question_id": "1348177b-cc1d-464d-a27f-ff9f11679cf2",
+        "question": "In Scene 9 (2011 flashback, Riverside Bridge), \"A man jumps into the water\". In Scene 11 Rahul says he is the one who pulled Rohan out of the river, so we take this man to be Rahul. Scene 4 places 2011 about 15 years before the present day. Should Rahul in 2011 be played as a visibly younger man (a separate \"young Rahul\" look or casting), or is he barely seen, so the present-day actor can play him?",
+        "answer": "SC009 – Young Rahul: Rahul was approximately 20 years old in 2011 and 35 in 2026. He should be portrayed as a younger version of the present-day character, preferably through separate casting or appropriate age makeup.",
+        "by": "guest@eros.local",
+        "about": [
+          "SC009",
+          "VOICE"
+        ]
+      },
+      {
+        "question_id": "aa1da2b1-70da-4250-9fa8-db8c256f60d7",
+        "question": "SC004/SC009: SC009 says \"The earlier scene plays again, but this time from a different perspective\", yet SC004 is headed NIGHT with rain (\"Rohan remains standing in the rain.\") and SC009 is headed EVENING with no rain, and SC007 (the hospital, after the accident) is at night. Is the SC009 replay the same rainy night as SC004, or does it deliberately look different (evening, dry)?",
+        "answer": "SC004/SC009 – Bridge continuity: SC009 is a replay of the exact incident shown in SC004, from a different camera perspective. Both scenes must take place on the same rainy night in 2011. Correct SC009's heading from EVENING to NIGHT and explicitly retain the rain. Maintain consistent costumes, lighting and environmental conditions. Only the perspective and revealed information should change.",
+        "by": "guest@eros.local",
+        "about": [
+          "SC009",
+          "LOC_RIVERSIDE_BRIDGE"
+        ]
+      },
+      {
+        "question_id": "e8a8a20b-a95f-4b4e-8afb-db423dab241e",
+        "question": "SC011: \"Ananya recognises him immediately.\" and she calls him \"Rohan?\", but he answers \"My name is Rahul.\" Should Rahul physically resemble Rohan (casting and make-up built so he could pass for him as an adult), or does Ananya mistake him only because of the dark, the rain and the familiar phone voice?",
+        "answer": "SC011 – Rahul's resemblance to Rohan: Rahul does NOT physically resemble Rohan. Ananya mistakes him for Rohan because of the familiar phone voice, darkness, rain and her emotional expectation of seeing her brother. Rahul is a separate character with a distinct appearance.",
+        "by": "guest@eros.local",
+        "about": [
+          "SC011",
+          "VOICE"
+        ]
+      }
+    ],
+    "settled": [
+      {
+        "about": [
+          "PROP_HOSPITAL_BED"
+        ],
+        "decision": "Hospital Bed was found by 1 of 2 reads. → The bed is real and must be shown. SC007 p6: \"Through the glass, a young man lies on a hospital bed.\" SC009 p8: \"Ananya sits beside Rohan's bed.\" Added to both scene records."
+      },
+      {
+        "about": [
+          "SC007"
+        ],
+        "decision": "SC007 has a character the roster lacks: \"Young man\". → The young man is Rohan: the doctor has just said \"We found him near the river.\" Added ROHAN (on screen, silent) to the SC007 record. No new character."
+      },
+      {
+        "about": [
+          "SC008"
+        ],
+        "decision": "SC008 has a prop the roster lacks: \"Table\". → A generic kitchen table that the photograph is only set down on. It is set furniture for the kitchen, not a prop."
+      },
+      {
+        "about": [
+          "SC009"
+        ],
+        "decision": "SC009 has a character the roster lacks: \"A man\". → The man who jumps into the water is Rahul (VOICE): in SC011 he says \"I was the person who pulled your brother out of the river.\" Added VOICE to the SC009 record. No new character."
+      },
+      {
+        "about": [
+          "SC009"
+        ],
+        "decision": "SC009 has a location the roster lacks: \"Hospital\". → Added location LOC_HOSPITAL (evidence: \"The scene cuts to the hospital.\") with SC009 in its scenes, and made it the parent of LOC_HOSPITAL_CORRIDOR. SC009's own location stays the bridge from its heading. Scheduling must treat its hospital half as a second set."
+      },
+      {
+        "about": [
+          "PROP_ROHAN_OLD_PHONE"
+        ],
+        "decision": "Rohan's old phone: the description \"Rohan's mobile phone storing voice recordings\" cites words that are not in the script. → Rejected the description whose quote joined two non-adjacent SC011 sentences. Re-added it with the real quote: \"He recorded messages for you. He asked me to deliver them if I ever found you.\""
+      },
+      {
+        "about": [
+          "SC001"
+        ],
+        "decision": "Should the dialogue for the unknown caller (VOICE) in SC001 and SC010 be voiced by the actor playing Rahul, by Rohan via audio recording playback, or by a distinct voice talent? → The script answers this. In SC011, Ananya asks \"Then who called me?\" and Rahul answers \"I did.\" The SC010 VOICE lines also respond live to Ananya. So VOICE is voiced by Rahul's actor, and the cues VOICE/STRANGER/RAHUL are one character."
+      },
+      {
+        "about": [
+          "SC009"
+        ],
+        "decision": "Scene 9 is headed EXT. RIVERSIDE BRIDGE – EVENING but cuts to a hospital room ('The scene cuts to the hospital. Ananya sits beside Rohan's bed') without a new scene heading or INT/EXT label. Should the hospital sequence be scheduled and filmed as a separate interior set? → This is a production decision, not a writer question; the script is clear that the second half of SC009 is at Rohan's hospital bedside. LOC_HOSPITAL was added and SC009 is listed there. Assumption: it is shot as a separate interior hospital set, apart from the bridge exterior."
+      },
+      {
+        "about": [
+          "SC009"
+        ],
+        "decision": "Asked the writer: In Scene 9 (2011 flashback, Riverside Bridge), \"A man jumps into the water\". In Scene 11 Rahul says he is the one who pulled Rohan out of the river, so we take this man to be Rahul. Scene 4 places 2011 about 15 years before the present day. Should Rahul in 2011 be played as a visibly younger man (a separate \"young Rahul\" look or casting), or is he barely seen, so the present-day actor can play him? → Applied the writer's answer: added age version Young Rahul (YOUNG_RAHUL) for SC009 and moved SC009's record from present-day Rahul (VOICE) to him. Also applied the bridge answer: SC009 set to NIGHT (same rainy night as SC004). Young Rahul's variant_of \"Rahul\" and age 20 were refused as out of scope and need a person."
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_code": "SC001",
+      "era": "PRESENT",
+      "time_of_day": "night",
+      "location_code": "LOC_ANANYA_APARTMENT",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "VOICE",
+          "on_screen": false,
+          "look_code": null
+        }
+      ],
+      "props": [
+        "PROP_CRIME_INVESTIGATION_PHOTOGRAPHS",
+        "PROP_ANANYA_PHONE",
+        "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH"
+      ]
+    },
+    {
+      "scene_code": "SC002",
+      "era": "PRESENT",
+      "time_of_day": "afternoon",
+      "location_code": "LOC_ANCESTRAL_HOUSE",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "MEERA",
+          "on_screen": true,
+          "look_code": "MEERA_LOOK_01"
+        }
+      ],
+      "props": []
+    },
+    {
+      "scene_code": "SC003",
+      "era": "PRESENT",
+      "time_of_day": "evening",
+      "location_code": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "ROHAN",
+          "on_screen": false,
+          "look_code": null
+        }
+      ],
+      "props": [
+        "PROP_CRICKET_BAT",
+        "PROP_OLD_SCHOOLBOOKS",
+        "PROP_ROHAN_DESK_DRAWER",
+        "PROP_OLD_CASSETTE_PLAYER",
+        "PROP_PHOTOGRAPH_OF_THE_TWO"
+      ]
+    },
+    {
+      "scene_code": "SC004",
+      "era": "FLASHBACK_1",
+      "time_of_day": "night",
+      "location_code": "LOC_RIVERSIDE_BRIDGE",
+      "cast": [
+        {
+          "code": "ANANYA_YOUNG",
+          "on_screen": true,
+          "look_code": "ANANYA_YOUNG_LOOK_01"
+        },
+        {
+          "code": "ROHAN",
+          "on_screen": true,
+          "look_code": "ROHAN_LOOK_01"
+        }
+      ],
+      "props": [
+        "PROP_ROHAN_SMALL_BACKPACK",
+        "PROP_PASSING_TRUCK"
+      ]
+    },
+    {
+      "scene_code": "SC005",
+      "era": "PRESENT",
+      "time_of_day": "night",
+      "location_code": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "MEERA",
+          "on_screen": true,
+          "look_code": "MEERA_LOOK_01"
+        }
+      ],
+      "props": []
+    },
+    {
+      "scene_code": "SC006",
+      "era": "PRESENT",
+      "time_of_day": "afternoon",
+      "location_code": "LOC_POLICE_STATION",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "VIKRAM",
+          "on_screen": true,
+          "look_code": "VIKRAM_LOOK_01"
+        }
+      ],
+      "props": [
+        "PROP_ROHAN_CASE_FILE",
+        "PROP_WITNESS_STATEMENT"
+      ]
+    },
+    {
+      "scene_code": "SC007",
+      "era": "FLASHBACK_1",
+      "time_of_day": "night",
+      "location_code": "LOC_HOSPITAL_CORRIDOR",
+      "cast": [
+        {
+          "code": "ANANYA_YOUNG",
+          "on_screen": true,
+          "look_code": "ANANYA_YOUNG_OUTFIT_01"
+        },
+        {
+          "code": "DOCTOR",
+          "on_screen": true,
+          "look_code": "DOCTOR_LOOK_01"
+        },
+        {
+          "code": "ROHAN",
+          "on_screen": true,
+          "look_code": "ROHAN_LOOK_01"
+        }
+      ],
+      "props": [
+        "PROP_HOSPITAL_BED"
+      ]
+    },
+    {
+      "scene_code": "SC008",
+      "era": "PRESENT",
+      "time_of_day": "night",
+      "location_code": "LOC_ANCESTRAL_HOUSE_KITCHEN",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "MEERA",
+          "on_screen": true,
+          "look_code": "MEERA_LOOK_01"
+        }
+      ],
+      "props": [
+        "PROP_KITCHEN_CUPBOARD",
+        "PROP_PHOTOGRAPH_OF_ROHAN_AND"
+      ]
+    },
+    {
+      "scene_code": "SC009",
+      "era": "FLASHBACK_1",
+      "time_of_day": "night",
+      "location_code": "LOC_RIVERSIDE_BRIDGE",
+      "cast": [
+        {
+          "code": "ANANYA_YOUNG",
+          "on_screen": true,
+          "look_code": "ANANYA_YOUNG_LOOK_01"
+        },
+        {
+          "code": "ROHAN",
+          "on_screen": true,
+          "look_code": "ROHAN_LOOK_01"
+        },
+        {
+          "code": "YOUNG_RAHUL",
+          "on_screen": true,
+          "look_code": "YOUNG_RAHUL_LOOK_01"
+        }
+      ],
+      "props": [
+        "PROP_SPEEDING_MOTORCYCLE",
+        "PROP_HOSPITAL_BED"
+      ]
+    },
+    {
+      "scene_code": "SC010",
+      "era": "PRESENT",
+      "time_of_day": "night",
+      "location_code": "LOC_ANCESTRAL_HOUSE",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "VOICE",
+          "on_screen": false,
+          "look_code": null
+        }
+      ],
+      "props": [
+        "PROP_PHOTOGRAPH_OF_ROHAN_AND",
+        "PROP_ANANYA_PHONE"
+      ]
+    },
+    {
+      "scene_code": "SC011",
+      "era": "PRESENT",
+      "time_of_day": "night",
+      "location_code": "LOC_RIVERSIDE_BRIDGE",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "VOICE",
+          "on_screen": true,
+          "look_code": "VOICE_LOOK_01"
+        },
+        {
+          "code": "ROHAN",
+          "on_screen": false,
+          "look_code": null
+        }
+      ],
+      "props": [
+        "PROP_ANANYA_PHONE",
+        "PROP_PHOTOGRAPH_OF_ROHAN_AND_2",
+        "PROP_ROHAN_OLD_PHONE"
+      ]
+    },
+    {
+      "scene_code": "SC012",
+      "era": "PRESENT",
+      "time_of_day": "morning",
+      "location_code": "LOC_ANANYA_APARTMENT",
+      "cast": [
+        {
+          "code": "ANANYA",
+          "on_screen": true,
+          "look_code": "ANANYA_LOOK_01"
+        },
+        {
+          "code": "ROHAN",
+          "on_screen": false,
+          "look_code": null
+        }
+      ],
+      "props": [
+        "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH",
+        "PROP_ANANYA_LAPTOP",
+        "PROP_ANANYA_PHONE"
+      ]
+    }
+  ],
+  "to_confirm_at_g1": [
+    {
+      "at": "ANANYA",
+      "message": "Ananya's scale cue: \"Slightly taller than her mother Meera, shorter than an average adult man at the desk or doorway\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's appearance: \"Lean, alert woman in her mid-thirties with dark shoulder-length hair and a guarded, observant manner\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's eyes: \"Dark brown, almond-shaped\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's face: \"Oval face, strong straight brows, alert and watchful expression, faint tired lines under the eyes\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's hair: \"Black, shoulder-length, straight with slight wave, usually tied back loosely\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's skin: \"Warm medium brown skin, natural texture\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's build: \"Slim, lean, medium build\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's height: \"About 165 cm\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's handedness: \"Right-handed\" (inferred)"
+    },
+    {
+      "at": "ANANYA_LOOK_01",
+      "message": "ANANYA_LOOK_01's costume: \"Plain dark kurta or simple shirt with jeans, comfortable flat shoes, a light shoulder bag when out\" (inferred)"
+    },
+    {
+      "at": "ANANYA_LOOK_01",
+      "message": "ANANYA_LOOK_01's hair makeup: \"Minimal make-up, kajal, hair loosely tied back; tired look at night\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's voice pace: \"Measured, quickening when confronting\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's voice accent: \"Mumbai urban Hindi-English, neutral\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's voice timbre: \"Mid-range, slightly husky, controlled\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's voice language: \"Hindi with natural English words (Mumbai urban)\" (inferred)"
+    },
+    {
+      "at": "ANANYA",
+      "message": "Ananya's voice age sound: \"Early thirties, adult woman\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's scale cue: \"Taller than Rohan (18) by a few centimetres; he calls her 'Didi'\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's appearance: \"Slim 19-year-old with long loose dark hair, same face and eyes as adult Ananya, angry and impulsive\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's eyes: \"Dark brown, almond-shaped, same as adult\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's face: \"Same oval face and strong straight brows as adult Ananya, rounder cheeks, no tired lines, defiant expression\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's hair: \"Black, same colour as adult, longer past shoulders, worn loose\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's skin: \"Warm medium brown, same as adult, smoother\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's build: \"Slim, slightly slighter than adult\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's height: \"About 165 cm, same as adult\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG",
+      "message": "Young Ananya's handedness: \"Right-handed\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG_OUTFIT_01",
+      "message": "ANANYA_YOUNG_OUTFIT_01's hair makeup: \"No make-up, long hair loose and wet, plastered to shoulders\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG_LOOK_01",
+      "message": "ANANYA_YOUNG_LOOK_01's costume: \"Plain casual kurta top and jeans, simple flat footwear, no bag; same garments as OUTFIT_01 when dry (rain-dampening only)\" (inferred)"
+    },
+    {
+      "at": "ANANYA_YOUNG_LOOK_01",
+      "message": "ANANYA_YOUNG_LOOK_01's hair makeup: \"No make-up, long hair loose, damp from rain\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's age: \"about 40\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's scale cue: \"Adult standing, head clearly above seated teenage Ananya; about a head taller than her\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's appearance: \"Tired night-shift emergency doctor in his early 40s, composed and kind but weary, in a white coat with a stethoscope\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's eyes: \"Dark brown\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's face: \"Oval face, light stubble, faint shadows under the eyes, gentle expression\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's hair: \"Short black hair, neatly cut, a few grey strands at the temples\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's skin: \"Medium brown, slightly dull from fatigue\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's build: \"Average, slightly lean\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's height: \"About 175 cm\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's handedness: \"Right-handed\" (inferred)"
+    },
+    {
+      "at": "DOCTOR_LOOK_01",
+      "message": "DOCTOR_LOOK_01's costume: \"Slightly creased white doctor's coat over a plain pale blue shirt and dark trousers, stethoscope round the neck, hospital ID badge, 2011-era plain styling\" (inferred)"
+    },
+    {
+      "at": "DOCTOR_LOOK_01",
+      "message": "DOCTOR_LOOK_01's hair makeup: \"No make-up; hair neat but slightly dishevelled; faint sweat sheen and tired eyes\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's voice pace: \"Measured and steady, with a pause before 'He's being treated.'\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's voice accent: \"Indian English, educated and neutral\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's voice timbre: \"Medium-low, warm but tired baritone\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's voice language: \"English, with Indian cadence\" (inferred)"
+    },
+    {
+      "at": "DOCTOR",
+      "message": "Doctor's voice age sound: \"Around 40, mature\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's scale cue: \"Slightly shorter than Ananya; stands in the doorway at about door-frame height minus a hand.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's appearance: \"A 58-year-old Indian widowed-looking matriarch of a modest ancestral home, guarded and tired, carrying a long-held secret.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's eyes: \"Dark brown, slightly reddened rims.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's face: \"Lined, expressive face with deep nasolabial lines and tired, watchful expression.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's hair: \"Dark hair streaked with grey, long, worn in a low bun.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's skin: \"Warm medium brown, matte, with age lines and slight under-eye shadow.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's build: \"Slight to medium, slightly stooped.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's height: \"About 160 cm.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's handedness: \"Right-handed.\" (inferred)"
+    },
+    {
+      "at": "MEERA_LOOK_01",
+      "message": "MEERA_LOOK_01's costume: \"Plain cotton saree in muted dusty blue with a simple border, cardigan-free, worn daily at home.\" (inferred)"
+    },
+    {
+      "at": "MEERA_LOOK_01",
+      "message": "MEERA_LOOK_01's hair makeup: \"No make-up; hair in low bun; natural tear-reddened eyes in SC005 and SC008.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's voice pace: \"Measured and clipped, slowing on admissions.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's voice accent: \"Neutral Indian-English / Hindi-inflected.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's voice timbre: \"Low-mid, slightly husky, breaks when upset.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's voice language: \"Hindi, with occasional English.\" (inferred)"
+    },
+    {
+      "at": "MEERA",
+      "message": "Meera's voice age sound: \"Late 50s, slightly worn.\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's scale cue: \"Slightly shorter or level with Ananya at shoulder-to-eyebrow height; the small backpack reads small on his frame\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's eyes: \"Dark brown\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's hair: \"Short, dark, slightly tousled black hair, school-boy cut\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's skin: \"Medium brown, warm undertone\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's build: \"Slim, lean teenage build, not yet filled out\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's height: \"About 172 cm, slightly taller than or level with Ananya (19)\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's handedness: \"Right-handed\" (inferred)"
+    },
+    {
+      "at": "ROHAN_LOOK_01",
+      "message": "ROHAN_LOOK_01's costume: \"Plain casual school-age clothes: dark half-sleeve shirt over a t-shirt, dark trousers, sneakers; clothes soaked in SC004 rain and SC009; hospital gown/blanket in SC007 and SC009 bed scenes\" (inferred)"
+    },
+    {
+      "at": "ROHAN_LOOK_01",
+      "message": "ROHAN_LOOK_01's hair makeup: \"Hair wet and flat in SC004 rain and after river; SC007 face partially covered by dressing or oxygen mask; SC009 pale, bruised cheek and scrapes, no heavy make-up\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's voice pace: \"Quick and impulsive in SC004; slow and halting in SC009\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's voice accent: \"Neutral Indian urban accent\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's voice timbre: \"Light tenor, warm, earnest; urgent in SC004, weak and hoarse in SC009\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's voice language: \"Hindi (conversational, with occasional English words)\" (inferred)"
+    },
+    {
+      "at": "ROHAN",
+      "message": "Rohan's voice age sound: \"Late teen, around 18, youthful and slightly breaking\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's scale cue: \"Sits across a desk from Ananya in SC006 and handles a case file and a single-page statement, hands about the size of the file's width\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's eyes: \"Dark brown, tired, with faint bags beneath\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's face: \"Lined, weathered oval face with deep nasolabial folds, a trimmed grey-flecked moustache, heavy-lidded watchful expression\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's hair: \"Short, thinning, mostly grey hair, neatly combed to one side\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's skin: \"Medium brown, slightly sun-weathered with fine creases around the eyes\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's build: \"Medium, slightly stocky frame, a little heavy at the middle, upright posture\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's height: \"About 172 cm, slightly taller than Ananya\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's handedness: \"Right-handed\" (inferred)"
+    },
+    {
+      "at": "VIKRAM_LOOK_01",
+      "message": "VIKRAM_LOOK_01's costume: \"Plain full-sleeve cotton shirt in muted blue-grey, untucked-looking but neat, dark trousers, worn leather sandals or old black shoes; no uniform\" (inferred)"
+    },
+    {
+      "at": "VIKRAM_LOOK_01",
+      "message": "VIKRAM_LOOK_01's hair makeup: \"No make-up; grey hair combed flat, moustache trimmed, light natural skin texture and under-eye shadows\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's voice pace: \"Slow and deliberate, with a pause before difficult answers\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's voice accent: \"Indian English, North Indian inflection, measured\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's voice timbre: \"Low, dry baritone with a slight rasp\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's voice language: \"English, with occasional Hindi words\" (inferred)"
+    },
+    {
+      "at": "VIKRAM",
+      "message": "Inspector Vikram's voice age sound: \"Early 50s, slightly rough\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's scale cue: \"Slightly taller than Ananya, roughly a head over her shoulder when they face each other on the bridge\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's appearance: \"A quiet man of 35 with a lean build and watchful dark eyes, plain and unremarkable, carrying an old photograph and a phone.\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's eyes: \"Dark brown, tired and steady\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's hair: \"Short, dark, neatly cut black hair, slightly tousled\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's skin: \"Medium brown, South Asian skin tone, light stubble shadow\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's build: \"Medium, lean-athletic build\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's height: \"Around 175 cm\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's handedness: \"right-handed\" (inferred)"
+    },
+    {
+      "at": "VOICE_LOOK_01",
+      "message": "VOICE_LOOK_01's costume: \"Dark charcoal jacket over a plain dark shirt, dark trousers and worn leather shoes, rain-dampened\" (inferred)"
+    },
+    {
+      "at": "VOICE_LOOK_01",
+      "message": "VOICE_LOOK_01's hair makeup: \"Short dark hair damp from rain, light stubble, no cosmetic makeup, tired under-eyes\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's voice pace: \"Slow, measured, with pauses\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's voice accent: \"Neutral urban Indian English/Hindi accent\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's voice timbre: \"Warm, low-medium male, slightly husky, soft and familiar\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's voice language: \"Hindi with natural English words\" (inferred)"
+    },
+    {
+      "at": "VOICE",
+      "message": "Rahul's voice age sound: \"Mid-30s adult male\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL",
+      "message": "Young Rahul's scale cue: \"Slimmer and slightly shorter than present-day Rahul; clearly taller than young Ananya, and visibly different in face and frame from Rohan.\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL",
+      "message": "Young Rahul's eyes: \"Dark brown, wide and alert.\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL",
+      "message": "Young Rahul's face: \"Younger version of present-day Rahul: smooth clean-shaven face, softer jaw, no tired lines, open and determined expression. Distinct from Rohan's face.\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL",
+      "message": "Young Rahul's hair: \"Short dark black hair, a little longer and fuller than at 35, soaked flat after the jump.\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL",
+      "message": "Young Rahul's skin: \"Medium brown, South Asian skin tone, smooth and clean-shaven, wet with rain and river water.\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL",
+      "message": "Young Rahul's build: \"Lean, athletic, slighter than at 35.\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL",
+      "message": "Young Rahul's height: \"Around 173 cm.\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL",
+      "message": "Young Rahul's handedness: \"right-handed\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL_LOOK_01",
+      "message": "YOUNG_RAHUL_LOOK_01's costume: \"Plain dark casual shirt and dark trousers, simple everyday shoes, completely soaked from the river. Nothing carried from the present (no photograph, no phone, no charcoal jacket). Dressed apart from Rohan's outfit.\" (inferred)"
+    },
+    {
+      "at": "YOUNG_RAHUL_LOOK_01",
+      "message": "YOUNG_RAHUL_LOOK_01's hair makeup: \"Dark hair plastered wet to the forehead, water running down the face, clean-shaven, no cosmetic makeup; age 20 through smooth skin.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANANYA_APARTMENT",
+      "message": "Ananya's Apartment's size: \"Compact one-bedroom high-rise flat, roughly 45 sq m, open living area with a desk against the window wall\" (inferred)"
+    },
+    {
+      "at": "LOC_ANANYA_APARTMENT@night",
+      "message": "Ananya's Apartment's key at night: \"Low warm desk lamp over the desk as key, soft and directional, rest of room in shadow\" (inferred)"
+    },
+    {
+      "at": "LOC_ANANYA_APARTMENT@night",
+      "message": "Ananya's Apartment's practicals at night: \"Desk lamp, phone screen glow (INCOMING CALL), faint hallway light in background\" (inferred)"
+    },
+    {
+      "at": "LOC_ANANYA_APARTMENT@night",
+      "message": "Ananya's Apartment's colour at night: \"Warm tungsten amber at the desk against cool blue-grey rain light from the windows\" (inferred)"
+    },
+    {
+      "at": "LOC_ANANYA_APARTMENT@morning",
+      "message": "Ananya's Apartment's key at morning: \"Soft diffused daylight from the windows, falling across the desk\" (inferred)"
+    },
+    {
+      "at": "LOC_ANANYA_APARTMENT@morning",
+      "message": "Ananya's Apartment's practicals at morning: \"Laptop screen and phone screen lighting up; lamp off\" (inferred)"
+    },
+    {
+      "at": "LOC_ANANYA_APARTMENT@morning",
+      "message": "Ananya's Apartment's colour at morning: \"Clean neutral-cool daylight with a gentle warm lift, hopeful against SC001's night\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE",
+      "message": "Ancestral House's size: \"Modest two-storey family home with a small front yard and a doorstep porch; about 120 sq m inside.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE@afternoon",
+      "message": "Ancestral House's key at afternoon: \"Natural daylight from a high afternoon sun, soft and slightly overcast, falling on the front facade.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE@afternoon",
+      "message": "Ancestral House's practicals at afternoon: \"None lit; a dim interior glow visible through the open door.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE@afternoon",
+      "message": "Ancestral House's colour at afternoon: \"Neutral to slightly warm, desaturated daylight.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE@night",
+      "message": "Ancestral House's key at night: \"Low motivated key from a single warm lamp, with cool moonlit window spill, leaving deep shadows.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE@night",
+      "message": "Ancestral House's practicals at night: \"One table or ceiling lamp in the room; the glow of Ananya's phone screen during the call.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE@night",
+      "message": "Ancestral House's colour at night: \"Warm tungsten amber against cool blue window light.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_KITCHEN",
+      "message": "Ancestral House – Kitchen's size: \"Small, about 3 x 4 m, enough for a table and the old cupboard.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_KITCHEN@night",
+      "message": "Ancestral House – Kitchen's key at night: \"Single overhead light, slightly dim, with hard shadows under the brows.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_KITCHEN@night",
+      "message": "Ancestral House – Kitchen's practicals at night: \"One ceiling bulb or tube light; no other lights lit.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_KITCHEN@night",
+      "message": "Ancestral House – Kitchen's colour at night: \"Warm, slightly yellowed tungsten.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
+      "message": "Ancestral House – Rohan's Bedroom's size: \"Small teenager's bedroom, about 3.5 m x 3.5 m, with a table and desk along one wall, a doorway on another, and clear floor in the middle where Ananya can sit.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM@evening",
+      "message": "Ancestral House – Rohan's Bedroom's key at evening: \"Dim, low evening daylight through the room's curtained window, soft and fading, falling across the table and desk.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM@evening",
+      "message": "Ancestral House – Rohan's Bedroom's practicals at evening: \"Old bedside or desk lamp with a dusty shade, switched on by Ananya or already on; no other lights.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM@evening",
+      "message": "Ancestral House – Rohan's Bedroom's colour at evening: \"Muted amber-grey, warm lamp against cool rainy dusk.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM@night",
+      "message": "Ancestral House – Rohan's Bedroom's key at night: \"Very low light: faint cool moonlit or street glow at the window, with the doorway giving a spill of corridor light on Meera.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM@night",
+      "message": "Ancestral House – Rohan's Bedroom's practicals at night: \"Corridor light behind Meera at the doorway; the room lamp left off or barely glowing.\" (inferred)"
+    },
+    {
+      "at": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM@night",
+      "message": "Ancestral House – Rohan's Bedroom's colour at night: \"Cool blue-grey shadow with a thin warm-yellow edge from the corridor.\" (inferred)"
+    },
+    {
+      "at": "LOC_HOSPITAL",
+      "message": "Hospital's size: \"Mid-size public hospital wing: a long corridor, an emergency ward with glassed bays, and a recovery bed area; roughly 25 m x 12 m playable.\" (inferred)"
+    },
+    {
+      "at": "LOC_HOSPITAL_CORRIDOR",
+      "message": "Hospital Corridor's size: \"Narrow corridor about 15 m long x 2.5 m wide, with the emergency room glass on one side.\" (inferred)"
+    },
+    {
+      "at": "LOC_HOSPITAL_CORRIDOR@night in FLASHBACK_1",
+      "message": "Hospital Corridor's key at night in FLASHBACK_1: \"Overhead fluorescent tube light, dim and slightly flat, with spill from the brighter emergency room through the glass.\" (inferred)"
+    },
+    {
+      "at": "LOC_HOSPITAL_CORRIDOR@night in FLASHBACK_1",
+      "message": "Hospital Corridor's practicals at night in FLASHBACK_1: \"Ceiling fluorescent tube fittings along the corridor and the lit emergency room behind the glass.\" (inferred)"
+    },
+    {
+      "at": "LOC_HOSPITAL_CORRIDOR@night in FLASHBACK_1",
+      "message": "Hospital Corridor's colour at night in FLASHBACK_1: \"Cool greenish-white fluorescent, slightly desaturated, to suit a tense night.\" (inferred)"
+    },
+    {
+      "at": "LOC_POLICE_STATION",
+      "message": "Police Station's size: \"Small to mid-size room, about 5 m x 4 m, one desk with two chairs facing each other\" (inferred)"
+    },
+    {
+      "at": "LOC_POLICE_STATION@afternoon",
+      "message": "Police Station's key at afternoon: \"Soft daylight from a side window, camera-left, mid-intensity, diffused through blinds\" (inferred)"
+    },
+    {
+      "at": "LOC_POLICE_STATION@afternoon",
+      "message": "Police Station's practicals at afternoon: \"Ceiling fluorescent tubes switched on at low contribution, plus a desk lamp over the file\" (inferred)"
+    },
+    {
+      "at": "LOC_POLICE_STATION@afternoon",
+      "message": "Police Station's colour at afternoon: \"Neutral to slightly cool daylight (about 5000 K) mixed with greenish fluorescent fill\" (inferred)"
+    },
+    {
+      "at": "LOC_RIVERSIDE_BRIDGE",
+      "message": "Riverside Bridge's size: \"Single-span road bridge, about 60 m long and 8 m wide, one lane each way with a narrow pavement and a waist-high railing\" (inferred)"
+    },
+    {
+      "at": "LOC_RIVERSIDE_BRIDGE@night in FLASHBACK_1",
+      "message": "Riverside Bridge's key at night in FLASHBACK_1: \"Low, dim cool moonlit ambient from above with rain haze, sparse and dark\" (inferred)"
+    },
+    {
+      "at": "LOC_RIVERSIDE_BRIDGE@night in FLASHBACK_1",
+      "message": "Riverside Bridge's colour at night in FLASHBACK_1: \"Cool blue-grey, with warm sodium-yellow spill from the lamps and white truck headlights\" (inferred)"
+    },
+    {
+      "at": "LOC_RIVERSIDE_BRIDGE@night",
+      "message": "Riverside Bridge's key at night: \"Dim cool ambient night light with rain haze, sparse and quiet, phone glow on Ananya's face\" (inferred)"
+    },
+    {
+      "at": "LOC_RIVERSIDE_BRIDGE@night",
+      "message": "Riverside Bridge's practicals at night: \"Bridge street lamps; phone screen glow\" (inferred)"
+    },
+    {
+      "at": "LOC_RIVERSIDE_BRIDGE@night",
+      "message": "Riverside Bridge's colour at night: \"Cool blue-grey with warm lamp pools\" (inferred)"
+    },
+    {
+      "at": "style",
+      "message": "The film's aspect ratio: \"2.39:1\" (inferred)"
+    },
+    {
+      "at": "style",
+      "message": "The film's look: \"Grounded, intimate psychological drama-thriller: naturalistic handheld-leaning camera close to Ananya, low-key interiors, heavy rain and wet reflective surfaces outdoors, practical-motivated light (desk lamps, phone glow, headlights, fluorescents), restrained contrast with deep but not crushed blacks.\" (inferred)"
+    },
+    {
+      "at": "style",
+      "message": "The film's palette: \"Present day: desaturated cool blue-grey and slate, with warm amber practicals (lamps, kitchen light) as the only warmth; skin tones kept natural.\" (inferred)"
+    },
+    {
+      "at": "style",
+      "message": "The film's references: \"Visual direction only, no specific film to copy: rain-soaked urban night drama, naturalistic Indian family interiors, observational hospital realism.\" (inferred)"
+    },
+    {
+      "at": "style@FLASHBACK_1",
+      "message": "The look of FLASHBACK_1: \"2011 flashbacks: slightly softer image with gentle halation on highlights and fine grain, period-correct 2011 details (older phones, CRT-era fittings, tube lights), same naturalistic camera so the SC009 replay reads as the same event seen anew.\" (inferred)"
+    },
+    {
+      "at": "style@FLASHBACK_1",
+      "message": "The palette of FLASHBACK_1: \"Warmer and slightly greener than the present: sodium-orange street and headlight spill, green-white hospital fluorescents, lifted blacks.\" (inferred)"
+    }
+  ]
+}

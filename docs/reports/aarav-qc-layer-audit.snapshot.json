@@ -1,0 +1,547 @@
+{
+  "auditedAt": "2026-12-16T05:35:09.512Z",
+  "projectId": "AARAV_DEMO",
+  "records": [
+    {
+      "assetId": "ast_cfa448a7-5ebc-43b8-929e-6187ca3cf4ae",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152,
+        "mimeType": "image/png"
+      },
+      "parentDesignId": "ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a",
+      "checklistVersion": [
+        {
+          "item": "image_readable",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "aspect_ratio",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "not_blank",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "no_unwanted_text",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "no_watermark",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "colour_match",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "identity_matches_reference",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "age_appearance",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "body_proportions",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "skin_tone",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "eye_colour",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "hair_style",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "mark_side",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "view_consistency",
+          "checkable": false,
+          "mustPass": false
+        }
+      ],
+      "storedQc": {
+        "source": "authoritative",
+        "verdict": "pass",
+        "workflowState": "clear",
+        "semanticAvailable": true,
+        "placeholderAnswers": [],
+        "markSide": {
+          "item": "mark_side",
+          "mustPass": true,
+          "answer": "pass",
+          "evidence": "Inspected screen-left and screen-right crops. A small scar is visible on the screen-left eyebrow (character's own-right).",
+          "source": "visual",
+          "confidence": 0.95
+        }
+      },
+      "supplementalGemini31": {
+        "assetId": "ast_cfa448a7-5ebc-43b8-929e-6187ca3cf4ae",
+        "view": "front",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "modelVersion": "gemini-3.1-pro-preview",
+        "latencyMs": 13840,
+        "verdict": "fail",
+        "workflowState": "needs_person",
+        "mark_side": {
+          "item": "mark_side",
+          "mustPass": true,
+          "answer": "pass",
+          "evidence": "Inspected screen-left and screen-right crops. A small scar is visible on the screen-left eyebrow (character's own-right).",
+          "source": "visual",
+          "confidence": 0.95
+        },
+        "usage": {
+          "promptTokenCount": 7649,
+          "candidatesTokenCount": 597,
+          "totalTokenCount": 8246,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1129
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 6520
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "costUsd": 0.022462,
+        "finishReason": "STOP",
+        "packetId": "ba4a5eb7d980b5b0c252b517778579687778f7ea69d6ae793fdbabe9e869366f",
+        "historicalQcJsonUnchanged": true
+      }
+    },
+    {
+      "assetId": "ast_a81bb496-217f-48e4-ba7d-25d8f782de37",
+      "view": "three_quarter",
+      "dimensions": {
+        "width": 864,
+        "height": 1152,
+        "mimeType": "image/png"
+      },
+      "parentDesignId": "ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a",
+      "checklistVersion": [
+        {
+          "item": "image_readable",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "aspect_ratio",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "not_blank",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "no_unwanted_text",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "no_watermark",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "colour_match",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "identity_matches_reference",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "age_appearance",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "body_proportions",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "skin_tone",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "eye_colour",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "hair_style",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "mark_side",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "view_consistency",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "view_orientation",
+          "checkable": true,
+          "mustPass": true
+        }
+      ],
+      "storedQc": {
+        "source": "placeholder",
+        "verdict": "fail",
+        "workflowState": "needs_person",
+        "semanticAvailable": false,
+        "placeholderAnswers": [
+          "identity_matches_reference",
+          "age_appearance",
+          "body_proportions",
+          "skin_tone",
+          "eye_colour",
+          "hair_style",
+          "mark_side"
+        ],
+        "markSide": {
+          "item": "mark_side",
+          "mustPass": true,
+          "answer": "not_visible",
+          "evidence": "No image-understanding reviewer is connected, so this semantic check was not judged from the picture.",
+          "source": "visual",
+          "confidence": 0
+        }
+      },
+      "supplementalGemini31": {
+        "assetId": "ast_a81bb496-217f-48e4-ba7d-25d8f782de37",
+        "view": "three_quarter",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "modelVersion": "gemini-3.1-pro-preview",
+        "latencyMs": 10741,
+        "verdict": "fail",
+        "workflowState": "clear",
+        "mark_side": {
+          "item": "mark_side",
+          "mustPass": true,
+          "answer": "fail",
+          "evidence": "No subtle scar is visible on the screen-left (own-right) eyebrow in the provided crops.",
+          "source": "visual",
+          "confidence": 0.95
+        },
+        "usage": {
+          "promptTokenCount": 7560,
+          "candidatesTokenCount": 587,
+          "totalTokenCount": 8147,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1148
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 6412
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "costUsd": 0.022164,
+        "finishReason": "STOP",
+        "packetId": "0c821ad0b4f121aa118b3f24428990bc8229e74c7eb31f867a036f5d6544b28d",
+        "historicalQcJsonUnchanged": true
+      }
+    },
+    {
+      "assetId": "ast_ff249c94-b27c-41d7-a69f-ce50e835fa84",
+      "view": "back",
+      "dimensions": {
+        "width": 864,
+        "height": 1152,
+        "mimeType": "image/png"
+      },
+      "parentDesignId": "ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a",
+      "checklistVersion": [
+        {
+          "item": "image_readable",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "aspect_ratio",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "not_blank",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "no_unwanted_text",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "no_watermark",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "colour_match",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "identity_matches_reference",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "age_appearance",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "body_proportions",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "skin_tone",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "eye_colour",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "hair_style",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "mark_side",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "view_consistency",
+          "checkable": false,
+          "mustPass": false
+        }
+      ],
+      "storedQc": {
+        "source": "authoritative",
+        "verdict": "pass",
+        "workflowState": "clear",
+        "semanticAvailable": true,
+        "placeholderAnswers": []
+      },
+      "supplementalGemini31": {
+        "assetId": "ast_ff249c94-b27c-41d7-a69f-ce50e835fa84",
+        "view": "back",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "modelVersion": "gemini-3.1-pro-preview",
+        "latencyMs": 11311,
+        "verdict": "pass",
+        "workflowState": "clear",
+        "usage": {
+          "promptTokenCount": 7675,
+          "candidatesTokenCount": 458,
+          "totalTokenCount": 8133,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1147
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 6528
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "costUsd": 0.020846,
+        "finishReason": "STOP",
+        "packetId": "83dacea1bf67d58155d749d1ef59926e74e539c8fb2b45a452f6f215dec37a02",
+        "historicalQcJsonUnchanged": true
+      }
+    },
+    {
+      "assetId": "ast_5ee95253-0ceb-4a06-a6be-cdb02222b616",
+      "view": "profile",
+      "dimensions": {
+        "width": 864,
+        "height": 1152,
+        "mimeType": "image/png"
+      },
+      "parentDesignId": "ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a",
+      "checklistVersion": [
+        {
+          "item": "image_readable",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "aspect_ratio",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "not_blank",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "no_unwanted_text",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "no_watermark",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "colour_match",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "identity_matches_reference",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "age_appearance",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "body_proportions",
+          "checkable": false,
+          "mustPass": false
+        },
+        {
+          "item": "skin_tone",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "eye_colour",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "hair_style",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "mark_side",
+          "checkable": true,
+          "mustPass": true
+        },
+        {
+          "item": "view_consistency",
+          "checkable": false,
+          "mustPass": false
+        }
+      ],
+      "storedQc": {
+        "source": "placeholder",
+        "verdict": "fail",
+        "workflowState": "needs_person",
+        "semanticAvailable": false,
+        "placeholderAnswers": [
+          "identity_matches_reference",
+          "age_appearance",
+          "body_proportions",
+          "skin_tone",
+          "eye_colour",
+          "hair_style",
+          "mark_side"
+        ],
+        "markSide": {
+          "item": "mark_side",
+          "mustPass": true,
+          "answer": "not_visible",
+          "evidence": "No image-understanding reviewer is connected, so this semantic check was not judged from the picture.",
+          "source": "visual",
+          "confidence": 0
+        }
+      },
+      "supplementalGemini31": {
+        "assetId": "ast_5ee95253-0ceb-4a06-a6be-cdb02222b616",
+        "view": "profile",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "modelVersion": "gemini-3.1-pro-preview",
+        "latencyMs": 11831,
+        "verdict": "fail",
+        "workflowState": "needs_person",
+        "mark_side": {
+          "item": "mark_side",
+          "mustPass": true,
+          "answer": "fail",
+          "evidence": "A scar is visible on the screen-left eyebrow in the crop images. However, the target image is a profile view facing screen-right, showing the own-left side of the face. The scar is not visible in this view.",
+          "source": "visual",
+          "confidence": 0.95
+        },
+        "usage": {
+          "promptTokenCount": 7617,
+          "candidatesTokenCount": 628,
+          "totalTokenCount": 8245,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1137
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 6480
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "costUsd": 0.02277,
+        "finishReason": "STOP",
+        "packetId": "b32e16521d9e578e138f10b7d4aac9474eb23b7e1e282fb9958e8069de2e64c9",
+        "historicalQcJsonUnchanged": true
+      }
+    }
+  ]
+}

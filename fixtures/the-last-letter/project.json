@@ -1,0 +1,773 @@
+{
+  "projectId": "THE_LAST_LETTER",
+  "title": "The Last Letter",
+  "fictional": true,
+  "genre": "mystery-drama",
+  "synopsis": "Kavya, a 27-year-old archivist, returns to her hometown after receiving an old brass key. At an abandoned railway station she discovers a letter written by her late mother. With help from Arjun, a local photographer and childhood friend, she uncovers a family secret. The story ends with Kavya preserving the letter in a small wooden archive box.",
+  "setting": "Fictional coastal town in Tamil Nadu, India",
+  "period": "contemporary, 2026",
+  "runtimeTargetSeconds": 270,
+  "lookDevApprovalGate": "g1_only",
+  "filmStyle": {
+    "vocabulary": "Photorealistic cinematic realism, natural skin texture, motivated natural lighting, moderate contrast, subtle film grain.",
+    "forbid": [
+      "illustration",
+      "anime",
+      "plastic skin",
+      "unwanted text",
+      "watermark",
+      "logo",
+      "cartoon"
+    ],
+    "palette": [
+      "muted teal",
+      "warm brown",
+      "faded blue",
+      "deep maroon",
+      "grey-blue sea"
+    ],
+    "lensSet": [
+      "35mm environmental lens",
+      "50mm medium lens",
+      "85mm portrait lens"
+    ],
+    "portraitAspectRatio": "3:4",
+    "sceneAspectRatio": "16:9",
+    "grain": "subtle film grain",
+    "contrast": "moderate cinematic contrast",
+    "rules": [
+      "Natural skin texture with no beauty-filter smoothing.",
+      "Motivated natural lighting only.",
+      "Muted coastal palette with warm interior accents.",
+      "No burned-in text, logos, or watermarks."
+    ]
+  },
+  "characters": [
+    {
+      "code": "CHAR_KAVYA",
+      "name": "Kavya Raman",
+      "ageYears": 27,
+      "heightCm": 165,
+      "presentation": "Indian woman",
+      "skinTone": "medium warm-brown skin",
+      "faceShape": "oval face with a softly defined jaw",
+      "eyes": "dark-brown almond-shaped eyes",
+      "hair": "long wavy black hair",
+      "build": "165 cm, naturally slim adult proportions",
+      "marks": [
+        {
+          "id": "MARK_KAVYA_CHEEK_SCAR",
+          "description": "one small scar",
+          "ownSide": "left",
+          "placement": "cheek"
+        }
+      ],
+      "appearance": "No tattoos, no facial piercings, no additional facial scars. Naturally thick eyebrows.",
+      "personality": [
+        "observant",
+        "thoughtful",
+        "emotionally restrained",
+        "initially guarded",
+        "becomes vulnerable after reading the letter"
+      ]
+    },
+    {
+      "code": "CHAR_ARJUN",
+      "name": "Arjun Dev",
+      "ageYears": 30,
+      "heightCm": 178,
+      "presentation": "Indian man",
+      "skinTone": "warm-brown skin",
+      "faceShape": "softly angular face",
+      "eyes": "dark-brown eyes",
+      "hair": "short textured black hair",
+      "build": "178 cm, lean athletic build",
+      "marks": [
+        {
+          "id": "MARK_ARJUN_UNDER_EYE_MOLE",
+          "description": "a small mole",
+          "ownSide": "right",
+          "placement": "skin below the eye"
+        }
+      ],
+      "appearance": "Neatly maintained light stubble. No other facial marks or tattoos.",
+      "personality": [
+        "calm",
+        "observant",
+        "supportive",
+        "thoughtful"
+      ]
+    }
+  ],
+  "costumes": [
+    {
+      "code": "KAVYA_DAY_01",
+      "characterCode": "CHAR_KAVYA",
+      "storyDay": "Day 1",
+      "garments": [
+        "deep maroon cotton kurta",
+        "beige trousers"
+      ],
+      "footwear": "brown sandals",
+      "hairMakeup": "long wavy black hair, natural makeup",
+      "sceneCodes": [
+        "SCENE_01",
+        "SCENE_02",
+        "SCENE_03",
+        "SCENE_04"
+      ],
+      "continuityNotes": "Same maroon kurta and beige trousers unless a documented story change occurs.",
+      "accessories": [
+        {
+          "description": "small silver earrings",
+          "ownSide": "unspecified"
+        }
+      ]
+    },
+    {
+      "code": "ARJUN_DAY_01",
+      "characterCode": "CHAR_ARJUN",
+      "storyDay": "Day 1",
+      "garments": [
+        "olive-green casual shirt with rolled sleeves",
+        "charcoal trousers"
+      ],
+      "footwear": "dark leather shoes",
+      "hairMakeup": "short textured black hair and light stubble",
+      "sceneCodes": [
+        "SCENE_03"
+      ],
+      "continuityNotes": "Rolled sleeves stay consistently rolled on Day 1.",
+      "accessories": [
+        {
+          "description": "dark wristwatch",
+          "ownSide": "left"
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "id": "neutral",
+      "characterCode": "CHAR_KAVYA",
+      "facialMuscles": "Relaxed facial muscles, closed lips without smile.",
+      "eyes": "steady gaze, lids neutral",
+      "eyebrows": "brows level",
+      "mouth": "closed relaxed lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "happy",
+      "characterCode": "CHAR_KAVYA",
+      "facialMuscles": "Gentle cheek lift without exaggeration.",
+      "eyes": "eyes soften with slight crow's feet",
+      "eyebrows": "brows slightly raised",
+      "mouth": "small closed-mouth smile",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "sad",
+      "characterCode": "CHAR_KAVYA",
+      "facialMuscles": "Subtle brow tension, no grimace.",
+      "eyes": "gaze lowers slightly, moisture without tears",
+      "eyebrows": "inner brows drawn together",
+      "mouth": "corners of mouth downturned",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "angry",
+      "characterCode": "CHAR_KAVYA",
+      "facialMuscles": "Jaw set with restrained tension.",
+      "eyes": "focused stare",
+      "eyebrows": "brows lowered and pinched",
+      "mouth": "lips pressed thin",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "surprised",
+      "characterCode": "CHAR_KAVYA",
+      "facialMuscles": "Brief brow lift, no cartoon widening.",
+      "eyes": "eyes open slightly wider",
+      "eyebrows": "brows raised",
+      "mouth": "lips parted slightly",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "CHAR_ARJUN",
+      "facialMuscles": "Calm resting face, jaw relaxed.",
+      "eyes": "steady attentive gaze",
+      "eyebrows": "brows level",
+      "mouth": "lips closed neutral",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "happy",
+      "characterCode": "CHAR_ARJUN",
+      "facialMuscles": "Soft smile with calm eyes.",
+      "eyes": "warm attentive gaze",
+      "eyebrows": "brows slightly raised",
+      "mouth": "small easy smile",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "sad",
+      "characterCode": "CHAR_ARJUN",
+      "facialMuscles": "Subdued expression, supportive rather than theatrical.",
+      "eyes": "eyes soften",
+      "eyebrows": "brows slightly drawn",
+      "mouth": "mouth neutral-downturned",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "angry",
+      "characterCode": "CHAR_ARJUN",
+      "facialMuscles": "Controlled tension, not aggressive caricature.",
+      "eyes": "hard focused gaze",
+      "eyebrows": "brows lowered",
+      "mouth": "jaw clenched lightly",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "surprised",
+      "characterCode": "CHAR_ARJUN",
+      "facialMuscles": "Measured surprise.",
+      "eyes": "eyes widen modestly",
+      "eyebrows": "brows raised",
+      "mouth": "lips part slightly",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "code": "PROP_001",
+      "name": "Mother's Letter",
+      "description": "Old cream-coloured paper with dark-brown handwritten ink, folded twice, slightly worn edges.",
+      "material": "aged paper",
+      "colour": "cream paper with dark-brown ink",
+      "scaleCue": "folded note about the size of an adult hand",
+      "distinguishingDetails": [
+        "folded twice",
+        "slightly worn edges",
+        "dark-brown handwritten ink"
+      ],
+      "sceneCodes": [
+        "SCENE_02",
+        "SCENE_03",
+        "SCENE_04"
+      ],
+      "continuityNotes": "Same letter folds and wear throughout the story unless a new state is documented."
+    },
+    {
+      "code": "PROP_002",
+      "name": "Brass Key",
+      "description": "Small antique brass key with slight oxidation and a simple oval handle.",
+      "material": "brass with light oxidation",
+      "colour": "warm brass",
+      "scaleCue": "small key fitting in a palm",
+      "distinguishingDetails": [
+        "simple oval handle",
+        "slight oxidation",
+        "antique patina"
+      ],
+      "sceneCodes": [
+        "SCENE_01",
+        "SCENE_02",
+        "SCENE_03"
+      ],
+      "continuityNotes": "Oxidation level stays consistent on Day 1."
+    },
+    {
+      "code": "PROP_003",
+      "name": "Archive Box",
+      "description": "Dark-brown wooden archive box with hinged lid and small brass latch.",
+      "material": "wood and brass latch",
+      "colour": "dark brown wood",
+      "scaleCue": "small box sized to hold folded letters",
+      "distinguishingDetails": [
+        "hinged lid",
+        "small brass latch",
+        "dark wood grain"
+      ],
+      "sceneCodes": [
+        "SCENE_04"
+      ],
+      "continuityNotes": "Box remains closed until Kavya preserves the letter in SCENE_04."
+    }
+  ],
+  "locations": [
+    {
+      "code": "LOC_001",
+      "name": "Old Railway Station",
+      "description": "Abandoned coastal railway station with faded blue signage and weathered platforms.",
+      "layout": [
+        "rusted metal benches along the platform",
+        "overgrown plants at the platform edge",
+        "rainwater puddles on the concrete"
+      ],
+      "architecture": [
+        "faded blue signage",
+        "weathered platform canopy",
+        "rusted tracks"
+      ],
+      "materials": [
+        "weathered concrete",
+        "rusted metal",
+        "faded painted steel"
+      ],
+      "palette": [
+        "faded blue",
+        "rust brown",
+        "wet grey concrete"
+      ],
+      "lightingCharacteristics": "diffused coastal daylight, soft shadows under canopy",
+      "permittedVariations": [
+        "cloud cover",
+        "wet ground after rain"
+      ],
+      "sceneCodes": [
+        "SCENE_01",
+        "SCENE_02"
+      ],
+      "continuityNotes": "Station geography and signage stay fixed; only weather and puddles may vary."
+    },
+    {
+      "code": "LOC_002",
+      "name": "Archive Room",
+      "description": "Small municipal records room with dark wooden shelves and a wooden table.",
+      "layout": [
+        "dark wooden shelves along walls",
+        "wooden table centered in room",
+        "desk lamp on the table"
+      ],
+      "architecture": [
+        "low ceiling",
+        "wooden shelves",
+        "single window with shade"
+      ],
+      "materials": [
+        "dark wood",
+        "bundled paper",
+        "brass lamp"
+      ],
+      "palette": [
+        "warm brown wood",
+        "cream paper",
+        "warm lamp glow"
+      ],
+      "lightingCharacteristics": "warm desk lamp as key with subdued fill",
+      "permittedVariations": [
+        "lamp brightness within warm range"
+      ],
+      "sceneCodes": [
+        "SCENE_03"
+      ],
+      "continuityNotes": "Shelf positions and table placement do not move between shots."
+    },
+    {
+      "code": "LOC_003",
+      "name": "Coastal Shore",
+      "description": "Quiet beach with distant fishing boats and grey-blue sea under overcast sunset.",
+      "layout": [
+        "open sand foreground",
+        "grey-blue sea mid-ground",
+        "distant fishing boats on horizon"
+      ],
+      "architecture": [
+        "natural shoreline only"
+      ],
+      "materials": [
+        "sand",
+        "sea water",
+        "distant wooden boats"
+      ],
+      "palette": [
+        "grey-blue sea",
+        "muted sand",
+        "soft sunset amber"
+      ],
+      "lightingCharacteristics": "muted overcast sunset, soft directional light",
+      "permittedVariations": [
+        "cloud density",
+        "sunset intensity within muted range"
+      ],
+      "sceneCodes": [
+        "SCENE_04"
+      ],
+      "continuityNotes": "Boats remain distant; shoreline geography is stable."
+    }
+  ],
+  "scenes": [
+    {
+      "code": "SCENE_01",
+      "purpose": "Kavya returns to the abandoned station with the brass key.",
+      "locationCode": "LOC_001",
+      "characterCodes": [
+        "CHAR_KAVYA"
+      ],
+      "costumeCodes": [
+        "KAVYA_DAY_01"
+      ],
+      "propCodes": [
+        "PROP_002"
+      ],
+      "timeOfDay": "late afternoon",
+      "weather": "cloudy",
+      "practicalLights": [
+        "diffused skylight under station canopy"
+      ],
+      "lightDirection": "soft top/side light from cloudy sky",
+      "colourTemperature": "cool daylight near 5600K",
+      "atmosphere": "quiet, expectant coastal air",
+      "continuityNotes": "Kavya carries the same bag and key established here through SCENE_02."
+    },
+    {
+      "code": "SCENE_02",
+      "purpose": "Kavya discovers her mother's letter in a locker.",
+      "locationCode": "LOC_001",
+      "characterCodes": [
+        "CHAR_KAVYA"
+      ],
+      "costumeCodes": [
+        "KAVYA_DAY_01"
+      ],
+      "propCodes": [
+        "PROP_001",
+        "PROP_002"
+      ],
+      "timeOfDay": "daytime",
+      "weather": "cloudy",
+      "practicalLights": [
+        "cool daylight through canopy openings"
+      ],
+      "lightDirection": "cool daylight with soft shadows",
+      "colourTemperature": "cool daylight 5600K",
+      "atmosphere": "still, discovery beat"
+    },
+    {
+      "code": "SCENE_03",
+      "purpose": "Kavya and Arjun examine the letter and uncover its meaning.",
+      "locationCode": "LOC_002",
+      "characterCodes": [
+        "CHAR_KAVYA",
+        "CHAR_ARJUN"
+      ],
+      "costumeCodes": [
+        "KAVYA_DAY_01",
+        "ARJUN_DAY_01"
+      ],
+      "propCodes": [
+        "PROP_001",
+        "PROP_002"
+      ],
+      "timeOfDay": "evening",
+      "weather": "n/a interior",
+      "practicalLights": [
+        "warm desk lamp"
+      ],
+      "lightDirection": "warm key from desk lamp, low fill",
+      "colourTemperature": "warm tungsten near 3200K",
+      "atmosphere": "intimate, revelation"
+    },
+    {
+      "code": "SCENE_04",
+      "purpose": "Kavya accepts the truth and preserves the letter in the archive box.",
+      "locationCode": "LOC_003",
+      "characterCodes": [
+        "CHAR_KAVYA"
+      ],
+      "costumeCodes": [
+        "KAVYA_DAY_01"
+      ],
+      "propCodes": [
+        "PROP_001",
+        "PROP_003"
+      ],
+      "timeOfDay": "sunset",
+      "weather": "overcast",
+      "practicalLights": [
+        "muted sunset skylight"
+      ],
+      "lightDirection": "soft sunset from horizon",
+      "colourTemperature": "muted warm sunset mixed with cool sea fill",
+      "atmosphere": "acceptance, quiet resolution"
+    }
+  ],
+  "shots": [
+    {
+      "code": "SCENE_01_SH010",
+      "sceneCode": "SCENE_01",
+      "needsImage": true,
+      "shotSize": "wide shot",
+      "cameraAngle": "eye level",
+      "lens": "35mm",
+      "composition": "Kavya enters from screen-right along the platform; faded blue signage reads screen-left; benches mid-ground.",
+      "eyeline": "She looks ahead toward the station interior.",
+      "screenPosition": "Kavya screen-right third; signage screen-left.",
+      "action": "Kavya arrives carrying her bag and brass key.",
+      "characterCodes": [
+        "CHAR_KAVYA"
+      ],
+      "costumeCodes": [
+        "KAVYA_DAY_01"
+      ],
+      "propCodes": [
+        "PROP_002"
+      ],
+      "locationCode": "LOC_001"
+    },
+    {
+      "code": "SCENE_02_SH010",
+      "sceneCode": "SCENE_02",
+      "needsImage": true,
+      "shotSize": "medium close-up",
+      "cameraAngle": "slight high angle",
+      "lens": "50mm",
+      "composition": "Kavya at an open locker, letter in hands, key visible.",
+      "eyeline": "She looks down at the unfolded letter.",
+      "screenPosition": "Kavya centered; locker metal frames screen-left.",
+      "action": "She opens a locker and discovers her mother's letter.",
+      "characterCodes": [
+        "CHAR_KAVYA"
+      ],
+      "costumeCodes": [
+        "KAVYA_DAY_01"
+      ],
+      "propCodes": [
+        "PROP_001",
+        "PROP_002"
+      ],
+      "locationCode": "LOC_001"
+    },
+    {
+      "code": "SCENE_03_SH010",
+      "sceneCode": "SCENE_03",
+      "needsImage": true,
+      "shotSize": "two shot",
+      "cameraAngle": "eye level",
+      "lens": "50mm",
+      "composition": "Kavya and Arjun across the wooden table, desk lamp between them.",
+      "eyeline": "Both look at the letter on the table.",
+      "screenPosition": "Kavya screen-left; Arjun screen-right.",
+      "action": "They examine the letter and uncover its meaning.",
+      "characterCodes": [
+        "CHAR_KAVYA",
+        "CHAR_ARJUN"
+      ],
+      "costumeCodes": [
+        "KAVYA_DAY_01",
+        "ARJUN_DAY_01"
+      ],
+      "propCodes": [
+        "PROP_001",
+        "PROP_002"
+      ],
+      "locationCode": "LOC_002"
+    },
+    {
+      "code": "SCENE_04_SH010",
+      "sceneCode": "SCENE_04",
+      "needsImage": true,
+      "shotSize": "medium shot",
+      "cameraAngle": "eye level",
+      "lens": "85mm",
+      "composition": "Kavya foreground with archive box; sea and boats soft background.",
+      "eyeline": "She looks down as she places the letter into the box.",
+      "screenPosition": "Kavya screen-left; horizon upper third.",
+      "action": "Kavya preserves the letter in the wooden archive box.",
+      "characterCodes": [
+        "CHAR_KAVYA"
+      ],
+      "costumeCodes": [
+        "KAVYA_DAY_01"
+      ],
+      "propCodes": [
+        "PROP_001",
+        "PROP_003"
+      ],
+      "locationCode": "LOC_003"
+    }
+  ],
+  "keyframes": [
+    {
+      "shotCode": "SCENE_01_SH010",
+      "position": "first",
+      "requirement": "Opening: Kavya pauses at the platform edge, bag on shoulder, key in hand."
+    },
+    {
+      "shotCode": "SCENE_01_SH010",
+      "position": "middle",
+      "requirement": "Middle: she walks past rusted benches toward the signage."
+    },
+    {
+      "shotCode": "SCENE_01_SH010",
+      "position": "last",
+      "requirement": "Last: she stops before the station doors, key raised."
+    },
+    {
+      "shotCode": "SCENE_02_SH010",
+      "position": "first",
+      "requirement": "Opening: locker door closed, Kavya reaching for the latch."
+    },
+    {
+      "shotCode": "SCENE_02_SH010",
+      "position": "middle",
+      "requirement": "Middle: locker open, folded letter visible inside."
+    },
+    {
+      "shotCode": "SCENE_02_SH010",
+      "position": "last",
+      "requirement": "Last: letter unfolded in her hands, ink visible."
+    },
+    {
+      "shotCode": "SCENE_03_SH010",
+      "position": "first",
+      "requirement": "Opening: letter flat on table, lamp glowing."
+    },
+    {
+      "shotCode": "SCENE_03_SH010",
+      "position": "middle",
+      "requirement": "Middle: Arjun points to a line of handwriting; Kavya leans in."
+    },
+    {
+      "shotCode": "SCENE_03_SH010",
+      "position": "last",
+      "requirement": "Last: both look up, shared understanding."
+    },
+    {
+      "shotCode": "SCENE_04_SH010",
+      "position": "first",
+      "requirement": "Opening: archive box closed on sand, sunset behind."
+    },
+    {
+      "shotCode": "SCENE_04_SH010",
+      "position": "middle",
+      "requirement": "Middle: lid open, letter held above the box."
+    },
+    {
+      "shotCode": "SCENE_04_SH010",
+      "position": "last",
+      "requirement": "Last: letter inside box, latch closed, Kavya calm."
+    }
+  ]
+}

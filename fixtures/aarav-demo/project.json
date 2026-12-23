@@ -1,0 +1,111 @@
+{
+  "projectId": "AARAV_DEMO",
+  "title": "Aarav real-generation demonstration",
+  "fictional": true,
+  "filmStyle": {
+    "vocabulary": "Photorealistic cinematic still, natural skin texture, realistic proportions, natural colour.",
+    "forbid": [
+      "illustration",
+      "anime",
+      "plastic skin",
+      "text",
+      "watermark",
+      "logo"
+    ]
+  },
+  "characters": [
+    {
+      "code": "AARAV",
+      "name": "Aarav",
+      "ageYears": 29,
+      "presentation": "Indian man",
+      "skinTone": "medium warm brown",
+      "faceShape": "softly angular",
+      "eyes": "deep-brown eyes and thick natural eyebrows",
+      "hair": "short textured black hair with a natural side part",
+      "build": "lean athletic, about 178 cm",
+      "marks": [
+        {
+          "description": "a small subtle scar",
+          "ownSide": "right",
+          "placement": "eyebrow"
+        }
+      ],
+      "appearance": "Neatly maintained light stubble. Photorealistic cinematic appearance with natural skin texture and realistic proportions. This is a demonstration brief, not a production-approved character."
+    }
+  ],
+  "costumes": [
+    {
+      "code": "AARAV_DAY_01",
+      "characterCode": "AARAV",
+      "storyDay": "Day 1",
+      "garments": [
+        "a deep teal casual shirt with sleeves rolled to the forearms",
+        "dark charcoal trousers"
+      ],
+      "footwear": "plain dark shoes",
+      "accessories": [
+        {
+          "description": "a simple black wristwatch",
+          "ownSide": "unspecified"
+        }
+      ]
+    }
+  ],
+  "props": [],
+  "locations": [
+    {
+      "code": "LOC_STUDIO",
+      "name": "a plain studio",
+      "description": "A plain indoor studio used only to hold the character stills.",
+      "layout": [
+        "The character stands in the centre."
+      ],
+      "architecture": [
+        "plain wall"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "code": "SC001",
+      "locationCode": "LOC_STUDIO",
+      "timeOfDay": "day",
+      "practicalLights": [
+        "soft studio light"
+      ],
+      "lightDirection": "soft light from the front",
+      "colourTemperature": "neutral",
+      "atmosphere": "quiet"
+    }
+  ],
+  "shots": [
+    {
+      "code": "SC001_SH010",
+      "sceneCode": "SC001",
+      "needsImage": true,
+      "shotSize": "close-up",
+      "cameraAngle": "eye level",
+      "lens": "85mm",
+      "composition": "Aarav is centred, head and shoulders.",
+      "eyeline": "He looks toward the camera, then looks surprised.",
+      "screenPosition": "Aarav is centred.",
+      "action": "Aarav is happy, then sad, then angry, then surprised.",
+      "characterCodes": [
+        "AARAV"
+      ],
+      "costumeCodes": [
+        "AARAV_DAY_01"
+      ],
+      "propCodes": [],
+      "locationCode": "LOC_STUDIO"
+    }
+  ],
+  "keyframes": [
+    {
+      "shotCode": "SC001_SH010",
+      "position": "first",
+      "requirement": "Opening frame of Aarav, calm and neutral, before the later expressions."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "eros": {
+      "type": "http",
+      "url": "${EROS_MCP_URL:-http://localhost:8820/mcp}",
+      "headers": {
+        "Authorization": "Bearer ${EROS_TOKEN}"
+      }
+    }
+  }
+}

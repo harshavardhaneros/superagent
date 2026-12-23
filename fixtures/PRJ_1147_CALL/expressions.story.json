@@ -1,0 +1,737 @@
+{
+  "source": "Story-driven from PRJ_1147_CALL world brief rev57 and script quotes in the hand-off; one neutral anchor per on-screen character.",
+  "expressions": [
+    {
+      "id": "neutral",
+      "characterCode": "ANANYA",
+      "label": "neutral, at rest",
+      "sceneEvidence": [
+        "Identity anchor for all present-day scenes (SC001–SC012)"
+      ],
+      "facialMuscles": "Relaxed face, no active expression, natural resting muscles",
+      "eyes": "Open, calm, looking at camera",
+      "eyebrows": "Level, relaxed",
+      "mouth": "Closed, relaxed lips",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "guarded",
+      "characterCode": "ANANYA",
+      "label": "guarded, wary",
+      "sceneEvidence": [
+        "SC001: alone at night, an unknown caller with 'a familiar male voice'",
+        "SC002: returns to the old house"
+      ],
+      "facialMuscles": "Slightly tense jaw, face held still and controlled",
+      "eyes": "Narrowed slightly, watchful, assessing",
+      "eyebrows": "Drawn a little together, low",
+      "mouth": "Lips pressed together, closed",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "shocked",
+      "characterCode": "ANANYA",
+      "label": "shocked disbelief",
+      "sceneEvidence": [
+        "SC006: 'The signature at the bottom belongs to her.'",
+        "SC011: she sees the man and asks 'Rohan?'"
+      ],
+      "facialMuscles": "Face slack with surprise, cheeks lifted slightly",
+      "eyes": "Wide open, fixed, unblinking",
+      "eyebrows": "Raised high",
+      "mouth": "Lips parted, mouth slightly open",
+      "intensity": "high",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "grieving",
+      "characterCode": "ANANYA",
+      "label": "grieving, tearful",
+      "sceneEvidence": [
+        "SC011: 'She stands in the rain' as she learns what happened to Rohan",
+        "SC008: Meera's revelation"
+      ],
+      "facialMuscles": "Face crumpling, chin tense",
+      "eyes": "Glistening, reddened, tears welling",
+      "eyebrows": "Inner ends raised, pinched",
+      "mouth": "Lips trembling, corners pulled down",
+      "intensity": "high",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "resolved",
+      "characterCode": "ANANYA",
+      "label": "quiet resolve",
+      "sceneEvidence": [
+        "SC012 (morning): 'She opens her laptop and creates a new folder.'"
+      ],
+      "facialMuscles": "Jaw quietly set, chin raised very slightly, face composed and firm",
+      "eyes": "Steady direct gaze, lids slightly narrowed with intent",
+      "eyebrows": "Level and very slightly lowered, a faint firm draw between them",
+      "mouth": "Lips gently pressed together in a firm, determined line",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "ANANYA_YOUNG",
+      "label": "neutral, at rest",
+      "sceneEvidence": [
+        "Identity anchor for flashback scenes SC004, SC007, SC009"
+      ],
+      "facialMuscles": "Relaxed face, no active expression, natural resting muscles",
+      "eyes": "Open, calm, looking at camera",
+      "eyebrows": "Level, relaxed",
+      "mouth": "Closed, relaxed lips",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "angry",
+      "characterCode": "ANANYA_YOUNG",
+      "label": "angry, defiant",
+      "sceneEvidence": [
+        "SC004: argument on the bridge; the brief calls her 'angry and impulsive'"
+      ],
+      "facialMuscles": "Tense face, flared nostrils, jaw set",
+      "eyes": "Hard glare, intense",
+      "eyebrows": "Pulled down and together",
+      "mouth": "Mouth tight or open mid-shout, teeth may show",
+      "intensity": "high",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "terrified",
+      "characterCode": "ANANYA_YOUNG",
+      "label": "terrified",
+      "sceneEvidence": [
+        "SC009: 'a motorcycle speeding towards her'; 'The motorcycle hits him.'"
+      ],
+      "facialMuscles": "Face frozen in fear, neck tense",
+      "eyes": "Wide open, whites visible",
+      "eyebrows": "Raised and drawn together",
+      "mouth": "Mouth open in a gasp",
+      "intensity": "high",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "crying",
+      "characterCode": "ANANYA_YOUNG",
+      "label": "crying, distraught",
+      "sceneEvidence": [
+        "SC007: 'Ananya sits outside an emergency ward', clothes soaked",
+        "SC009: going out 'crying'"
+      ],
+      "facialMuscles": "Face crumpled, cheeks wet",
+      "eyes": "Tearful, red-rimmed, looking down or away",
+      "eyebrows": "Inner ends raised",
+      "mouth": "Corners pulled down, lips trembling",
+      "intensity": "high",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "DOCTOR",
+      "label": "neutral, at rest",
+      "sceneEvidence": [
+        "Identity anchor for SC007"
+      ],
+      "facialMuscles": "Relaxed face, no active expression, natural resting muscles",
+      "eyes": "Open, calm, looking at camera",
+      "eyebrows": "Level, relaxed",
+      "mouth": "Closed, relaxed lips",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "weary",
+      "characterCode": "DOCTOR",
+      "label": "weary, composed",
+      "sceneEvidence": [
+        "SC007: tired night-shift emergency doctor (brief)"
+      ],
+      "facialMuscles": "Tired face, slight heaviness under the eyes, composed",
+      "eyes": "Heavy-lidded, steady",
+      "eyebrows": "Level, slightly lowered",
+      "mouth": "Closed, neutral line",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "reassuring",
+      "characterCode": "DOCTOR",
+      "label": "gently reassuring",
+      "sceneEvidence": [
+        "SC007: tells young Ananya 'He's being treated.'"
+      ],
+      "facialMuscles": "Soft, kind face, slight forward lean of the head",
+      "eyes": "Warm, direct, gentle eye contact",
+      "eyebrows": "Slightly raised in concern",
+      "mouth": "Closed or slightly open, small sympathetic softness",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "MEERA",
+      "label": "neutral, at rest",
+      "sceneEvidence": [
+        "Identity anchor for SC002, SC005, SC008"
+      ],
+      "facialMuscles": "Relaxed face, no active expression, natural resting muscles",
+      "eyes": "Open, calm, looking at camera",
+      "eyebrows": "Level, relaxed",
+      "mouth": "Closed, relaxed lips",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "guarded",
+      "characterCode": "MEERA",
+      "label": "guarded, tired",
+      "sceneEvidence": [
+        "SC002: 'Meera opens the door.'; a matriarch carrying a long-held secret (brief)"
+      ],
+      "facialMuscles": "Tired, lined face held carefully still",
+      "eyes": "Watchful, wary, slightly averted",
+      "eyebrows": "Low, slightly drawn together",
+      "mouth": "Lips pressed together",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "crying",
+      "characterCode": "MEERA",
+      "label": "crying",
+      "sceneEvidence": [
+        "SC005: 'Meera starts crying.'"
+      ],
+      "facialMuscles": "Face crumpling, chin trembling",
+      "eyes": "Tearful, red rims",
+      "eyebrows": "Inner ends raised",
+      "mouth": "Corners down, lips trembling",
+      "intensity": "high",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "remorseful",
+      "characterCode": "MEERA",
+      "label": "remorseful, confessing",
+      "sceneEvidence": [
+        "SC008: 'Meera takes a photograph from an old cupboard.' and reveals it"
+      ],
+      "facialMuscles": "Heavy, sorrowful face, head slightly bowed",
+      "eyes": "Downcast, then meeting the viewer with regret",
+      "eyebrows": "Inner ends raised slightly",
+      "mouth": "Lips parted as if about to speak, corners down",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "ROHAN",
+      "label": "neutral, at rest",
+      "sceneEvidence": [
+        "Identity anchor for SC004, SC007, SC009"
+      ],
+      "facialMuscles": "Relaxed face, no active expression, natural resting muscles",
+      "eyes": "Open, calm, looking at camera",
+      "eyebrows": "Level, relaxed",
+      "mouth": "Closed, relaxed lips",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "pleading",
+      "characterCode": "ROHAN",
+      "label": "earnest, urgent",
+      "sceneEvidence": [
+        "SC004: on the bridge in the rain with Ananya, 'quick and impulsive' (voice brief)"
+      ],
+      "facialMuscles": "Animated, open face, leaning in",
+      "eyes": "Wide, earnest, imploring",
+      "eyebrows": "Raised in the middle",
+      "mouth": "Open mid-speech",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "noticing",
+      "characterCode": "ROHAN",
+      "label": "just noticed something",
+      "sceneEvidence": [
+        "SC004: 'he notices something near the edge of the bridge'"
+      ],
+      "facialMuscles": "Alert face, head turned slightly",
+      "eyes": "Focused, looking off to one side",
+      "eyebrows": "Slightly raised",
+      "mouth": "Lips slightly parted",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "weak_waking",
+      "characterCode": "ROHAN",
+      "label": "weak, just waking",
+      "sceneEvidence": [
+        "SC009: 'He slowly opens his eyes.' in a hospital bed; pale, bruised (look notes)"
+      ],
+      "facialMuscles": "Slack, exhausted face",
+      "eyes": "Half-open, unfocused",
+      "eyebrows": "Relaxed, slightly raised",
+      "mouth": "Lips slightly parted, dry",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "VIKRAM",
+      "label": "neutral, at rest",
+      "sceneEvidence": [
+        "Identity anchor for SC006"
+      ],
+      "facialMuscles": "Relaxed face, no active expression, natural resting muscles",
+      "eyes": "Open, calm, looking at camera",
+      "eyebrows": "Level, relaxed",
+      "mouth": "Closed, relaxed lips",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "watchful",
+      "characterCode": "VIKRAM",
+      "label": "weary, watchful",
+      "sceneEvidence": [
+        "SC006: retired inspector meets Ananya (brief: heavy-lidded watchful expression)"
+      ],
+      "facialMuscles": "Weathered, still face",
+      "eyes": "Heavy-lidded, appraising",
+      "eyebrows": "Level, slightly lowered",
+      "mouth": "Closed under the moustache",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "grave",
+      "characterCode": "VIKRAM",
+      "label": "grave",
+      "sceneEvidence": [
+        "SC006: 'He takes out a statement.' that Ananya herself signed"
+      ],
+      "facialMuscles": "Serious, heavy face, slight frown lines",
+      "eyes": "Direct, steady, sombre",
+      "eyebrows": "Drawn together and lowered",
+      "mouth": "Closed, corners slightly down",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "VOICE",
+      "label": "neutral, at rest",
+      "sceneEvidence": [
+        "Identity anchor for Rahul in SC011 (voice only in SC001, SC010)"
+      ],
+      "facialMuscles": "Relaxed face, no active expression, natural resting muscles",
+      "eyes": "Open, calm, looking at camera",
+      "eyebrows": "Level, relaxed",
+      "mouth": "Closed, relaxed lips",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "solemn",
+      "characterCode": "VOICE",
+      "label": "calm, solemn",
+      "sceneEvidence": [
+        "SC011: 'My name is Rahul.'; the quiet messenger (brief)"
+      ],
+      "facialMuscles": "Calm, still, serious face",
+      "eyes": "Steady, direct, kind",
+      "eyebrows": "Level",
+      "mouth": "Closed, neutral line",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "compassionate",
+      "characterCode": "VOICE",
+      "label": "compassionate",
+      "sceneEvidence": [
+        "SC011: 'He recorded messages for you. He asked me to deliver them if I ever found you.'"
+      ],
+      "facialMuscles": "Softened face, head tilted about ten degrees to one side, leaning in slightly",
+      "eyes": "Warm and gentle, lower lids softened, gaze a little lowered toward the listener",
+      "eyebrows": "Inner ends clearly raised and drawn together: a visible sympathetic brow",
+      "mouth": "Closed lips with a small, sad, gentle half-smile",
+      "intensity": "medium",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "YOUNG_RAHUL",
+      "label": "neutral, at rest",
+      "sceneEvidence": [
+        "Identity anchor for SC009"
+      ],
+      "facialMuscles": "Relaxed face, no active expression, natural resting muscles",
+      "eyes": "Open, calm, looking at camera",
+      "eyebrows": "Level, relaxed",
+      "mouth": "Closed, relaxed lips",
+      "intensity": "low",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    },
+    {
+      "id": "alarmed_determined",
+      "characterCode": "YOUNG_RAHUL",
+      "label": "alarmed, determined",
+      "sceneEvidence": [
+        "SC009: 'A man jumps into the water.' to save Rohan"
+      ],
+      "facialMuscles": "Tense, urgent face, jaw set",
+      "eyes": "Wide, focused, intense",
+      "eyebrows": "Drawn together, raised slightly",
+      "mouth": "Mouth tight or open in effort",
+      "intensity": "high",
+      "framing": "Head-and-shoulders close-up portrait, face fully visible, plain neutral background",
+      "unchanged": [
+        "face shape, features and skin tone",
+        "hairstyle and hair colour",
+        "apparent age",
+        "identifying marks on their own side"
+      ],
+      "mustNotChange": [
+        "identity",
+        "age",
+        "hairstyle",
+        "costume neckline visible in frame"
+      ]
+    }
+  ]
+}

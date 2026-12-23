@@ -1,0 +1,7 @@
+{
+  "name": "eros",
+  "version": "0.3.0-image",
+  "description": "Eros Super Agent plugin definitions for the image module. This is the single eros plugin surface, not a separate Harsha plugin. Image tools currently run through the local TypeScript pipeline until the shared Production API exists.",
+  "author": { "name": "Eros Innovation" },
+  "keywords": ["film", "eros", "image"]
+}

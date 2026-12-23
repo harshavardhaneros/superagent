@@ -1,0 +1,33 @@
+# dependencies and builds
+node_modules/
+dist/
+
+# secrets (team rule 5: keys never in git)
+.env
+.env.*
+!.env.example
+
+# generated images, QC records, ledgers (large; live on the server / Asset Manager)
+outputs/
+logs/
+*.log
+
+# local model weights and runtimes (GBs)
+models/
+runtime/
+
+# vendored reference copies and archives
+.reference/
+*.zip
+
+# editor / tool state
+.claude/
+.cursor/
+.DS_Store
+
+# company and story documents (the repo is public)
+Harsha_Image_Generation.pdf
+How Our AI Makes a Movie.pdf
+The_Last_Signal.fountain
+PRJ_1147_CALL-world-brief-rev57.md
+PRJ_1147_CALL-world-brief-rev57.html

@@ -1,0 +1,11 @@
+{
+  "description": "EROS team rule 5: secrets stay on the server. Refuse tool calls that would read or print a key file or key variable.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/no-secrets.mjs\"", "timeout": 10 }]
+      }
+    ]
+  }
+}

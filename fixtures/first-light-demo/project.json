@@ -1,0 +1,105 @@
+{
+  "projectId": "FIRST_LIGHT_DEMO",
+  "title": "First Light",
+  "fictional": true,
+  "filmStyle": {
+    "vocabulary": "Photorealistic cinematic still, natural colour, realistic skin texture, fine film grain.",
+    "forbid": ["illustration", "anime", "plastic skin", "text", "watermark", "logo"]
+  },
+  "characters": [
+    {
+      "code": "MIRA",
+      "name": "Mira",
+      "ageYears": 27,
+      "presentation": "Indian woman",
+      "skinTone": "medium brown",
+      "faceShape": "oval",
+      "eyes": "dark brown eyes",
+      "hair": "shoulder-length naturally wavy black hair",
+      "build": "slim",
+      "marks": [
+        {
+          "description": "a small mole",
+          "ownSide": "left",
+          "placement": "cheek"
+        }
+      ],
+      "appearance": "Natural, realistic appearance with no stylised makeup."
+    }
+  ],
+  "costumes": [
+    {
+      "code": "MIRA_DAY_01",
+      "characterCode": "MIRA",
+      "storyDay": "Day 1",
+      "garments": ["a deep blue cotton kurta", "white leggings"],
+      "footwear": "simple sandals",
+      "accessories": [
+        {
+          "description": "a thin silver bracelet",
+          "ownSide": "right"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "code": "PROP_OLD_PHONE",
+      "name": "old black smartphone",
+      "description": "One old black smartphone with worn edges and a dark screen.",
+      "material": "scuffed plastic and glass",
+      "colour": "black",
+      "scaleCue": "about the size of an adult palm, shown next to a 10 cm scale mark on the grey surface",
+      "distinguishingDetails": ["slightly cracked top-right corner of the screen", "worn edges", "screen dark"]
+    }
+  ],
+  "locations": [
+    {
+      "code": "LOC_SMALL_APARTMENT",
+      "name": "a small lived-in Indian apartment living room",
+      "description": "A compact lived-in apartment living room with beige walls and simple furniture.",
+      "layout": [
+        "One window is on the left side of the room.",
+        "A wooden table stands in the middle of the room.",
+        "A simple sofa sits against the back wall."
+      ],
+      "architecture": ["beige walls", "one wooden door on the right", "compact proportions"]
+    }
+  ],
+  "scenes": [
+    {
+      "code": "SC001",
+      "locationCode": "LOC_SMALL_APARTMENT",
+      "timeOfDay": "evening",
+      "practicalLights": ["a warm ceiling lamp"],
+      "lightDirection": "warm light from above, with cool light entering through the window on the left",
+      "colourTemperature": "mixed warm practical light and cool window light",
+      "atmosphere": "quiet and cinematic"
+    }
+  ],
+  "shots": [
+    {
+      "code": "SC001_SH010",
+      "sceneCode": "SC001",
+      "needsImage": true,
+      "shotSize": "medium shot",
+      "cameraAngle": "eye level",
+      "lens": "35mm",
+      "composition": "Mira sits at the wooden table, placed on screen-left, with the window behind her.",
+      "eyeline": "She looks down at the phone in her hands.",
+      "screenPosition": "Mira occupies screen-left; the window remains on the left wall.",
+      "action": "Mira holds the old phone and has just noticed the cracked corner.",
+      "characterCodes": ["MIRA"],
+      "costumeCodes": ["MIRA_DAY_01"],
+      "propCodes": ["PROP_OLD_PHONE"],
+      "locationCode": "LOC_SMALL_APARTMENT"
+    }
+  ],
+  "keyframes": [
+    {
+      "shotCode": "SC001_SH010",
+      "position": "first",
+      "requirement": "Opening frame of Mira seated at the table, phone still lowered, before she looks at the crack."
+    }
+  ]
+}

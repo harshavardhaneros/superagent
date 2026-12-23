@@ -1,0 +1,865 @@
+{
+  "projectId": "THE_BLUE_HOUR",
+  "title": "THE BLUE HOUR",
+  "fictional": true,
+  "genre": "mystery drama",
+  "synopsis": "A young coastal archivist discovers that a lighthouse logbook records events one day before they happen. When an entry predicts a ferry accident, she must decide whether to trust the record and risk exposing the secret her family has protected for decades.",
+  "setting": "Fictional coastal town Marrow Bay, present day",
+  "period": "present day",
+  "runtimeTargetSeconds": 600,
+  "filmStyle": {
+    "vocabulary": "Grounded cinematic realism, restrained colour, natural coastal weather, believable human proportions.",
+    "forbid": [
+      "fantasy styling",
+      "exaggerated facial features",
+      "glossy advertising aesthetics",
+      "watermark",
+      "logo"
+    ],
+    "palette": [
+      "muted sea blues",
+      "weathered stone",
+      "warm tungsten interiors",
+      "soft dawn grey"
+    ],
+    "lensSet": [
+      "35mm environmental",
+      "50mm medium",
+      "85mm portrait"
+    ],
+    "portraitAspectRatio": "3:4",
+    "sceneAspectRatio": "16:9",
+    "grain": "subtle film grain",
+    "contrast": "moderate cinematic contrast",
+    "rules": [
+      "Natural skin texture without beauty-filter smoothing.",
+      "Motivated natural lighting only.",
+      "No burned-in readable text unless explicitly requested."
+    ]
+  },
+  "lookDevApprovalGate": "g1_only",
+  "characters": [
+    {
+      "code": "CHAR_NILA",
+      "name": "Nila Varma",
+      "ageYears": 28,
+      "heightCm": 165,
+      "presentation": "Indian woman",
+      "skinTone": "medium warm-brown skin",
+      "faceShape": "oval face with defined cheekbones",
+      "eyes": "dark brown eyes, straight nose",
+      "hair": "dark brown shoulder-length naturally wavy hair",
+      "build": "slim, average height adult proportions",
+      "marks": [
+        {
+          "id": "MARK_NILA_CRESCENT",
+          "description": "small crescent-shaped scar",
+          "ownSide": "left",
+          "placement": "cheek"
+        }
+      ],
+      "appearance": "No tattoos or piercings beyond the crescent scar on own-left cheek when visible."
+    },
+    {
+      "code": "CHAR_ELIAS",
+      "name": "Elias D'Souza",
+      "ageYears": 61,
+      "heightCm": 172,
+      "presentation": "Goan-Portuguese heritage man",
+      "skinTone": "weathered medium-brown skin",
+      "faceShape": "rectangular face, prominent nose",
+      "eyes": "deep-set brown eyes",
+      "hair": "short silver hair",
+      "build": "broad shoulders, slightly stooped posture",
+      "marks": [
+        {
+          "id": "MARK_ELIAS_BROW",
+          "description": "small notch in the right eyebrow",
+          "ownSide": "right",
+          "placement": "eyebrow"
+        }
+      ],
+      "appearance": "Grey moustache. No other facial scars."
+    },
+    {
+      "code": "CHAR_ARUN",
+      "name": "Arun Dev",
+      "ageYears": 34,
+      "heightCm": 180,
+      "presentation": "Indian man",
+      "skinTone": "warm brown skin",
+      "faceShape": "angular jaw",
+      "eyes": "warm brown eyes",
+      "hair": "short black hair, slightly receding temples",
+      "build": "athletic, average-tall proportions",
+      "marks": [
+        {
+          "id": "MARK_ARUN_LIP",
+          "description": "small mole below right lower lip",
+          "ownSide": "right",
+          "placement": "lower lip"
+        }
+      ],
+      "appearance": "Clean-shaven. No tattoos visible on face or neck in portrait plates."
+    }
+  ],
+  "costumes": [
+    {
+      "code": "NILA_ARCHIVE",
+      "characterCode": "CHAR_NILA",
+      "storyDay": "Day 1",
+      "garments": [
+        "muted olive cotton shirt",
+        "charcoal trousers"
+      ],
+      "footwear": "practical brown shoes",
+      "sceneCodes": [
+        "SC001"
+      ],
+      "accessories": []
+    },
+    {
+      "code": "NILA_RAIN",
+      "characterCode": "CHAR_NILA",
+      "storyDay": "Day 1 rain",
+      "garments": [
+        "dark navy raincoat over archive outfit"
+      ],
+      "footwear": "practical brown shoes",
+      "hairMakeup": "wet hair and visible rain droplets when continuity requires",
+      "sceneCodes": [
+        "SC002",
+        "SC003"
+      ],
+      "continuityNotes": "Raincoat visibly wet after exterior rain.",
+      "accessories": []
+    },
+    {
+      "code": "ELIAS_LIGHTHOUSE",
+      "characterCode": "CHAR_ELIAS",
+      "storyDay": "Day 1",
+      "garments": [
+        "faded rust-brown sweater",
+        "dark trousers"
+      ],
+      "footwear": "worn leather boots",
+      "sceneCodes": [
+        "SC003"
+      ],
+      "accessories": []
+    },
+    {
+      "code": "ELIAS_COAT",
+      "characterCode": "CHAR_ELIAS",
+      "storyDay": "Exterior",
+      "garments": [
+        "weathered dark charcoal coat"
+      ],
+      "footwear": "worn leather boots",
+      "sceneCodes": [
+        "SC003"
+      ],
+      "accessories": []
+    },
+    {
+      "code": "ARUN_FERRY",
+      "characterCode": "CHAR_ARUN",
+      "storyDay": "Day 1",
+      "garments": [
+        "pale blue work shirt",
+        "navy utility trousers"
+      ],
+      "footwear": "dark work shoes",
+      "sceneCodes": [
+        "SC004"
+      ],
+      "accessories": []
+    },
+    {
+      "code": "ARUN_NIGHT",
+      "characterCode": "CHAR_ARUN",
+      "storyDay": "Night exterior",
+      "garments": [
+        "dark waterproof jacket"
+      ],
+      "footwear": "dark work shoes",
+      "sceneCodes": [
+        "SC004"
+      ],
+      "accessories": []
+    }
+  ],
+  "expressions": [
+    {
+      "id": "neutral",
+      "characterCode": "CHAR_NILA",
+      "facialMuscles": "Relaxed facial muscles.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "closed relaxed lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "happy",
+      "characterCode": "CHAR_NILA",
+      "facialMuscles": "Soft cheek lift.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "gentle smile",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "sad",
+      "characterCode": "CHAR_NILA",
+      "facialMuscles": "Subtle brow inner lift.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "slightly downturned lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "angry",
+      "characterCode": "CHAR_NILA",
+      "facialMuscles": "Brows drawn together.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "pressed lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "fearful",
+      "characterCode": "CHAR_NILA",
+      "facialMuscles": "Brows raised with widened eyes.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "parted lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "surprised",
+      "characterCode": "CHAR_NILA",
+      "facialMuscles": "Brows raised high.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "slightly open mouth",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "CHAR_ELIAS",
+      "facialMuscles": "Relaxed facial muscles.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "closed relaxed lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "happy",
+      "characterCode": "CHAR_ELIAS",
+      "facialMuscles": "Soft cheek lift.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "gentle smile",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "sad",
+      "characterCode": "CHAR_ELIAS",
+      "facialMuscles": "Subtle brow inner lift.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "slightly downturned lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "angry",
+      "characterCode": "CHAR_ELIAS",
+      "facialMuscles": "Brows drawn together.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "pressed lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "fearful",
+      "characterCode": "CHAR_ELIAS",
+      "facialMuscles": "Brows raised with widened eyes.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "parted lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "surprised",
+      "characterCode": "CHAR_ELIAS",
+      "facialMuscles": "Brows raised high.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "slightly open mouth",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "neutral",
+      "characterCode": "CHAR_ARUN",
+      "facialMuscles": "Relaxed facial muscles.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "closed relaxed lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "happy",
+      "characterCode": "CHAR_ARUN",
+      "facialMuscles": "Soft cheek lift.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "gentle smile",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "sad",
+      "characterCode": "CHAR_ARUN",
+      "facialMuscles": "Subtle brow inner lift.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "slightly downturned lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "angry",
+      "characterCode": "CHAR_ARUN",
+      "facialMuscles": "Brows drawn together.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "pressed lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "fearful",
+      "characterCode": "CHAR_ARUN",
+      "facialMuscles": "Brows raised with widened eyes.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "parted lips",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    },
+    {
+      "id": "surprised",
+      "characterCode": "CHAR_ARUN",
+      "facialMuscles": "Brows raised high.",
+      "eyes": "natural eye openness for the emotion",
+      "eyebrows": "brows positioned for the emotion without caricature",
+      "mouth": "slightly open mouth",
+      "intensity": "medium",
+      "unchanged": [
+        "face structure",
+        "skin tone",
+        "permanent marks",
+        "hairline",
+        "eye colour"
+      ],
+      "mustNotChange": [
+        "permanent mark placement",
+        "character identity",
+        "age appearance"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "code": "PROP_LOGBOOK",
+      "name": "Lighthouse logbook",
+      "description": "Old dark navy cloth-bound book with weathered corners, cream paper, handwritten entries, small brass clasp.",
+      "material": "cloth and paper",
+      "colour": "dark navy cover, cream pages",
+      "scaleCue": "hand-held book sized for desk use",
+      "distinguishingDetails": [
+        "brass clasp",
+        "weathered corners",
+        "no invented readable text unless scene requests it"
+      ],
+      "sceneCodes": [
+        "SC001",
+        "SC002",
+        "SC003"
+      ]
+    },
+    {
+      "code": "PROP_BRASS_KEY",
+      "name": "Brass lighthouse key",
+      "description": "Old brass key with engraved marking 17 on the head.",
+      "material": "brass",
+      "colour": "aged brass",
+      "scaleCue": "single hand-held key",
+      "distinguishingDetails": [
+        "engraved marking exactly 17 on the head",
+        "one key only"
+      ],
+      "sceneCodes": [
+        "SC003"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "code": "LOC_ARCHIVE",
+      "name": "Marrow Bay Archive",
+      "description": "Narrow archive room with tall wooden shelves, old paper records, one large sea-facing window, practical warm tungsten desk light.",
+      "layout": [
+        "narrow aisle",
+        "tall wooden shelves",
+        "desk by window"
+      ],
+      "architecture": [
+        "wood shelving",
+        "plaster walls"
+      ],
+      "materials": [
+        "wood",
+        "paper",
+        "glass window"
+      ],
+      "palette": [
+        "warm tungsten",
+        "muted wood brown",
+        "cool daylight from window"
+      ],
+      "lightingCharacteristics": "Warm desk tungsten with cool daylight from sea-facing window.",
+      "sceneCodes": [
+        "SC001",
+        "SC002"
+      ]
+    },
+    {
+      "code": "LOC_LIGHTHOUSE",
+      "name": "Marrow Bay Lighthouse",
+      "description": "Weathered stone lighthouse interior with narrow spiral staircase, old brass rail, coastal moisture.",
+      "layout": [
+        "spiral staircase",
+        "stone walls"
+      ],
+      "architecture": [
+        "stone lighthouse"
+      ],
+      "materials": [
+        "stone",
+        "brass rail"
+      ],
+      "lightingCharacteristics": "Depends on scene time and weather; motivated practicals only.",
+      "sceneCodes": [
+        "SC003"
+      ]
+    },
+    {
+      "code": "LOC_HARBOUR",
+      "name": "Marrow Bay Ferry Harbour",
+      "description": "Overcast harbour with ferry infrastructure, wet quay, muted sea tones.",
+      "layout": [
+        "quay",
+        "ferry slip"
+      ],
+      "architecture": [
+        "harbour structures"
+      ],
+      "palette": [
+        "muted sea blues",
+        "grey sky"
+      ],
+      "lightingCharacteristics": "Overcast daylight, soft shadows.",
+      "sceneCodes": [
+        "SC004"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "code": "SC001",
+      "purpose": "Nila discovers the logbook in the archive.",
+      "locationCode": "LOC_ARCHIVE",
+      "characterCodes": [
+        "CHAR_NILA"
+      ],
+      "costumeCodes": [
+        "NILA_ARCHIVE"
+      ],
+      "propCodes": [
+        "PROP_LOGBOOK"
+      ],
+      "timeOfDay": "late afternoon",
+      "weather": "overcast",
+      "practicalLights": [
+        "warm tungsten desk lamp"
+      ],
+      "lightDirection": "desk key with cool window fill",
+      "colourTemperature": "mixed warm desk and cool daylight",
+      "atmosphere": "quiet archival interior",
+      "continuityNotes": "Logbook on desk. NILA_ARCHIVE look."
+    },
+    {
+      "code": "SC002",
+      "purpose": "Nila leaves the archive in coastal rain.",
+      "locationCode": "LOC_ARCHIVE",
+      "characterCodes": [
+        "CHAR_NILA"
+      ],
+      "costumeCodes": [
+        "NILA_RAIN"
+      ],
+      "propCodes": [
+        "PROP_LOGBOOK"
+      ],
+      "timeOfDay": "evening",
+      "weather": "heavy coastal rain",
+      "practicalLights": [
+        "exterior spill through door"
+      ],
+      "lightDirection": "cool rainy exterior contrast",
+      "colourTemperature": "cool wet exterior",
+      "atmosphere": "rain-soaked departure",
+      "continuityNotes": "Wet hair, wet raincoat, carries logbook."
+    },
+    {
+      "code": "SC003",
+      "purpose": "Nila meets Elias inside the lighthouse.",
+      "locationCode": "LOC_LIGHTHOUSE",
+      "characterCodes": [
+        "CHAR_NILA",
+        "CHAR_ELIAS"
+      ],
+      "costumeCodes": [
+        "NILA_RAIN",
+        "ELIAS_LIGHTHOUSE"
+      ],
+      "propCodes": [
+        "PROP_LOGBOOK",
+        "PROP_BRASS_KEY"
+      ],
+      "timeOfDay": "night",
+      "weather": "windy coastal",
+      "practicalLights": [
+        "dim practical lamp on landing"
+      ],
+      "lightDirection": "low interior practicals",
+      "colourTemperature": "warm tungsten interior",
+      "atmosphere": "tense coastal interior",
+      "continuityNotes": "Elias holds brass key marked 17. Logbook with Nila."
+    },
+    {
+      "code": "SC004",
+      "purpose": "Arun receives the ferry warning at the harbour.",
+      "locationCode": "LOC_HARBOUR",
+      "characterCodes": [
+        "CHAR_ARUN"
+      ],
+      "costumeCodes": [
+        "ARUN_FERRY"
+      ],
+      "propCodes": [],
+      "timeOfDay": "overcast day",
+      "weather": "overcast",
+      "practicalLights": [
+        "open sky"
+      ],
+      "lightDirection": "soft overcast top light",
+      "colourTemperature": "cool daylight",
+      "atmosphere": "working harbour urgency",
+      "continuityNotes": "No lighthouse interior props."
+    }
+  ],
+  "shots": [
+    {
+      "code": "SC001_SH010",
+      "sceneCode": "SC001",
+      "needsImage": true,
+      "shotSize": "wide",
+      "cameraAngle": "eye level",
+      "lens": "35mm",
+      "composition": "Archive desk and window with Nila discovering logbook",
+      "eyeline": "down to desk",
+      "screenPosition": "Nila screen-left",
+      "action": "Nila opens the logbook on the desk",
+      "characterCodes": [
+        "CHAR_NILA"
+      ],
+      "costumeCodes": [
+        "NILA_ARCHIVE"
+      ],
+      "propCodes": [
+        "PROP_LOGBOOK"
+      ],
+      "locationCode": "LOC_ARCHIVE"
+    },
+    {
+      "code": "SC002_SH010",
+      "sceneCode": "SC002",
+      "needsImage": true,
+      "shotSize": "medium",
+      "cameraAngle": "eye level",
+      "lens": "50mm",
+      "composition": "Nila exits into rain with logbook",
+      "eyeline": "toward camera",
+      "screenPosition": "center",
+      "action": "Nila steps into rain",
+      "characterCodes": [
+        "CHAR_NILA"
+      ],
+      "costumeCodes": [
+        "NILA_RAIN"
+      ],
+      "propCodes": [
+        "PROP_LOGBOOK"
+      ],
+      "locationCode": "LOC_ARCHIVE"
+    },
+    {
+      "code": "SC003_SH010",
+      "sceneCode": "SC003",
+      "needsImage": true,
+      "shotSize": "medium two-shot",
+      "cameraAngle": "eye level",
+      "lens": "50mm",
+      "composition": "Nila and Elias on lighthouse stair landing",
+      "eyeline": "between characters",
+      "screenPosition": "Nila screen-left Elias screen-right",
+      "action": "Elias shows brass key marked 17",
+      "characterCodes": [
+        "CHAR_NILA",
+        "CHAR_ELIAS"
+      ],
+      "costumeCodes": [
+        "NILA_RAIN",
+        "ELIAS_LIGHTHOUSE"
+      ],
+      "propCodes": [
+        "PROP_LOGBOOK",
+        "PROP_BRASS_KEY"
+      ],
+      "locationCode": "LOC_LIGHTHOUSE"
+    },
+    {
+      "code": "SC004_SH010",
+      "sceneCode": "SC004",
+      "needsImage": true,
+      "shotSize": "medium wide",
+      "cameraAngle": "eye level",
+      "lens": "35mm",
+      "composition": "Arun at harbour rail receiving warning",
+      "eyeline": "off-screen messenger",
+      "screenPosition": "Arun screen-right",
+      "action": "Arun reacts to ferry warning",
+      "characterCodes": [
+        "CHAR_ARUN"
+      ],
+      "costumeCodes": [
+        "ARUN_FERRY"
+      ],
+      "propCodes": [],
+      "locationCode": "LOC_HARBOUR"
+    }
+  ],
+  "keyframes": []
+}

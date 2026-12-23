@@ -1,0 +1,35 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "[\n  {\n    \"checks\": [\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Image decodes normally without corruption.\",\n        \"item\": \"image_readable\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Standard portrait aspect ratio matches expected dimensions.\",\n        \"item\": \"aspect_ratio\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Image content is clear with proper contrast.\",\n        \"item\": \"not_blank\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"No unwanted text present.\",\n        \"item\": \"no_unwanted_text\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"No visible watermarks.\",\n        \"item\": \"no_watermark\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Subject matches reference identity closely.\",\n        \"item\": \"identity_matches_reference\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Appears to be around late 20s.\",\n        \"item\": \"age_appearance\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Slim build matches reference photos.\",\n        \"item\": \"body_proportions\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Medium brown skin tone consistent with reference.\",\n        \"item\": \"skin_tone\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Dark brown eyes present.\",\n        \"item\": \"eye_colour\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Black wavy hair around shoulder length.\",\n        \"item\": \"hair_style\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Mole is visible on screen-right (own left) cheek.\",\n        \"item\": \"mark_side\"\n      },\n      {\n        \"answer\": \"fail\",\n        \"confidence\": 3,\n        \"evidence\": \"Subject is looking forward, no table or phone visible in scene context.\",\n        \"item\": \"expression_match\"\n      },\n      {\n        \"answer\": \"fail\",\n        \"confidence\": 3,\n        \"evidence\": \"Gaze is directed at camera, not looking down at hands.\",\n        \"item\": \"gaze_direction\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Facial features remain consistent.\",\n        \"item\": \"mouth_and_brow\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Head orientation is acceptable.\",\n        \"item\": \"head_direction\"\n      },\n      {\n        \"answer\": \"pass\",\n        \"confidence\": 3,\n        \"evidence\": \"Framing shows head and shoulders similar to reference medium portrait.\",\n        \"item\": \"framing\"\n      }\n    ]\n  }\n]",
+            "thoughtSignature": "Eq0BCqoBAVjVB3tBzEf/TW/UKYqIVTufTkhNQOq7x8E53krRBk2PaT7z2mXnO5BH6iicQmq52ZigGw5lUum0rn47GwHo7bUpmwEYqcIH4qHz/bTrNuYd4Rontihfk0MHg5B+cU0CdzCmkmwZnG0jV5PkwbM+Z74XfHVl3u4V3qy4ket+9kLjxkAUShkYIXA/792HHV7JPYErmxRJ+xUvqqL0E4oxWbwcOAD+AqE5tDY="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 8518,
+    "candidatesTokenCount": 812,
+    "totalTokenCount": 9330,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 7480
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 1038
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "uuYga9WbJJ3s694PlPKy-Qc"
+}

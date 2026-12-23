@@ -1,0 +1,52 @@
+# PRJ_1147_CALL full lookdev execution
+
+{
+  "generatedAt": "2026-12-21T08:22:23.479Z",
+  "worldHandoff": {
+    "handoffId": "928b7763-ce89-4104-8ec5-cc555f73b2a0",
+    "bibleRev": 57,
+    "sha256": "d5f5cb7b9fb9aa5a7715cfee8375573198dbcc686cb9e98e579e61b08bfd674d",
+    "sourcePath": "PRJ_1147_CALL-world-handoff-rev57.json",
+    "handedOffAt": "2026-12-21T06:39:50.693Z",
+    "toConfirmAtG1Count": 161
+  },
+  "galleryUrl": "http://127.0.0.1:4210/prj1147",
+  "plannedDeliverables": 88,
+  "currentLineageCurrentAssets": 132,
+  "assetsWithImagePng": 132,
+  "qcPass": 66,
+  "qcFailOrPending": 66,
+  "repairedChildren": 41,
+  "qcMode": "paid_gemini",
+  "claudeBlockedReason": "api-key mode requires EROS_ANTHROPIC_API_KEY. api-key: set EROS_ANTHROPIC_API_KEY (Claude Code --bare). login: EROS_CLAUDE_AUTH=login uses this machine's Claude sign-in (no --bare).",
+  "runCompletedAt": "2026-12-21T08:20:48.748Z",
+  "lookDevPackageComplete": false,
+  "costs": {
+    "projectId": "PRJ_1147_CALL",
+    "currency": "USD",
+    "storage": "local-json",
+    "productionDatabase": false,
+    "budgetUsd": "500.00000000",
+    "reservedUsd": "0.00000000",
+    "confirmedUsd": "0.00000000",
+    "invoiceConfirmedUsd": "0.00000000",
+    "usageCalculatedUsd": "8.78419750",
+    "failedBilledHeldUsd": "0.00000000",
+    "projectSpendUsd": "8.78419750",
+    "estimatedOutstandingUsd": "0.00000000",
+    "unreconciledUsd": "0.00000000",
+    "remainingUsd": "491.21580250",
+    "calls": 278,
+    "successfulCalls": 278,
+    "failedBilledCalls": 0,
+    "failedUnbilledCalls": 0,
+    "pendingReconciliation": 0,
+    "providerReportedTokens": 1369042,
+    "tokenAvailability": "actual",
+    "acceptedImages": 136,
+    "paidAttempts": 278,
+    "averageCostPerGenerationUsd": "0.03159783",
+    "averageCostPerAcceptedImageUsd": "0.06458968",
+    "inr": null
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "modelId": "claude-opus-5-5",
+  "pricingVersion": "anthropic-console-opus-tier-2026-12",
+  "currency": "USD",
+  "perMillionTokens": {
+    "input": 15,
+    "output": 75,
+    "cacheReadInput": 1.5,
+    "cacheCreationInput": 18.75
+  },
+  "notes": "Rates for Opus-class models per Anthropic API pricing (input/output/cache). When Claude Code reports total_cost_usd, that provider value is authoritative; token-derived breakdown is supplementary."
+}

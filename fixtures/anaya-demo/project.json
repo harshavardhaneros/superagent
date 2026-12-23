@@ -1,0 +1,96 @@
+{
+  "projectId": "ANAYA_DEMO",
+  "title": "Anaya workflow demo",
+  "fictional": true,
+  "filmStyle": {
+    "vocabulary": "Photorealistic cinematic still, natural colour, realistic skin texture, fine film grain.",
+    "forbid": ["illustration", "anime", "plastic skin", "text", "watermark", "logo"]
+  },
+  "characters": [
+    {
+      "code": "ANAYA",
+      "name": "Anaya",
+      "ageYears": 26,
+      "presentation": "Indian woman",
+      "skinTone": "warm medium brown",
+      "faceShape": "oval",
+      "eyes": "dark-brown almond-shaped eyes and naturally thick eyebrows",
+      "hair": "shoulder-length wavy black hair with a subtle side part",
+      "build": "slim",
+      "marks": [
+        {
+          "description": "a small beauty mark",
+          "ownSide": "right",
+          "placement": "cheek"
+        }
+      ],
+      "appearance": "Natural realistic appearance with understated everyday styling."
+    }
+  ],
+  "costumes": [
+    {
+      "code": "ANAYA_DAY_01",
+      "characterCode": "ANAYA",
+      "storyDay": "Day 1",
+      "garments": ["a muted teal kurta with simple details"],
+      "footwear": "plain sandals",
+      "accessories": []
+    }
+  ],
+  "props": [
+    {
+      "code": "PROP_TEA_CUP",
+      "name": "small tea cup",
+      "description": "One plain ceramic tea cup with a light glaze.",
+      "material": "ceramic",
+      "colour": "off white",
+      "scaleCue": "about the size of a palm",
+      "distinguishingDetails": ["thin rim", "no pattern"]
+    }
+  ],
+  "locations": [
+    {
+      "code": "LOC_COURTYARD",
+      "name": "a small courtyard",
+      "description": "A compact courtyard with pale walls and one wooden bench.",
+      "layout": ["A bench sits against the back wall."],
+      "architecture": ["pale plaster walls", "one open side"]
+    }
+  ],
+  "scenes": [
+    {
+      "code": "SC001",
+      "locationCode": "LOC_COURTYARD",
+      "timeOfDay": "morning",
+      "practicalLights": ["open daylight"],
+      "lightDirection": "soft daylight from the open side",
+      "colourTemperature": "neutral daylight",
+      "atmosphere": "quiet"
+    }
+  ],
+  "shots": [
+    {
+      "code": "SC001_SH010",
+      "sceneCode": "SC001",
+      "needsImage": true,
+      "shotSize": "medium shot",
+      "cameraAngle": "eye level",
+      "lens": "35mm",
+      "composition": "Anaya sits on the bench, placed on screen-right.",
+      "eyeline": "She looks down at the cup in her hands.",
+      "screenPosition": "Anaya occupies screen-right.",
+      "action": "Anaya holds the cup and has just noticed the steam.",
+      "characterCodes": ["ANAYA"],
+      "costumeCodes": ["ANAYA_DAY_01"],
+      "propCodes": ["PROP_TEA_CUP"],
+      "locationCode": "LOC_COURTYARD"
+    }
+  ],
+  "keyframes": [
+    {
+      "shotCode": "SC001_SH010",
+      "position": "first",
+      "requirement": "Opening frame of Anaya seated, calm, before she looks at the cup."
+    }
+  ]
+}

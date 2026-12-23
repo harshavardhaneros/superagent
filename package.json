@@ -1,0 +1,28 @@
+{
+  "name": "eros-image-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/production"
+  ],
+  "description": "EROS monorepo — unified plugin, Production API, shared contracts.",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/unit/*.test.ts tests/integration/*.test.ts",
+    "eros": "node --experimental-strip-types apps/production/src/cli/main.ts",
+    "typecheck": "tsc --noEmit",
+    "reqc:dry": "node --experimental-strip-types scripts/batch/tll-v2-simple-reqc-dry-run-prepare.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "typescript": "^5.8.3"
+  }
+}

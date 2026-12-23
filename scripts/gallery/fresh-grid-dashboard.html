@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRJ_1147 · Look development QC</title>
+<style>
+  :root {
+    --bg: #0e0f12; --panel: #16181d; --panel2: #1c1f26; --line: #2a2e37; --text: #e8e6e1; --muted: #9a9ca3;
+    --pass: #3fb67b; --fail: #e5534b; --needs: #e0a43a; --pending: #6b7280; --accent: #c9a96e;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Inter", system-ui, -apple-system, Segoe UI, sans-serif; }
+  header { padding: 28px 32px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #15161b 0%, var(--bg) 100%); }
+  .eyebrow { color: var(--accent); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; font-weight: 600; }
+  h1 { margin: 6px 0 4px; font-size: 26px; font-weight: 650; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .live { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pending); }
+  .live.on .dot { background: var(--pass); box-shadow: 0 0 0 0 rgba(63,182,123,.6); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(63,182,123,0); } 100% { box-shadow: 0 0 0 0 rgba(63,182,123,0); } }
+  main { padding: 22px 32px 60px; max-width: 1600px; margin: 0 auto; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .tile .k { color: var(--muted); font-size: 12px; }
+  .tile .v { font-size: 24px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .v small { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .stages { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 16px; margin-bottom: 22px; }
+  .stage { display: grid; grid-template-columns: 150px 1fr 190px 110px; gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .stage:last-child { border-bottom: 0; }
+  .bar { height: 8px; background: var(--panel2); border-radius: 999px; overflow: hidden; display: flex; }
+  .bar span { display: block; height: 100%; }
+  .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 5; }
+  .tabs, .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  button.tab, button.chip { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font: inherit; cursor: pointer; }
+  button.tab.active, button.chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .character { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; }
+  .character h2 { margin: 0; font-size: 19px; }
+  .character h2 code { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+  .character .desc { color: var(--muted); font-size: 13px; margin: 4px 0 2px; max-width: 980px; }
+  .character .note { color: var(--accent); font-size: 12.5px; margin-top: 4px; }
+  .charstat { float: right; text-align: right; font-size: 12px; color: var(--muted); }
+  .row { margin-top: 14px; }
+  .row h3 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+  .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .grid.square { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform .12s ease, border-color .12s ease; position: relative; }
+  .card:hover { transform: translateY(-2px); border-color: #3a3f4a; }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ph { aspect-ratio: 3 / 4; background: #0b0c0f center/cover no-repeat; display: grid; place-items: center; color: var(--pending); font-size: 12px; }
+  .wide .ph { aspect-ratio: 16 / 9; }
+  .square .ph { aspect-ratio: 1 / 1; }
+  .badge { position: absolute; top: 8px; left: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; color: #0b0c0f; }
+  .b-pass { background: var(--pass); } .b-fail, .b-fix { background: var(--fail); color: #fff; } .b-needs_person { background: var(--needs); } .b-pending { background: var(--pending); color: #fff; } .b-reviewing { background: #5b7bd5; color: #fff; }
+  .meta { padding: 8px 10px 9px; }
+  .meta .l { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta .s { color: var(--muted); font-size: 11.5px; display: flex; justify-content: space-between; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+  dialog { width: min(1180px, 96vw); max-height: 92vh; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text); padding: 0; }
+  dialog::backdrop { background: rgba(0,0,0,.72); }
+  .dlg { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); max-height: 92vh; }
+  .dlg .left { background: #0b0c0f; display: flex; flex-direction: column; }
+  .dlg .left img { width: 100%; max-height: 74vh; object-fit: contain; }
+  .attempts { display: flex; gap: 8px; padding: 10px; overflow-x: auto; border-top: 1px solid var(--line); }
+  .attempts button { border: 2px solid transparent; background: none; padding: 0; cursor: pointer; border-radius: 8px; position: relative; }
+  .attempts button.sel { border-color: var(--accent); }
+  .attempts img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; display: block; }
+  .attempts .tag { position: absolute; bottom: 3px; left: 3px; font-size: 9px; padding: 1px 5px; border-radius: 999px; color: #0b0c0f; font-weight: 700; }
+  .dlg .right { padding: 20px 22px; overflow-y: auto; max-height: 92vh; }
+  .dlg h3 { margin: 0 0 2px; font-size: 18px; }
+  .kv { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .crit { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--panel2); }
+  .crit .h { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 13px; }
+  .crit .h .ans { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: #0b0c0f; }
+  .a-pass { background: var(--pass); } .a-fail { background: var(--fail); color: #fff !important; } .a-not_visible, .a-not_applicable { background: var(--needs); }
+  .crit .e { color: #c9c7c1; font-size: 12.5px; margin-top: 5px; }
+  .crit .c { color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+  details.tech { margin-top: 10px; color: var(--muted); font-size: 12px; }
+  .close { position: absolute; top: 12px; right: 14px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; }
+  .empty { color: var(--muted); padding: 40px; text-align: center; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 20px; }
+  @media (max-width: 860px) { .dlg { grid-template-columns: 1fr; } .stage { grid-template-columns: 110px 1fr; } .stage .num:nth-child(n+3) { display: none; } main, header { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Eros · Look development · Independent Opus QC</div>
+  <h1 id="title">PRJ_1147_CALL</h1>
+  <div class="sub"><span class="live" id="live"><span class="dot"></span><span id="liveText">loading…</span></span><span id="updated"></span><span id="last"></span></div>
+</header>
+<main>
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+  <section class="stages" id="stages" aria-label="Progress by stage"></section>
+  <div class="toolbar">
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <div class="chips" id="chips" role="group" aria-label="Filter by verdict"></div>
+  </div>
+  <section id="content"></section>
+</main>
+<footer>Every image was generated on its own call and judged on its own by Claude Opus against a checklist built only from its own entity. Each image gets at most 3 attempts (first try + 2 targeted repairs). A person decides only at Gate 1 (character design); later stages resolve automatically. Cost = image generation + QC review, summed over all attempts. "Discarded spend" is attempts made before the retry-cap and Gate 1 fixes; they are hidden from the grids.</footer>
+<dialog id="dlg"><button class="close" aria-label="Close" onclick="dlg.close()">✕</button><div class="dlg"><div class="left"><img id="dImg" alt=""><div class="attempts" id="dAtt"></div></div><div class="right" id="dRight"></div></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s);
+const usd = (n) => "$" + (n || 0).toFixed(n >= 10 ? 2 : 3);
+const LABEL = { pass: "Pass", fail: "Fail", fix: "Fix", needs_person: "Needs person", pending: "Pending", reviewing: "Reviewing" };
+const COLOR = { pass: "var(--pass)", fail: "var(--fail)", needs_person: "var(--needs)", pending: "var(--pending)" };
+const LOW_CONF = 0.6;
+let DATA = null, TAB = "characters", FILTER = "all", INDEX = new Map();
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function card(cell) {
+  INDEX.set(cell.slot, cell);
+  const id = cell.current?.assetId;
+  const bg = id ? `style="background-image:url('/img/thumb/${id}.jpg')"` : "";
+  const st = cell.status === "fix" ? "fail" : cell.status === "reviewing" ? "pending" : cell.status;
+  return `<div class="card" data-status="${st}" tabindex="0" role="button" aria-label="${esc(cell.label)}: ${LABEL[cell.status] || cell.status}" onclick="openCell('${esc(cell.slot)}')" onkeydown="if(event.key==='Enter')openCell('${esc(cell.slot)}')">
+    <div class="ph" ${bg}>${id ? "" : "not generated yet"}</div>
+    <span class="badge b-${cell.status}">${LABEL[cell.status] || cell.status}</span>
+    <div class="meta"><div class="l" title="${esc(cell.label)}">${esc(cell.label)}</div>
+    <div class="s"><span>${cell.attempts.length ? cell.attempts.length + (cell.attempts.length === 1 ? " attempt" : " attempts") : "—"}</span><span>${usd(cell.genUsd + cell.qcUsd)}</span></div></div></div>`;
+}
+
+function tiles(t, h) {
+  const rows = [
+    ["Images", `${t.total}`], ["Pass", `${t.pass} <small>${t.total ? Math.round(100 * t.pass / t.total) : 0}%</small>`],
+    ["Fail", t.fail], ["Needs person", t.needs_person], ["Pending", t.pending], ["Attempts", t.attempts],
+    ["Generation", usd(t.genUsd)], ["Opus QC", usd(t.qcUsd)],
+    ["Discarded spend", `${usd(t.discardedUsd)} <small>${t.discardedAttempts || 0} imgs</small>`],
+    ["Superseded spend", `${usd(t.supersededUsd || 0)} <small>${t.supersededAttempts || 0} imgs · old brief</small>`],
+    ["Total cost", usd(t.genUsd + t.qcUsd + (t.discardedUsd || 0) + (t.supersededUsd || 0))],
+    ["Hand-off to video", h ? `${h.delivered} <small>delivered · ${h.open} open</small>` : `<small>not packaged yet</small>`],
+  ];
+  $("#tiles").innerHTML = rows.map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+}
+
+function stages(by) {
+  $("#stages").innerHTML = Object.entries(by).map(([name, t]) => {
+    const seg = (n, c) => n ? `<span style="width:${100 * n / t.total}%;background:${c}"></span>` : "";
+    return `<div class="stage"><div>${name}</div><div class="bar" role="img" aria-label="${t.pass} pass, ${t.fail} fail, ${t.needs_person} needs person, ${t.pending} pending">${seg(t.pass, COLOR.pass)}${seg(t.fail, COLOR.fail)}${seg(t.needs_person, COLOR.needs_person)}</div>
+      <div class="num">${t.pass}/${t.total} pass · ${t.fail} fail · ${t.needs_person} person</div><div class="num">${usd(t.genUsd + t.qcUsd)}</div></div>`;
+  }).join("");
+}
+
+function render() {
+  if (!DATA) return;
+  INDEX = new Map();
+  const groupRow = (title, cells, cls = "") => cells.length ? `<div class="row"><h3>${title}</h3><div class="grid ${cls}">${cells.map(card).join("")}</div></div>` : "";
+  let html = "";
+  if (TAB === "characters") {
+    html = DATA.characters.map((c) => {
+      const pass = c.cells.filter((x) => x.status === "pass").length;
+      const cost = c.cells.reduce((s, x) => s + x.genUsd + x.qcUsd, 0);
+      const g = (name) => c.cells.filter((x) => x.group === name);
+      return `<article class="character"><div class="charstat">${pass}/${c.cells.length} pass<br>${usd(cost)}</div>
+        <h2>${esc(c.name)}<code>${esc(c.code)} · ${esc(c.age)} yrs</code></h2>
+        <div class="desc">${esc(c.presentation)}</div>${c.note ? `<div class="note">${esc(c.note)}</div>` : ""}
+        ${groupRow("Character design", g("Character design"))}${groupRow("Reference views", g("Reference views"))}
+        ${groupRow("Expressions", g("Expressions"))}${groupRow("Costumes", g("Costumes"))}</article>`;
+    }).join("");
+  } else if (TAB === "props") html = `<article class="character">${groupRow("Props", DATA.props, "square")}</article>`;
+  else if (TAB === "locations") html = `<article class="character">${groupRow("Location designs", DATA.locations, "wide")}</article>`;
+  else if (TAB === "storyboard") html = `<article class="character">${groupRow(`Storyboard frames (step 7, pre-G1 trial): ${DATA.storyboardTotals.pass}/${DATA.storyboardTotals.total} pass`, DATA.storyboard, "wide")}</article>`;
+  else html = `<article class="character">${groupRow("Scene keys (empty, lit set per scene)", DATA.scenes, "wide")}</article>`;
+  $("#content").innerHTML = html || `<div class="empty">Nothing here yet.</div>`;
+  applyFilter();
+}
+
+function applyFilter() {
+  document.querySelectorAll(".card").forEach((el) => el.classList.toggle("hidden", FILTER !== "all" && el.dataset.status !== FILTER));
+}
+
+function openCell(slot, assetId) {
+  const cell = INDEX.get(slot);
+  if (!cell || !cell.attempts.length) return;
+  const at = cell.attempts.find((a) => a.assetId === assetId) || cell.current || cell.attempts.at(-1);
+  $("#dImg").src = `/img/full/${at.assetId}.jpg`;
+  $("#dImg").alt = cell.label;
+  $("#dAtt").innerHTML = cell.attempts.map((a, i) => `<button class="${a.assetId === at.assetId ? "sel" : ""}" onclick="openCell('${esc(slot)}','${a.assetId}')" aria-label="Attempt ${i + 1}: ${LABEL[a.qcStatus] || a.qcStatus}"><img src="/img/thumb/${a.assetId}.jpg" alt=""><span class="tag b-${a.qcStatus}">#${i + 1}</span></button>`).join("");
+  const sem = at.answers.filter((a) => a.kind !== "technical");
+  const tech = at.answers.filter((a) => a.kind === "technical");
+  const crit = (a) => `<div class="crit"><div class="h"><span>${esc(a.item)}${a.mustPass === false ? ' <span class="num">(optional)</span>' : ""}</span>${a.answer === "pass" && a.confidence != null && a.mustPass !== false && a.confidence < LOW_CONF ? `<span class="ans a-not_visible" title="A pass below ${LOW_CONF} confidence counts as a fail">pass · low confidence</span>` : `<span class="ans a-${a.answer}">${esc(a.answer.replace("_", " "))}</span>`}</div>
+    <div class="e">${esc(a.evidence || "")}</div>${a.confidence != null ? `<div class="c">confidence ${Number(a.confidence).toFixed(2)}</div>` : ""}</div>`;
+  $("#dRight").innerHTML = `<div class="eyebrow">${esc(cell.group)}</div><h3>${esc(cell.label)} <span class="badge b-${at.qcStatus}" style="position:static;margin-left:6px">${LABEL[at.qcStatus] || at.qcStatus}</span></h3>
+    <div class="kv">${esc(slot)} · attempt ${cell.attempts.indexOf(at) + 1} of ${cell.attempts.length} · ${esc(at.assetId)}<br>
+    This attempt: generation ${usd(at.genUsd)} + Opus QC ${usd(at.qcUsd)} · Slot total ${usd(cell.genUsd + cell.qcUsd)}</div>
+    ${sem.length ? sem.map(crit).join("") : '<div class="num">QC has not recorded criteria for this attempt yet.</div>'}
+    ${tech.length ? `<details class="tech"><summary>Technical measurements (${tech.filter((t) => t.answer === "pass").length}/${tech.length} pass)</summary>${tech.map(crit).join("")}</details>` : ""}`;
+  if (!$("#dlg").open) $("#dlg").showModal();
+}
+
+function chrome() {
+  const tabs = [["characters", "Characters (grids)"], ["props", "Props"], ["locations", "Locations"], ["scenes", "Scene keys"], ["storyboard", "Storyboard"]];
+  $("#tabs").innerHTML = tabs.map(([k, v]) => `<button class="tab ${TAB === k ? "active" : ""}" onclick="TAB='${k}';chrome();render()">${v}</button>`).join("");
+  const chips = [["all", "All"], ["pass", "Pass"], ["fail", "Fail"], ["needs_person", "Needs person"], ["pending", "Pending"]];
+  $("#chips").innerHTML = chips.map(([k, v]) => `<button class="chip ${FILTER === k ? "active" : ""}" onclick="FILTER='${k}';chrome();applyFilter()">${v}</button>`).join("");
+}
+
+async function load() {
+  try {
+    const res = await fetch("/data.json", { cache: "no-store" });
+    const d = await res.json();
+    if (d.error) { $("#content").innerHTML = `<div class="empty">${esc(d.error)}</div>`; return; }
+    DATA = d;
+    $("#title").textContent = `${d.title} · Look development QC`;
+    $("#live").classList.toggle("on", d.running);
+    $("#liveText").textContent = d.running ? "Run in progress (refreshes every 30 s)" : "Run complete";
+    $("#updated").textContent = "Updated " + new Date(d.generatedAt).toLocaleTimeString();
+    $("#last").textContent = d.lastEvent ? `Last: ${d.lastEvent.event}${d.lastEvent.code ? " " + d.lastEvent.code : ""}` : "";
+    tiles(d.totals, d.handoff); stages(d.byStage);
+    if (!$("#dlg").open) render();
+  } catch (e) { $("#liveText").textContent = "offline"; }
+}
+chrome(); load(); setInterval(load, 30000);
+</script>
+</body>
+</html>

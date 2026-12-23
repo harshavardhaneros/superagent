@@ -1,0 +1,35 @@
+{
+  "currency": "USD",
+  "records": [
+    {
+      "pricingVersion": "gemini-nano-banana-3-standard-2026-12-14",
+      "provider": "nano-banana",
+      "modelId": "gemini-nano-banana-3",
+      "modelVersion": "gemini-nano-banana-3",
+      "effectiveFrom": "2026-12-14",
+      "effectiveTo": null,
+      "verified": true,
+      "verificationDate": "2026-12-14",
+      "sourceUrls": [
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3"
+      ],
+      "accountDiscount": "1",
+      "billingUnit": "tokens",
+      "inputUsdPerMillionTokens": "1.50",
+      "textOutputUsdPerMillionTokens": "7.50",
+      "imageOutputUsdPerMillionTokens": "30",
+      "outputImageTokensBySize": {
+        "1K": 1120,
+        "2K": 1680,
+        "4K": 3780,
+        "8K": 11340
+      },
+      "inputImageTokensPerImageDefault": 1120,
+      "inputImageTokenNote": "Cloud model page default HIGH media resolution is 1120 tokens per input image. The Developer API pricing page prices input at $1.50 per 1M tokens and does not restate this count. Treat the 1120 input figure as a documented default estimate until a response returns input image tokens.",
+      "billingMode": "standard",
+      "retrievedOn": "2026-12-15",
+      "notes": "Standard Gemini Developer API and Vertex global rates, retrieved 2026-12-15 from https://ai.google.dev/gemini-api/docs/pricing and https://cloud.google.com/model-garden/pricing. Input $1.50, text and thinking output $7.50, image output $30 per 1M tokens. The $0.75 / $3.75 / $15 figures are the batch tier and are not used. The configured client posts to generativelanguage.googleapis.com/v1beta/interactions, which is the Developer API standard route, not Vertex and not batch. Image output cost is tokens times $30 per 1M. No account discount is configured."
+    }
+  ]
+}

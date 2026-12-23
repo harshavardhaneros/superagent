@@ -1,0 +1,96 @@
+{
+  "projectId": "MEERA_DEMO",
+  "title": "Meera workflow demo",
+  "fictional": true,
+  "filmStyle": {
+    "vocabulary": "Photorealistic cinematic still, natural colour, realistic skin texture, fine film grain.",
+    "forbid": ["illustration", "anime", "plastic skin", "text", "watermark", "logo"]
+  },
+  "characters": [
+    {
+      "code": "MEERA",
+      "name": "Meera",
+      "ageYears": 28,
+      "presentation": "Indian woman",
+      "skinTone": "medium brown",
+      "faceShape": "softly angular oval",
+      "eyes": "deep-brown almond-shaped eyes and naturally thick eyebrows",
+      "hair": "long black hair tied into a low braid",
+      "build": "slim",
+      "marks": [
+        {
+          "description": "a small beauty mark",
+          "ownSide": "left",
+          "placement": "cheek"
+        }
+      ],
+      "appearance": "Natural realistic appearance with understated makeup and a calm observant expression."
+    }
+  ],
+  "costumes": [
+    {
+      "code": "MEERA_DAY_01",
+      "characterCode": "MEERA",
+      "storyDay": "Day 1",
+      "garments": ["a muted mustard-yellow cotton kurta with simple detailing"],
+      "footwear": "plain sandals",
+      "accessories": []
+    }
+  ],
+  "props": [
+    {
+      "code": "PROP_NOTEBOOK",
+      "name": "small notebook",
+      "description": "One plain paper notebook with a soft cover.",
+      "material": "paper",
+      "colour": "cream",
+      "scaleCue": "about the size of a hand",
+      "distinguishingDetails": ["blank cover", "rounded corners"]
+    }
+  ],
+  "locations": [
+    {
+      "code": "LOC_STUDY",
+      "name": "a small study",
+      "description": "A compact study with a wooden desk and one window.",
+      "layout": ["A desk sits under the window."],
+      "architecture": ["pale walls", "one window"]
+    }
+  ],
+  "scenes": [
+    {
+      "code": "SC001",
+      "locationCode": "LOC_STUDY",
+      "timeOfDay": "afternoon",
+      "practicalLights": ["daylight from the window"],
+      "lightDirection": "soft daylight from the window",
+      "colourTemperature": "neutral daylight",
+      "atmosphere": "quiet"
+    }
+  ],
+  "shots": [
+    {
+      "code": "SC001_SH010",
+      "sceneCode": "SC001",
+      "needsImage": true,
+      "shotSize": "close-up",
+      "cameraAngle": "eye level",
+      "lens": "85mm",
+      "composition": "Meera is centred, head and shoulders.",
+      "eyeline": "She looks toward the notebook, then looks surprised.",
+      "screenPosition": "Meera is centred.",
+      "action": "Meera is happy, then sad, then angry, then surprised.",
+      "characterCodes": ["MEERA"],
+      "costumeCodes": ["MEERA_DAY_01"],
+      "propCodes": ["PROP_NOTEBOOK"],
+      "locationCode": "LOC_STUDY"
+    }
+  ],
+  "keyframes": [
+    {
+      "shotCode": "SC001_SH010",
+      "position": "first",
+      "requirement": "Opening frame of Meera, calm and neutral, before the later expressions."
+    }
+  ]
+}
