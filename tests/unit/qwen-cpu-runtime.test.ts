@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { createHash } from "node:crypto";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const project = new URL("../../", import.meta.url).pathname;
 
@@ -16,7 +17,7 @@ function run(script: string, args: string[]) {
   return spawnSync("python3", [script, ...args], { encoding: "utf8" });
 }
 
-test("the checkpoint note names the official Q4_K_M pair and Apache license", () => {
+test("the checkpoint note names the official Q4_K_M pair and Apache license", needsLocalData("runtime/llama-cpp-cpu"), () => {
   const text = readFileSync(join(project, "docs/qc/QWEN3_VL_CHECKPOINT_VERIFICATION.md"), "utf8");
   assert.match(text, /https:\/\/huggingface\.co\/Qwen\/Qwen3-VL-8B-Instruct-GGUF/);
   assert.match(text, /Qwen3VL-8B-Instruct-Q4_K_M\.gguf/);
@@ -27,7 +28,7 @@ test("the checkpoint note names the official Q4_K_M pair and Apache license", ()
   assert.match(text, /were not used/);
 });
 
-test("checkpoint verification rejects a missing projector and a short file", () => {
+test("checkpoint verification rejects a missing projector and a short file", needsLocalData("runtime/llama-cpp-cpu"), () => {
   const directory = mkdtempSync(join(tmpdir(), "eros-checkpoint-"));
   writeFileSync(join(directory, "Qwen3VL-8B-Instruct-Q4_K_M.gguf"), "not-the-model");
   const missing = run(runtime("verify-checkpoint.py"), [directory]);
@@ -36,7 +37,7 @@ test("checkpoint verification rejects a missing projector and a short file", () 
   assert.match(missing.stderr, /has 13 bytes/);
 });
 
-test("checkpoint verification accepts files that match a supplied size and hash", () => {
+test("checkpoint verification accepts files that match a supplied size and hash", needsLocalData("runtime/llama-cpp-cpu"), () => {
   const directory = mkdtempSync(join(tmpdir(), "eros-checkpoint-ok-"));
   const body = Buffer.from("checkpoint-ok");
   writeFileSync(join(directory, "model.gguf"), body);
@@ -59,7 +60,7 @@ print(json.dumps(problems))
   assert.equal(hashed.stdout.trim(), "[]");
 });
 
-test("a CUDA-enabled cache or a missing executable is refused", () => {
+test("a CUDA-enabled cache or a missing executable is refused", needsLocalData("runtime/llama-cpp-cpu"), () => {
   const directory = mkdtempSync(join(tmpdir(), "eros-cpu-runtime-"));
   const build = join(directory, "build");
   const bin = join(build, "bin");
@@ -86,7 +87,7 @@ test("a CUDA-enabled cache or a missing executable is refused", () => {
   assert.match(missing.stderr, /llama-mtmd-cli is missing/);
 });
 
-test("review parsing rejects empty, malformed, and low-evidence replies", () => {
+test("review parsing rejects empty, malformed, and low-evidence replies", needsLocalData("runtime/llama-cpp-cpu"), () => {
   const directory = mkdtempSync(join(tmpdir(), "eros-parse-review-"));
   const cases: Array<[string, RegExp]> = [
     ["", /empty/i],

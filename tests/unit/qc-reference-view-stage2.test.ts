@@ -16,6 +16,7 @@ import { qcApprovedReferences } from "../../src/qc/tll-canonical-design.ts";
 import { planPrj1147Stage2EvidenceRepair, stage2RepairReferenceAttachments } from "../../src/qc/prj-1147-stage2-evidence-repair.ts";
 import { verdictFrom, workflowStateFrom } from "../../src/qc/review.ts";
 import { QcPacketIdentityError } from "../../src/qc/qc-packet-identity-validation.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const config = loadConfig();
 const project = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/PRJ_1147_CALL/project.json", "utf8")));
@@ -38,10 +39,11 @@ function legacyTreeWithFreeze(): FileAssetStore {
   return new FileAssetStore(root);
 }
 
-const store = legacyTreeWithFreeze();
+// Without the local PRJ_1147_CALL run every test below is skipped, so an empty store stands in.
+const store = needsLocalData("outputs/PRJ_1147_CALL").skip ? new FileAssetStore(mkdtempSync(join(tmpdir(), "prj1147-freeze-"))) : legacyTreeWithFreeze();
 after(() => rmSync(store.root, { recursive: true, force: true }));
 
-describe("PRJ_1147 Stage 2 reference view QC", () => {
+describe("PRJ_1147 Stage 2 reference view QC", needsLocalData("outputs/PRJ_1147_CALL"), () => {
   it("freeze mapping exists for all eight characters", () => {
     for (const character of project.characters) {
       expect(prj1147ApprovedDesignAssetId(character.code)).toBeTruthy();

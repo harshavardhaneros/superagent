@@ -7,6 +7,7 @@ import { reviewPacket } from "../../src/review/decisions.ts";
 import { renderReviewPage } from "../../src/review/page.ts";
 import { projectFixtureSchema } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const project = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/aarav-demo/project.json", "utf8")));
 const NEEDS_REVIEW = ["ast_a81bb496-217f-48e4-ba7d-25d8f782de37", "ast_5ee95253-0ceb-4a06-a6be-cdb02222b616"] as const;
@@ -32,7 +33,7 @@ function articleFor(html: string, assetId: string): string {
   return html.slice(articleStart, articleEnd);
 }
 
-test("Aarav main review page never shows raw QC fail badge on reference views needing human review", () => {
+test("Aarav main review page never shows raw QC fail badge on reference views needing human review", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = storeForReviewPage();
   const packet = reviewPacket(store, "AARAV_DEMO", project);
   const html = renderReviewPage({ projectId: "AARAV_DEMO", ...packet, live: true });

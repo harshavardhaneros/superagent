@@ -12,6 +12,7 @@ import {
 } from "../../src/qc/pixels.ts";
 import { measureImage } from "../../src/qc/review.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 function watermarkPng(): Buffer {
   return encodeRgbPng(864, 1152, (x, y) => {
@@ -48,7 +49,7 @@ test("portrait unit-test watermark corner passes v2", () => {
   assert.equal(measured.watermarkDetectorVersion, "v2");
 });
 
-test("Kavya false-positive corners stay negative under v2 while v1 would flag mid-tone hair texture", () => {
+test("Kavya false-positive corners stay negative under v2 while v1 would flag mid-tone hair texture", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   const store = new FileAssetStore(loadConfig().outputRoot);
   const bytes = readFileSync(
     join(store.projectDir("THE_LAST_LETTER"), "assets", "ast_1fec3a06-8271-4556-84d4-f2dfa502a696", "image.png"),
@@ -63,7 +64,7 @@ test("Kavya false-positive corners stay negative under v2 while v1 would flag mi
   assert.equal(br?.reason, "excluded_mid_tone_texture");
 });
 
-test("TLL Kavya excluded assets are clean under v2", () => {
+test("TLL Kavya excluded assets are clean under v2", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   const store = new FileAssetStore(loadConfig().outputRoot);
   const projectDir = store.projectDir("THE_LAST_LETTER");
   const ids = [
@@ -77,7 +78,7 @@ test("TLL Kavya excluded assets are clean under v2", () => {
   }
 });
 
-test("Arjun design pass control stays clean under v2", () => {
+test("Arjun design pass control stays clean under v2", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   const store = new FileAssetStore(loadConfig().outputRoot);
   const bytes = readFileSync(
     join(store.projectDir("THE_LAST_LETTER"), "assets", "ast_7fc24432-6ce5-405a-bea2-bdc8b6b98709", "image.png"),

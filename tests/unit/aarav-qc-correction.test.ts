@@ -15,6 +15,7 @@ import { projectFixtureSchema } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
 import { patternedPng } from "../../src/image/png.ts";
 import { buildIndependentPacket } from "../../src/qc/independent.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const aaravProject = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/aarav-demo/project.json", "utf8")));
 const aarav = aaravProject.characters[0]!;
@@ -44,7 +45,7 @@ test("mark_side pass without sides is rejected", () => {
   assert.equal(ok.ok, false);
 });
 
-test("vision packet excludes generation prompt and adds labelled crops", () => {
+test("vision packet excludes generation prompt and adds labelled crops", needsLocalData("outputs/AARAV_DEMO"), () => {
   const bytes = readFileSync("outputs/AARAV_DEMO/assets/ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a/image.png");
   const forbidden = readFileSync("outputs/AARAV_DEMO/assets/ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a/prompt.txt", "utf8");
   const packet = buildIndependentPacket({
@@ -94,7 +95,7 @@ test("gemini reviewer isolates mark_side without screen and own wording", () => 
   }
 });
 
-test("stale candidate ranking uses authoritative asset qc", () => {
+test("stale candidate ranking uses authoritative asset qc", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = new FileAssetStore("outputs");
   const comparison = refreshCandidateComparison(store, aaravProject);
   const passRow = comparison.rows.find((row) => row.assetId === "ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a");
@@ -114,7 +115,7 @@ test("stale candidate ranking uses authoritative asset qc", () => {
   assert.equal(comparison.rows.find((row) => row.assetId === "ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a")?.qcStatus, "pass");
 });
 
-test("studio approval does not override qc fail for sheet start", () => {
+test("studio approval does not override qc fail for sheet start", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = new FileAssetStore("outputs");
   const fail = store.getAsset("AARAV_DEMO", "ast_730a131a-3ee4-4150-82ee-7b3438d830d2");
   const approved = store.setApproval("AARAV_DEMO", fail.assetId, { state: "approved", channel: "studio", by: "test", at: new Date().toISOString() });
@@ -127,13 +128,13 @@ test("studio approval does not override qc fail for sheet start", () => {
   }
 });
 
-test("passing design can qualify for the sheet gate when studio-approved", () => {
+test("passing design can qualify for the sheet gate when studio-approved", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = new FileAssetStore("outputs");
   const pass = store.getAsset("AARAV_DEMO", "ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a");
   assert.equal(qcQualifies(store, pass), true);
 });
 
-test("corrected aarav prompts are male and short-hair without her", () => {
+test("corrected aarav prompts are male and short-hair without her", needsLocalData("outputs/AARAV_DEMO"), () => {
   const built = buildCharacterFacePrompt(aaravProject, aarav, "1K", 2);
   assert.match(built.text, /He is male/);
   assert.match(built.text, /own-right eyebrow/);

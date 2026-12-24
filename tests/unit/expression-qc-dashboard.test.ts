@@ -12,6 +12,7 @@ import {
   PENDING_AUTHORIZED_REEVAL_ASSET_IDS,
 } from "../../src/review/expression-qc-dashboard-data.ts";
 import { resolveExpressionVisionReevalProjectDir } from "../../src/review/expression-vision-reeval-display.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const project = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/the-last-letter/project.json", "utf8")));
 const BATCH_ID = "evq_2026-12-16T10-23-24-158Z_3a79de19";
@@ -43,10 +44,11 @@ function batchSnapshotStore(): FileAssetStore {
   return new FileAssetStore(root);
 }
 
-const store = batchSnapshotStore();
+// Without the local THE_LAST_LETTER run every test below is skipped, so an empty store stands in.
+const store = needsLocalData("outputs/THE_LAST_LETTER").skip ? new FileAssetStore(mkdtempSync(join(tmpdir(), "expr-dashboard-"))) : batchSnapshotStore();
 test.after(() => rmSync(store.root, { recursive: true, force: true }));
 
-test("dashboard discovers latest batch and matches batch-summary counts", () => {
+test("dashboard discovers latest batch and matches batch-summary counts", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   const visionDir = resolveExpressionVisionReevalProjectDir(store.root, "THE_LAST_LETTER");
   const batches = listExpressionVisionBatches(visionDir);
   assert.ok(batches.some((row) => row.batchId === "evq_2026-12-16T10-23-24-158Z_3a79de19"));
@@ -69,7 +71,7 @@ test("dashboard discovers latest batch and matches batch-summary counts", () => 
   assert.ok(any?.semanticSimple.characterIdentity || any?.semanticSimple.expressionPresent);
 });
 
-test("dashboard separates original qc from vision and flags pending re-eval assets", () => {
+test("dashboard separates original qc from vision and flags pending re-eval assets", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   const payload = loadExpressionQcDashboardData({ store, projectId: "THE_LAST_LETTER", project });
   for (const id of PENDING_AUTHORIZED_REEVAL_ASSET_IDS) {
     const card = payload.assets.find((row) => row.assetId === id);
@@ -81,7 +83,7 @@ test("dashboard separates original qc from vision and flags pending re-eval asse
   assert.match(sad?.failureHeadline ?? "", /expression_eyes/);
 });
 
-test("each asset has vision checklist rows with expected and evidence", () => {
+test("each asset has vision checklist rows with expected and evidence", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   const payload = loadExpressionQcDashboardData({ store, projectId: "THE_LAST_LETTER", project });
   for (const card of payload.assets) {
     assert.ok(card.visionChecklist.length > 0, card.assetId);
@@ -93,14 +95,14 @@ test("each asset has vision checklist rows with expected and evidence", () => {
   }
 });
 
-test("historical batch selection loads only that batch files", () => {
+test("historical batch selection loads only that batch files", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   const batchId = "evq_2026-12-16T10-23-24-158Z_3a79de19";
   const payload = loadExpressionQcDashboardData({ store, projectId: "THE_LAST_LETTER", project, batchId });
   assert.equal(payload.selectedBatchId, batchId);
   assert.equal(payload.summary.assetFiles, 10);
 });
 
-test("mark_side validator cascade appears as uncertain with execution-failed evidence", () => {
+test("mark_side validator cascade appears as uncertain with execution-failed evidence", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   const payload = loadExpressionQcDashboardData({ store, projectId: "THE_LAST_LETTER", project });
   const happy = payload.assets.find((row) => row.assetId === "ast_ffbca5fd-ae3c-4730-ae1a-bc824689465f");
   const failed = happy?.visionChecklist.find((row) => row.item === "identity_matches_reference");

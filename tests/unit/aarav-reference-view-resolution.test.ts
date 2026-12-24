@@ -14,6 +14,7 @@ import { qcQualifies, readG1 } from "../../src/workflows/gates.ts";
 import { patternedPng } from "../../src/image/png.ts";
 import { projectFixtureSchema } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const project = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/aarav-demo/project.json", "utf8")));
 const refs = [{
@@ -77,7 +78,7 @@ test("inspectMarkSide recommends human review when 3/4 fail conflicts with paren
   assert.equal(inspection.recommendedMachineAnswer, "human_review_required");
 });
 
-test("promotion preserves placeholder qc.json and writes authoritative file", () => {
+test("promotion preserves placeholder qc.json and writes authoritative file", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = new FileAssetStore("outputs");
   const assetId = "ast_ff249c94-b27c-41d7-a69f-ce50e835fa84";
   const dir = join(store.projectDir("AARAV_DEMO"), "assets", assetId);
@@ -92,7 +93,7 @@ test("promotion preserves placeholder qc.json and writes authoritative file", ()
   }
 });
 
-test("G1 remains blocked without studio approvals on all four views", () => {
+test("G1 remains blocked without studio approvals on all four views", needsLocalData("outputs/AARAV_DEMO"), () => {
   const root = mkdtempSync(join(tmpdir(), "aarav-g1-blocked-"));
   cpSync(join("outputs", "AARAV_DEMO"), join(root, "AARAV_DEMO"), { recursive: true });
   const g1 = join(root, "AARAV_DEMO", "g1.json");

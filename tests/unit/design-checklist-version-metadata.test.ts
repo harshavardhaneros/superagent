@@ -7,6 +7,7 @@ import { projectFixtureSchema } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
 import { loadConfig } from "../../src/config.ts";
 import { readFileSync } from "node:fs";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 test("character design QC metadata persists v2_simple label", () => {
   delete process.env.EROS_QC_CHECKLIST_PROFILE;
@@ -15,7 +16,7 @@ test("character design QC metadata persists v2_simple label", () => {
   assert.equal(meta.checklistVersion, "character_design_v2_simple");
 });
 
-test("prepareReQcEvaluation agrees with resolveTaskQcMetadata for design assets", () => {
+test("prepareReQcEvaluation agrees with resolveTaskQcMetadata for design assets", needsLocalData("outputs/THE_LAST_LETTER"), () => {
   delete process.env.EROS_QC_CHECKLIST_PROFILE;
   const config = loadConfig();
   const store = new FileAssetStore(config.outputRoot);

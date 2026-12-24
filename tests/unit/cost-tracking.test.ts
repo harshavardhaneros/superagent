@@ -13,6 +13,7 @@ import { NanoBananaClient, ProviderError, normalizeUsage } from "../../src/provi
 import { projectFixtureSchema } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
 import { runCharacterDesign } from "../../src/workflows/run.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const catalog = loadPricingCatalog();
 const project = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/first-light-demo/project.json", "utf8")));
@@ -334,7 +335,7 @@ test("a candidate token total is not priced as image tokens", () => {
   assert.equal(cost.finalUsd, null);
 });
 
-test("the original generation rows stay estimated inside the stored ledger", () => {
+test("the original generation rows stay estimated inside the stored ledger", needsLocalData("outputs/FIRST_LIGHT_DEMO/provider_calls.json"), () => {
   const path = "outputs/FIRST_LIGHT_DEMO/provider_calls.json";
   const before = readFileSync(path);
   const file = JSON.parse(before.toString()) as { budget: { maxCalls: number; totalUsd: string }; calls: Array<{ id: string; state: string; costStatus: string; projectId: string }> };

@@ -9,6 +9,7 @@ import { selectedDesign } from "../../src/workflows/gates.ts";
 import { buildReferenceSheetPrompt, ownWords } from "../../src/prompts/recipes.ts";
 import { projectFixtureSchema } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const project = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/aarav-demo/project.json", "utf8")));
 const aarav = project.characters[0]!;
@@ -101,7 +102,7 @@ test("Aarav reference-sheet prompt serialization uses male pronouns", () => {
   assert.doesNotMatch(prompt.text, /\bher own\b/);
 });
 
-test("stored Aarav reference views used QC-pass parent and valid studio selection path", () => {
+test("stored Aarav reference views used QC-pass parent and valid studio selection path", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = new FileAssetStore("outputs");
   const design = selectedDesign(store, "AARAV_DEMO", "AARAV");
   assert.equal(design?.assetId, "ast_b7ade2f3-1067-4cbe-90f0-2dec34b4c48a");

@@ -7,6 +7,7 @@ import { buildImageChecklist } from "../../apps/production/src/qc/checklist-v2.t
 import { assertSemanticFailExplanations, SemanticAnswerValidationError } from "../../apps/production/src/qc/semantic-answer-validation.ts";
 import { projectFixtureSchema } from "../../apps/production/src/schemas.ts";
 import { FileAssetStore } from "../../apps/production/src/storage/fs-store.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const project = projectFixtureSchema.parse(
   JSON.parse(readFileSync("fixtures/PRJ_1147_CALL/project.json", "utf8")),
@@ -19,7 +20,7 @@ function propAsset(code: string) {
   return asset;
 }
 
-describe("PRJ_1147 prop packet identity", () => {
+describe("PRJ_1147 prop packet identity", needsLocalData("outputs/PRJ_1147_CALL"), () => {
   it("cassette player packet expects cassette player not laptop", () => {
     const packet = getQcPacketForAsset({ store, project, asset: propAsset("PROP_OLD_CASSETTE_PLAYER") });
     const row = packet.checklist.find((c) => c.item === "prop_object_design");

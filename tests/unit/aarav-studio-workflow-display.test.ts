@@ -12,6 +12,7 @@ import { readSupplementalVisionHint } from "../../src/qc/promote-supplemental.ts
 import { referenceLibraryReady, readG1, recordStudioG1IfReady, technicalQualifies } from "../../src/workflows/gates.ts";
 import { projectFixtureSchema } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
+import { needsLocalData } from "../helpers/local-data.ts";
 
 const project = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/aarav-demo/project.json", "utf8")));
 const sharedStore = new FileAssetStore("outputs");
@@ -49,28 +50,28 @@ function displayFor(store: FileAssetStore, assetId: string) {
   });
 }
 
-test("automated QC pass produces QC PASS on Aarav reference views", () => {
+test("automated QC pass produces QC PASS on Aarav reference views", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   resetStudioApprovals(store, [FOUR[0]!]);
   const display = displayFor(store, FOUR[0]!);
   assert.equal(display.primaryTitle, "QC PASS");
 });
 
-test("automated mark_side uncertainty produces NEEDS HUMAN REVIEW", () => {
+test("automated mark_side uncertainty produces NEEDS HUMAN REVIEW", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   resetStudioApprovals(store, [FOUR[1]!]);
   const display = displayFor(store, FOUR[1]!);
   assert.equal(display.primaryTitle, "NEEDS HUMAN REVIEW");
 });
 
-test("profile with automated identity uncertainty produces NEEDS HUMAN REVIEW", () => {
+test("profile with automated identity uncertainty produces NEEDS HUMAN REVIEW", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   resetStudioApprovals(store, [FOUR[3]!]);
   const display = displayFor(store, FOUR[3]!);
   assert.equal(display.primaryTitle, "NEEDS HUMAN REVIEW");
 });
 
-test("automated mark_side failure does not block Studio approval when technical checks pass", () => {
+test("automated mark_side failure does not block Studio approval when technical checks pass", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   const assetId = FOUR[1]!;
   resetStudioApprovals(store, [assetId]);
@@ -79,7 +80,7 @@ test("automated mark_side failure does not block Studio approval when technical 
   assert.equal(result.asset.approval.state, "approved");
 });
 
-test("human rejection keeps reference view out of G1", () => {
+test("human rejection keeps reference view out of G1", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   const assetId = FOUR[1]!;
   recordReviewDecision(store, { projectId: "AARAV_DEMO", assetId, decision: "reject", reviewer: "harsha", note: "Wrong brow scar placement." });
@@ -87,7 +88,7 @@ test("human rejection keeps reference view out of G1", () => {
   assert.equal(recordStudioG1IfReady(store, project, "AARAV", "harsha"), false);
 });
 
-test("G1 remains blocked until all four reference views have Studio approval", () => {
+test("G1 remains blocked until all four reference views have Studio approval", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   resetStudioApprovals(store, FOUR);
   const summary = summarizeG1Eligibility(store, project, "AARAV");
@@ -95,7 +96,7 @@ test("G1 remains blocked until all four reference views have Studio approval", (
   assert.equal(readG1(store, "AARAV_DEMO"), undefined);
 });
 
-test("G1 becomes eligible after all four technical passes and Studio approvals", () => {
+test("G1 becomes eligible after all four technical passes and Studio approvals", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   resetStudioApprovals(store, FOUR);
   for (const assetId of FOUR) {
@@ -107,7 +108,7 @@ test("G1 becomes eligible after all four technical passes and Studio approvals",
   assert.equal(referenceLibraryReady(store, project, "AARAV").ready, true);
 });
 
-test("expressions blocked before G1 and available after G1 without auto-start", () => {
+test("expressions blocked before G1 and available after G1 without auto-start", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   resetStudioApprovals(store, FOUR);
   assert.equal(referenceLibraryReady(store, project, "AARAV").ready, false);
@@ -122,7 +123,7 @@ test("expressions blocked before G1 and available after G1 without auto-start", 
   assert.equal(expressionsAfter, expressionsBefore, "Recording G1 must not start expression generation");
 });
 
-test("hard technical failure cannot be approved", () => {
+test("hard technical failure cannot be approved", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   const asset = store.getAsset("AARAV_DEMO", FOUR[1]!);
   store.setLineage("AARAV_DEMO", asset.assetId, "stale");
@@ -132,7 +133,7 @@ test("hard technical failure cannot be approved", () => {
   );
 });
 
-test("Studio approval records reviewer on audit trail", () => {
+test("Studio approval records reviewer on audit trail", needsLocalData("outputs/AARAV_DEMO"), () => {
   const store = isolatedAaravStore();
   const assetId = FOUR[2]!;
   resetStudioApprovals(store, [assetId]);
