@@ -13,7 +13,7 @@ export function createOpusWorkflowVisionReviewer(
   project: ProjectFixture,
   options?: { budgetUsd?: number; skipCache?: boolean },
 ): (raw: WorkflowVisionReviewRequest) => Promise<Pick<SemanticCollection, "runtimeReady" | "answers" | "instruction"> & { visionProviderCallId?: string }> {
-  const budgetUsd = options?.budgetUsd ?? Number(process.env.EROS_PRJ_1147_QC_BUDGET_USD ?? 200);
+  const budgetUsd = options?.budgetUsd ?? Number(process.env.EROS_QC_BUDGET_USD ?? process.env.EROS_PRJ_1147_QC_BUDGET_USD ?? 200);
   return async (raw) => {
     const items = semanticItems(raw.checklist);
     const instruction = `Claude Opus world_bible_qc for ${raw.asset.assetId}.`;

@@ -11,7 +11,8 @@ For `$ARGUMENTS`, read `/eros:status`. Then run the first stage that is not done
 
 | Stage | Owner | Runs |
 |---|---|---|
-| World bible, shot list (step 6) | Rishi | Rishi's module. For now `shot-planner` writes a stand-in only for testing. |
+| World bible | Rishi | Rishi's module (the hand-off). |
+| Shot list, storyboard plan, prop plan (step 6) | Harsha | `shot-planner` from the script and hand-off, before look development |
 | Look development to G1 | Harsha | `/eros:looks $ARGUMENTS` |
 | G1 | a person in Studio | Stop and wait. |
 | Storyboard frames, keyframes | Harsha | `/eros:generate-storyboard`, then `/eros:generate-keyframes` for Charith's requests |

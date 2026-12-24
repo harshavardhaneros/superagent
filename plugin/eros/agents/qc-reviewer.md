@@ -30,6 +30,7 @@ The packet is built by `getQcPacket` / `buildIndependentPacket`. There is no sec
    - Evidence of at least 8 characters and at most 400 characters saying where you looked and what you saw.
    - Confidence from 0 to 1. Below 0.6 on a required pass is not a pass.
    - A side item names the screen side, the facing direction, and the character's own side.
+   - For every **required** row you answer `fail` or `not_visible`, add `repair`: one imperative sentence (8–400 characters) addressed to the image model, saying what the next picture must show instead. Write the target, not the mistake; use screen terms (screen-left/right, foreground/background, how much of the frame, which hand, which way a face turns); name the object as its reference shows it. Good: "Tara stays side-on at the levers, both hands on a lever handle with the yellow cloth, eyes down; she does not turn towards Ishaan." Bad: "Expected Tara polishing. Observed: she turned." `repair` goes first in the next prompt, so it is the most important thing you write.
 7. Items with `checkable: false` are missing facts. Do not answer them and do not treat them as passed.
 8. For `requested_view_match`, separate **head yaw** from **eye gaze** and **body** orientation. Use the operational view definitions in `qc-judgement`; do not invent degree measurements. If orientation is ambiguous after inspecting target + correct reference, answer `not_visible` (→ `needs_person`), not a confident fail.
 9. Set `verdict` from the answers:

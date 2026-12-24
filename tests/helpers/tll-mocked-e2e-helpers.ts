@@ -19,7 +19,8 @@ function semanticEvidenceFor(item: string): string {
   if (item === "mark_side" || item === "screen_side" || item === "accessories" || item === "character_positions") {
     return "Kavya sits screen-right; facing camera, that is her own left third. Signage screen-left matches the shot card.";
   }
-  return mockSemanticPassAnswers([{ item }])[0]!.evidence;
+  // Like the real reviewer, state the side mapping: rows that name an own side (a scar, a mole) require it.
+  return `${mockSemanticPassAnswers([{ item }])[0]!.evidence} Screen-left is the person's own right; screen-right is their own left.`;
 }
 
 function pngForAspectRatio(ratio: string): Buffer {

@@ -62,34 +62,46 @@ export const worldHandoffSchema = z
     to_confirm_at_g1: z.array(worldHandoffG1ConfirmSchema),
   })
   .superRefine((pkg, ctx) => {
+    // Any project: the hand-off must agree with itself. (The old fixed counts were PRJ_1147 rev57's and are
+    // now pinned only in the PRJ_1147 validator, PRJ_1147_REV57_COUNTS below.)
     const w = pkg.world;
-    if (w.characters.length !== 8) {
-      ctx.addIssue({ code: "custom", message: `Expected 8 characters, got ${w.characters.length}`, path: ["world", "characters"] });
-    }
-    if (w.locations.length !== 8) {
-      ctx.addIssue({ code: "custom", message: `Expected 8 locations, got ${w.locations.length}`, path: ["world", "locations"] });
-    }
-    if (w.props.length !== 19) {
-      ctx.addIssue({ code: "custom", message: `Expected 19 props, got ${w.props.length}`, path: ["world", "props"] });
-    }
-    if (pkg.scenes.length !== 12) {
-      ctx.addIssue({ code: "custom", message: `Expected 12 scene keys, got ${pkg.scenes.length}`, path: ["scenes"] });
-    }
-    if (w.continuity.length !== 27) {
-      ctx.addIssue({ code: "custom", message: `Expected 27 continuity rows, got ${w.continuity.length}`, path: ["world", "continuity"] });
-    }
-    if (pkg.to_confirm_at_g1.length !== 161) {
-      ctx.addIssue({
-        code: "custom",
-        message: `Expected 161 G1 confirmations, got ${pkg.to_confirm_at_g1.length}`,
-        path: ["to_confirm_at_g1"],
-      });
-    }
-    const eraFlash = (w.eras ?? []).filter((e) => (e as { kind?: string }).kind === "flashback");
-    if (eraFlash.length < 1) {
-      ctx.addIssue({ code: "custom", message: "Expected at least one flashback era", path: ["world", "eras"] });
-    }
+    const code = (row: unknown) => (row as { code?: string }).code;
+    const characters = new Set(w.characters.map(code));
+    const locations = new Set(w.locations.map(code));
+    const props = new Set(w.props.map(code));
+    if (!w.characters.length) ctx.addIssue({ code: "custom", message: "No characters", path: ["world", "characters"] });
+    pkg.scenes.forEach((scene, i) => {
+      const row = scene as { scene_code?: string; location_code?: string; cast?: Array<{ code?: string }>; props?: unknown[] };
+      if (row.location_code && !locations.has(row.location_code)) {
+        ctx.addIssue({ code: "custom", message: `${row.scene_code}: unknown location ${row.location_code}`, path: ["scenes", i, "location_code"] });
+      }
+      for (const member of row.cast ?? []) {
+        if (member.code && !characters.has(member.code)) {
+          ctx.addIssue({ code: "custom", message: `${row.scene_code}: unknown cast member ${member.code}`, path: ["scenes", i, "cast"] });
+        }
+      }
+      for (const prop of row.props ?? []) {
+        const propCode = typeof prop === "string" ? prop : (prop as { code?: string }).code;
+        if (propCode && !props.has(propCode)) {
+          ctx.addIssue({ code: "custom", message: `${row.scene_code}: unknown prop ${propCode}`, path: ["scenes", i, "props"] });
+        }
+      }
+    });
   });
+
+/** Rishi's PRJ_1147 rev57 package, pinned so a changed upstream export is noticed. Not a rule for other projects. */
+export const PRJ_1147_REV57_COUNTS = { characters: 8, locations: 8, props: 19, scenes: 12, continuity: 27, toConfirmAtG1: 161 } as const;
+
+export function handoffCounts(pkg: WorldHandoff) {
+  return {
+    characters: pkg.world.characters.length,
+    locations: pkg.world.locations.length,
+    props: pkg.world.props.length,
+    scenes: pkg.scenes.length,
+    continuity: pkg.world.continuity.length,
+    toConfirmAtG1: pkg.to_confirm_at_g1.length,
+  };
+}
 
 export type WorldHandoff = z.infer<typeof worldHandoffSchema>;
 export type WorldHandoffScene = z.infer<typeof worldHandoffSceneSchema>;

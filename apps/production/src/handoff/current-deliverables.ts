@@ -5,6 +5,7 @@
  * never disagree: inside a slot, ignore attempts listed as discarded or superseded, then take the
  * newest current (not stale) attempt that passed QC; if none passed, the slot is open and shows its newest attempt.
  */
+import { imagedCharacters } from "../look/cast.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AssetRecord, ProjectFixture } from "../schemas.ts";
@@ -46,7 +47,7 @@ export function currentDeliverableSlots(project: ProjectFixture, assets: AssetRe
     return { ...base, attempts, accepted: [...attempts].reverse().find((asset) => asset.qcStatus === "pass" && asset.lineage === "current") };
   };
   const slots: DeliverableSlot[] = [];
-  for (const character of project.characters) {
+  for (const character of imagedCharacters(project)) {
     const code = character.code;
     slots.push(slot({ slot: `${code}:design`, kind: "character_design", entityCode: code, characterCode: code, label: "Design" },
       (a) => a.deliverableType === "character_design" && a.entityCode === code));

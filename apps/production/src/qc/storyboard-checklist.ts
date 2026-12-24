@@ -26,6 +26,22 @@ function row(
   return { item, description, expected, source, mustPass, checkable, kind, referenceAssetIds, unavailableReason };
 }
 
+/**
+ * Permanent marks are asked for in every shot "whenever that part is in frame". In a wide or dim shot they are
+ * often too small to see; that must not block the frame. Only a mark clearly on the wrong side, or missing
+ * where that part is large and clear, fails.
+ */
+function forQc(text: string): string {
+  return text.replaceAll("(visible whenever that part is in frame)", "(a permanent mark: check it only where that part is large and clear enough to see; too small, dim, covered or turned away is fine and is a pass for this mark; it fails only if clearly on the wrong side or clearly missing)");
+}
+
+/**
+ * Judge only what the framing shows. A knees-up shot hides bare feet and a wide shot shrinks a whistle to a few
+ * pixels (SH002_01 failed twice on exactly that): a part outside the frame, hidden or too small is a pass for that
+ * part, never not_visible. It fails only when it is clearly wrong, or clearly missing where it is large and visible.
+ */
+const FRAMING_RULE = "Judge only what this framing shows: a garment part, accessory, footwear or mark that is outside the frame, hidden by the pose or an object, or too small to make out at this shot size is a PASS for that part (answer pass and say so), never not_visible. It fails only if it is clearly wrong, or clearly missing where it should be large and plainly visible.";
+
 export function buildStoryboardSemanticItems(input: {
   project: ProjectFixture;
   shot: ProjectFixture["shots"][number] | undefined;
@@ -48,7 +64,7 @@ export function buildStoryboardSemanticItems(input: {
     // Depth of field is a lens decision that keyframes and video reproduce from the shot's lens; Nano Banana
     // rarely renders it on request (SH001_04, 9 attempts). The storyboard must get placement right; focus is advisory.
     ...(shot.focus ? [row("storyboard_focus", "Note only (never changes the verdict): the planes the shot card calls sharp and soft are rendered that way.", shot.focus, source, false, "composition")] : []),
-    row("storyboard_people_count", "The number of people visible is exactly as planned: the named cast plus only the unnamed extras the shot card lists, with nobody else.", brief.peopleLine, `${source} cast`, true, "composition"),
+    row("storyboard_people_count", "The number of people visible is exactly as planned: the named cast plus only the unnamed extras the shot card lists, with nobody else.", forQc(brief.peopleLine), `${source} cast`, true, "composition"),
   ];
   // An insert shows only hands or a shoulder: the face cannot be judged, so identity is advisory there.
   const insert = /insert/i.test(shot.shotSize);
@@ -68,8 +84,8 @@ export function buildStoryboardSemanticItems(input: {
     const costumeIds = ids("approved_costume", person.look);
     items.push(row(
       `costume_${person.code}`,
-      `${person.name} wears the look ${person.look} shown in its costume picture (state changes the shot card names, such as wet or torn, are allowed).`,
-      `${person.garments || person.look}${person.state ? `. In this shot: ${person.state}.` : "."}`,
+      `${person.name} wears the look ${person.look} shown in its costume picture (state changes the shot card names, such as wet or torn, are allowed). ${FRAMING_RULE}`,
+      `${person.garments || person.look}${person.state ? `. In this shot: ${forQc(person.state)}.` : "."}`,
       `look ${person.look}`,
       true,
       "continuity",
@@ -82,8 +98,8 @@ export function buildStoryboardSemanticItems(input: {
     const propIds = ids("prop");
     items.push(row(
       "storyboard_props",
-      "Each named object is visible and matches its prop picture (shape, colour, wear, any printed text).",
-      brief.props.map((prop) => `${prop.name} (${prop.code})`).join("; "),
+      "Each named object is visible and matches its prop picture (shape, colour, wear, any printed text). A small detail of an object (a dent, a printed line) too small to see at this shot size is a pass for that detail.",
+      brief.props.map((prop) => `${prop.name} (${prop.code})${prop.states.length ? `, in this shot: ${prop.states.join("; ")} (this state is expected and differs from the prop picture)` : ""}${prop.placement ? `; where it must be: ${prop.placement} (an object in the wrong place, e.g. outside instead of inside, fails)` : ""}`).join("; "),
       `${source} props`,
       true,
       "continuity",
@@ -91,6 +107,20 @@ export function buildStoryboardSemanticItems(input: {
     ));
   }
   const sceneIds = ids("scene_key");
+  if (brief.setRule) {
+    // The set must not drift between frames (SH001_01: dark varnished walls against the whitewashed cabin of its key).
+    items.push(row(
+      "storyboard_set_continuity",
+      "The place is the same set as the scene key: wall material and colour, floor, windows, doors and fixed objects on the same sides. Light and camera angle may differ; the set may not.",
+      brief.setRule,
+      `location ${shot.locationCode} + scene key`,
+      true,
+      "continuity",
+      sceneIds,
+      sceneIds.length > 0,
+      sceneIds.length ? undefined : "No accepted scene key is attached.",
+    ));
+  }
   items.push(row(
     "storyboard_scene_light",
     "Time of day, key light, practical lights, colour and weather match the scene key.",

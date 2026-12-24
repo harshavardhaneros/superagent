@@ -1,11 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { describe, it } from "node:test";
+import { expect } from "../helpers/expect.ts";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { after } from "node:test";
 import { projectFixtureSchema } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
 import { loadConfig } from "../../src/config.ts";
 import { getQcPacketForAsset } from "../../src/qc/get-qc-packet-for-asset.ts";
-import { prj1147ApprovedDesignAssetId } from "../../src/qc/prj-1147-approved-designs.ts";
+import { DESIGN_FREEZE_FILE, PRJ_1147_APPROVED_CHARACTER_DESIGN, prj1147ApprovedDesignAssetId } from "../../src/qc/prj-1147-approved-designs.ts";
 import { assertPrj1147ReferenceViewIdentityReference, prj1147Stage1DesignApproved } from "../../src/qc/prj-1147-reference-view-validation.ts";
 import { buildTargetedRepairPrompt } from "../../src/qc/repair-prompt.ts";
 import { buildImageChecklist } from "../../src/qc/checklist-v2.ts";
@@ -15,8 +18,28 @@ import { verdictFrom, workflowStateFrom } from "../../src/qc/review.ts";
 import { QcPacketIdentityError } from "../../src/qc/qc-packet-identity-validation.ts";
 
 const config = loadConfig();
-const store = new FileAssetStore(config.outputRoot);
 const project = projectFixtureSchema.parse(JSON.parse(readFileSync("fixtures/PRJ_1147_CALL/project.json", "utf8")));
+
+/**
+ * The design freeze is data now: identity QC applies when the project folder has design-freeze.json, which the
+ * design stage writes. The legacy PRJ_1147_CALL output tree predates that file (its freeze is recorded in
+ * STAGE_01_CHARACTER_DESIGN_FREEZE.md). These tests read that tree through a private overlay: every entry is a
+ * link to the real folder, plus a design-freeze.json holding the Stage 1 freeze. The real folder is not written.
+ */
+function legacyTreeWithFreeze(): FileAssetStore {
+  const source = resolve(config.outputRoot, project.projectId);
+  const root = mkdtempSync(join(tmpdir(), "prj1147-freeze-"));
+  const projectDir = join(root, project.projectId);
+  mkdirSync(projectDir);
+  for (const name of readdirSync(source)) {
+    if (name !== DESIGN_FREEZE_FILE) symlinkSync(join(source, name), join(projectDir, name));
+  }
+  writeFileSync(join(projectDir, DESIGN_FREEZE_FILE), JSON.stringify({ source: "STAGE_01_CHARACTER_DESIGN_FREEZE.md", designs: PRJ_1147_APPROVED_CHARACTER_DESIGN }, null, 2));
+  return new FileAssetStore(root);
+}
+
+const store = legacyTreeWithFreeze();
+after(() => rmSync(store.root, { recursive: true, force: true }));
 
 describe("PRJ_1147 Stage 2 reference view QC", () => {
   it("freeze mapping exists for all eight characters", () => {

@@ -1,3 +1,4 @@
+import { imagedCharacters } from "../look/cast.ts";
 import { STILL_IMAGE_REPAIR_POLICY } from "../qc/repair-policy.ts";
 import { requiredExpressions } from "../look/brief.ts";
 import { recordReviewDecision } from "../review/decisions.ts";
@@ -106,7 +107,7 @@ export async function advancePipeline(deps: WorkflowDeps, project: ProjectFixtur
     }
   }
   if (lookDevHumanGate(project) === "g1_only" && isLastLetterProject(project.projectId)) {
-    const pending = project.characters.filter((character) => !characterReferenceGateComplete(deps.store, project, character.code));
+    const pending = imagedCharacters(project).filter((character) => !characterReferenceGateComplete(deps.store, project, character.code));
     if (pending.length > 0) {
       return {
         stage: "waiting_for_reference_approval",

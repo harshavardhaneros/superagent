@@ -197,8 +197,17 @@ test("a settled ledger update is not reopened or duplicated", async () => {
   assert.equal((await restarted.quarantineUnresolved()).length, 0);
   assert.equal(restarted.get(call.id).costStatus, "usage_calculated");
   assert.equal(restarted.get(call.id).billingConfidence, "usage_calculated");
-  await assert.rejects(() => restarted.reserve(reserveInput), (error: unknown) => error instanceof OpenReservationError);
   assert.equal(restarted.list().length, 1);
+  // A settled success does not block a later attempt for the same target (repair retries and re-runs of a
+  // failed image are new paid calls). The later reservation is a separate row: the settled call is not reopened.
+  const settledBefore = JSON.stringify(restarted.get(call.id));
+  const next = await restarted.reserve({ ...reserveInput, attemptNo: 2 });
+  assert.notEqual(next.id, call.id);
+  assert.equal(JSON.stringify(restarted.get(call.id)), settledBefore);
+  assert.equal(restarted.list().length, 2);
+  // While that new reservation is open, a further reservation for the same target is still refused.
+  await assert.rejects(() => restarted.reserve({ ...reserveInput, attemptNo: 3 }), (error: unknown) => error instanceof OpenReservationError);
+  assert.equal(bookAt(root).list().length, 2);
 });
 
 test("a partial ledger write does not replace the last committed file", async () => {

@@ -1,3 +1,4 @@
+import { imagedCostumes, lightSceneFor } from "../look/cast.ts";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,7 +19,7 @@ import { keyframeInputSchema, locationDesignInputSchema, propReferenceInputSchem
 import { approvedLookViews, generateDeliverableWithRepair, type WorkflowDeps, type WorkflowResult } from "./run.ts";
 import { lookDevAssetAccepted, lookDevHumanGate, qcQualifies, readG1 } from "./gates.ts";
 import { currentDeliverableSlots } from "../handoff/current-deliverables.ts";
-import { isCloseShot } from "../prompts/storyboard-brief.ts";
+import { isCloseShot, setDressingFor } from "../prompts/storyboard-brief.ts";
 
 type Reference = BuiltPrompt["references"][number];
 
@@ -63,7 +64,7 @@ async function oneImage(
     targetId: string;
     responseLost?: boolean;
   },
-): Promise<{ asset?: AssetRecord; reused: boolean; stopped: boolean }> {
+): Promise<{ asset?: AssetRecord; reused: boolean; stopped: boolean; capReached?: boolean }> {
   // The prompt text is an input: a changed brief makes the old picture stale (assignment C.4 step 4).
   const keyedInputs = { ...(input.inputs as Record<string, unknown>), promptSha: createHash("sha256").update(input.prompt.text).digest("hex").slice(0, 16) };
   const existing = deps.store.findGenerated(input.project.projectId, inputsHash(keyedInputs), input.prompt.recipeId);
@@ -97,6 +98,12 @@ async function oneImage(
       targetId: input.targetId,
     },
   });
+  // At the lifetime attempt cap nothing new is generated: the slot's newest picture stays its candidate and a
+  // person decides at G1 (the run reports it).
+  if (saved.capReached) {
+    const latest = currentAssets(deps, input.project.projectId, (asset) => asset.deliverableType === input.deliverableType && asset.entityCode === input.entityCode && (asset.view ?? "") === (input.view ?? "")).at(-1);
+    return { asset: latest, reused: true, stopped: false, capReached: true };
+  }
   // The newest attempt is the current candidate for this entity.
   return { asset: saved.assets.at(-1), reused: false, stopped: false };
 }
@@ -107,16 +114,18 @@ function finish(deps: WorkflowDeps, projectId: string, result: WorkflowResult): 
 }
 
 function fullLookDevContinueDespiteQc(project: ProjectFixture): boolean {
-  return process.env.EROS_PRJ_1147_FULL_LOOKDEV === "1" && Boolean(project.worldHandoffBinding);
+  return (process.env.EROS_FULL_LOOKDEV === "1" || process.env.EROS_PRJ_1147_FULL_LOOKDEV === "1") && Boolean(project.worldHandoffBinding);
 }
 
 export function costumeReady(deps: WorkflowDeps, project: ProjectFixture, characterCode?: string): string | undefined {
   const characterCodes = characterCode
     ? [characterCode]
-    : [...new Set(project.costumes.map((costume) => costume.characterCode))];
+    : [...new Set(imagedCostumes(project).map((costume) => costume.characterCode))];
   const continueDespiteQc = fullLookDevContinueDespiteQc(project);
+  // Crowd looks and unseen characters get no costume picture (src/look/cast.ts), so they never gate props.
+  const pictured = new Set(imagedCostumes(project).map((costume) => costume.code));
   for (const code of characterCodes) {
-    const costumeCodes = project.costumes.filter((costume) => costume.characterCode === code).map((costume) => costume.code);
+    const costumeCodes = project.costumes.filter((costume) => costume.characterCode === code && pictured.has(costume.code)).map((costume) => costume.code);
     if (!costumeCodes.length) continue;
     for (const costumeCode of costumeCodes) {
       const asset = currentAssets(deps, project.projectId, (item) => item.deliverableType === "costume_reference" && item.entityCode === costumeCode).at(-1);
@@ -186,6 +195,28 @@ export function propsReady(deps: WorkflowDeps, project: ProjectFixture): string 
   return undefined;
 }
 
+/**
+ * The set dressing of a location as references: the accepted picture of every prop staged `set_dressing` with its
+ * home in this location. Sent to the location design and to every scene key, so the set is drawn with the real
+ * objects and the storyboard never receives two pictures that disagree.
+ */
+function setDressingSources(deps: WorkflowDeps, project: ProjectFixture, locationCode: string, firstIndex: number): {
+  references: Reference[];
+  sent: Array<{ assetId: string; role: Reference["role"]; purpose: string; mimeType: string; bytes: Buffer }>;
+} {
+  const slots = currentDeliverableSlots(project, deps.store.listAssets(project.projectId), deps.store.projectDir(project.projectId));
+  const references: Reference[] = [];
+  const sent: Array<{ assetId: string; role: Reference["role"]; purpose: string; mimeType: string; bytes: Buffer }> = [];
+  for (const { prop, place } of setDressingFor(project, locationCode)) {
+    const asset = slots.find((slot) => slot.kind === "prop" && slot.entityCode === prop.code)?.accepted;
+    if (!asset) continue;
+    const purpose = `the accepted prop ${prop.name} (${prop.code}): exactly how this object looks. It belongs here: ${place}.`;
+    references.push({ index: firstIndex + references.length, assetId: asset.assetId, role: "prop", purpose });
+    sent.push({ assetId: asset.assetId, role: "prop", purpose, mimeType: asset.mimeType, bytes: deps.store.readBytes(asset) });
+  }
+  return { references, sent };
+}
+
 export async function runLocationDesigns(raw: unknown, deps: WorkflowDeps): Promise<WorkflowResult> {
   const input = locationDesignInputSchema.parse(raw);
   const gate = propsReady(deps, input.project);
@@ -197,11 +228,12 @@ export async function runLocationDesigns(raw: unknown, deps: WorkflowDeps): Prom
   const assets: AssetRecord[] = [];
   let stopped = false;
   for (const location of locations) {
-    const prompt = buildLocationPrompt(input.project, location, deps.imageSize);
+    const dressing = setDressingSources(deps, input.project, location.code, 1);
+    const prompt = buildLocationPrompt(input.project, location, deps.imageSize, dressing.references);
     const saved = await oneImage(deps, {
       project: input.project,
       prompt,
-      sent: [],
+      sent: dressing.sent,
       inputs: { recipe: prompt.recipeId, location: location.code, layout: location.layout },
       deliverableType: "location_design",
       entityCode: location.code,
@@ -255,12 +287,13 @@ export async function runSceneKeys(raw: unknown, deps: WorkflowDeps): Promise<Wo
     const purpose = scene.setting === "interior" && location.intExt === "INT/EXT"
       ? `the approved design of ${location.name}. Use its architecture, materials and period for the room inside it.`
       : `the approved layout of ${location.name}. Keep the room. Change only the light.`;
-    const references: Reference[] = [{ index: 1, assetId: design.assetId, role: "location", purpose }];
+    const dressing = setDressingSources(deps, input.project, location.code, 2);
+    const references: Reference[] = [{ index: 1, assetId: design.assetId, role: "location", purpose }, ...dressing.references];
     const prompt = buildSceneKeyPrompt(input.project, location, scene, deps.imageSize, references);
     const saved = await oneImage(deps, {
       project: input.project,
       prompt,
-      sent: [{ assetId: design.assetId, role: "location", purpose, mimeType: design.mimeType, bytes: deps.store.readBytes(design) }],
+      sent: [{ assetId: design.assetId, role: "location", purpose, mimeType: design.mimeType, bytes: deps.store.readBytes(design) }, ...dressing.sent],
       inputs: { recipe: prompt.recipeId, scene: scene.code, location: design.assetId },
       deliverableType: "scene_key",
       entityCode: scene.code,
@@ -319,14 +352,17 @@ export function shotSources(deps: WorkflowDeps, project: ProjectFixture, shot: P
     if (!prop || !ready(deps, project, prop)) return { references, sent, error: `Shot ${shot.code} needs the approved prop ${code} with its required checks resolved.` };
     push(prop, "prop", `the approved ${code} prop.`);
   }
-  const scene = currentAssets(deps, project.projectId, (asset) => asset.deliverableType === "scene_key" && asset.entityCode === shot.sceneCode).at(-1);
-  if (!scene || !ready(deps, project, scene)) return { references, sent, error: `Shot ${shot.code} needs the approved scene key ${shot.sceneCode} with its required checks resolved.` };
-  push(scene, "scene_key", `the approved scene key ${shot.sceneCode}.`);
+  const lightCode = lightSceneFor(project, shot)?.code ?? shot.sceneCode;
+  const scene = currentAssets(deps, project.projectId, (asset) => asset.deliverableType === "scene_key" && asset.entityCode === lightCode).at(-1);
+  if (!scene || !ready(deps, project, scene)) return { references, sent, error: `Shot ${shot.code} needs the approved scene key ${lightCode} with its required checks resolved.` };
+  push(scene, "scene_key", `the approved scene key ${lightCode}.`);
   return { references, sent };
 }
 
 /** Views to send per character so a shot stays inside the provider's character-reference limit (Nano Banana: 4). */
 export const STORYBOARD_CHARACTER_REFERENCE_LIMIT = 4;
+/** All pictures sent with one shot frame. ViMax caps its reference selection at 8; past that the model loses the place. */
+export const MAX_SHOT_REFERENCES = 8;
 const VIEW_PREFERENCE = ["front", "three_quarter", "profile", "back"];
 
 /**
@@ -347,32 +383,49 @@ function shotSourcesFromAcceptedSlots(
     slots.find((slot) => slot.kind === kind && slot.entityCode === entityCode && (view === undefined || slot.view === view))?.accepted;
   // A close shot needs only the face: one view per person, so the references do not pull the frame wide.
   const close = isCloseShot(shot.shotSize);
-  const perCharacter = close ? 1 : Math.max(1, Math.floor(STORYBOARD_CHARACTER_REFERENCE_LIMIT / Math.max(1, shot.characterCodes.length)));
+  // Every needed picture is found first, then ordered: missing pictures block before anything is sent.
+  const lightCode = lightSceneFor(project, shot)?.code ?? shot.sceneCode;
+  const scene = accepted("scene_key", lightCode);
+  if (!scene) return { references, sent, error: `Shot ${shot.code} needs the accepted scene key ${lightCode}.` };
+  const viewsByPerson = new Map<string, AssetRecord[]>();
   for (const code of shot.characterCodes) {
-    const name = project.characters.find((character) => character.code === code)?.name ?? code;
     const views = VIEW_PREFERENCE.map((view) => accepted("reference_view", code, view)).filter((asset): asset is AssetRecord => Boolean(asset));
     if (!views.length) return { references, sent, error: `Shot ${shot.code} needs an accepted reference view of ${code}.` };
-    for (const view of views.slice(0, perCharacter)) push(view, "character_identity", `the accepted ${view.view} reference view of ${name} (${code}): who this person is. Do not copy the pose or background.`);
+    viewsByPerson.set(code, views);
   }
-  shot.costumeCodes.forEach((look, index) => {
-    const asset = accepted("costume", look);
-    const name = project.characters.find((character) => character.code === shot.characterCodes[index])?.name ?? look;
-    if (asset) push(asset, "approved_costume", `the accepted look ${look}: what ${name} wears in this shot.`);
-  });
   const missingLook = shot.costumeCodes.find((look) => !accepted("costume", look));
   if (missingLook) return { references, sent, error: `Shot ${shot.code} needs the accepted look ${missingLook}.` };
-  for (const code of shot.propCodes) {
-    const asset = accepted("prop", code);
-    if (!asset) return { references, sent, error: `Shot ${shot.code} needs the accepted prop ${code}.` };
-    push(asset, "prop", `the accepted prop ${project.props.find((prop) => prop.code === code)?.name ?? code} (${code}): how this object looks.`);
+  const missingProp = shot.propCodes.find((code) => !accepted("prop", code));
+  if (missingProp) return { references, sent, error: `Shot ${shot.code} needs the accepted prop ${missingProp}.` };
+  const scenePurpose = close
+    ? `the accepted scene key ${lightCode}, a wide view of the place: use it ONLY for the light, colour and materials. This shot is far tighter; do not copy its framing.`
+    : /\bwide\b/i.test(shot.shotSize) && !/medium/i.test(shot.shotSize)
+      ? `the accepted scene key ${lightCode}: THE SET. This is the exact place of the shot; keep its walls (material and colour), floor, windows, doors and fixed objects where they are, and add the people and props to it. Its light is the scene's light.`
+      // A medium or medium-wide shot is tighter than the key: the key sets the room, never the framing
+      // (SH002_01 and SH001_01 copied the key's wide framing when it was "the exact place").
+      : `the accepted scene key ${lightCode}: THE SET, seen wide. The shot is in this exact place (same walls, material and colour, floor, windows, doors, fixed objects on the same sides) and has its light, but the camera is closer: frame it as the shot card says, never as wide as this picture.`;
+  // ViMax pattern: the place picture is the main reference, first, so the room is never redrawn from text
+  // (SH001_01 got dark wooden walls when the scene key was image 11 of 11). On a close shot it stays last.
+  if (!close) push(scene, "scene_key", scenePurpose);
+  // One face view per person first; a second (never more: a turnaround strip pulls the frame towards a character
+  // sheet) only while the shot stays within the reference budget.
+  const extraViews = close ? 0 : Math.max(0, MAX_SHOT_REFERENCES - (close ? 0 : 1) - shot.characterCodes.length - shot.costumeCodes.length - shot.propCodes.length - (shot.storyboardReason === "match_cut" ? 1 : 0));
+  const perCharacter = close ? 1 : Math.min(2, Math.max(1, Math.floor(STORYBOARD_CHARACTER_REFERENCE_LIMIT / Math.max(1, shot.characterCodes.length))), 1 + Math.floor(extraViews / Math.max(1, shot.characterCodes.length)));
+  for (const code of shot.characterCodes) {
+    const name = project.characters.find((character) => character.code === code)?.name ?? code;
+    for (const view of viewsByPerson.get(code)!.slice(0, perCharacter)) push(view, "character_identity", `the accepted ${view.view} reference view of ${name} (${code}): who this person is. Do not copy the pose or background.`);
   }
-  const scene = accepted("scene_key", shot.sceneCode);
-  if (!scene) return { references, sent, error: `Shot ${shot.code} needs the accepted scene key ${shot.sceneCode}.` };
-  push(scene, "scene_key", close
-    ? `the accepted scene key ${shot.sceneCode}, a wide view of the room: use it ONLY for the light, colour and materials. This shot is far tighter; do not copy its framing.`
-    : `the accepted scene key ${shot.sceneCode}: the place, its light and its colour. People and props are added to it.`);
+  shot.costumeCodes.forEach((look, index) => {
+    const name = project.characters.find((character) => character.code === shot.characterCodes[index])?.name ?? look;
+    push(accepted("costume", look)!, "approved_costume", `the accepted look ${look}: what ${name} wears in this shot.`);
+  });
+  for (const code of shot.propCodes) {
+    push(accepted("prop", code)!, "prop", `the accepted prop ${project.props.find((prop) => prop.code === code)?.name ?? code} (${code}): how this object looks${project.props.find((prop) => prop.code === code)?.staging === "set_piece" ? " (full size, in its place)" : ""}. Not where it is: its place in this shot is written below.`);
+  }
+  if (close) push(scene, "scene_key", scenePurpose);
   if (shot.storyboardReason === "match_cut" && shot.matchCutWith) {
-    const matched = currentAssets(deps, project.projectId, (asset) => asset.deliverableType === "storyboard_frame" && asset.entityCode === shot.matchCutWith && asset.qcStatus === "pass").at(-1);
+    // The accepted frame of the matched shot (superseded frames from an older card never count).
+    const matched = accepted("storyboard_frame", shot.matchCutWith);
     if (matched) push(matched, "storyboard", `the storyboard frame of ${shot.matchCutWith}: match its camera height and frame geometry only.`);
   }
   return { references, sent };
@@ -414,6 +467,7 @@ export async function runStoryboardFrames(raw: unknown, deps: WorkflowDeps): Pro
       stopped = true;
       break;
     }
+    if (saved.capReached) notes.push(`${shot.code}: attempt cap reached; nothing new generated, a person decides at G1.`);
     if (saved.asset) assets.push(saved.asset);
   }
   const pending = shots.filter((shot) => {
@@ -444,7 +498,8 @@ export async function runKeyframeFrames(raw: unknown, deps: WorkflowDeps): Promi
     // The storyboard frame is optional (WP4 draws one only for marked shots); when accepted it sets composition.
     const boardCandidate = currentAssets(deps, input.project.projectId, (asset) => asset.deliverableType === "storyboard_frame" && asset.entityCode === shot.code && asset.qcStatus === "pass").at(-1);
     const board = boardCandidate && ready(deps, input.project, boardCandidate) ? boardCandidate : undefined;
-    const scene = currentAssets(deps, input.project.projectId, (asset) => asset.deliverableType === "scene_key" && asset.entityCode === shot.sceneCode).at(-1);
+    const lightCode = lightSceneFor(input.project, shot)?.code ?? shot.sceneCode;
+    const scene = currentAssets(deps, input.project.projectId, (asset) => asset.deliverableType === "scene_key" && asset.entityCode === lightCode).at(-1);
     if (!scene || !ready(deps, input.project, scene)) {
       notes.push(`${frame.shotCode} ${frame.position} needs the approved scene key.`);
       continue;

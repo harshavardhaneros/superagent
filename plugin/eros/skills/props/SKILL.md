@@ -25,6 +25,10 @@ Every costume of the project has passed QC (`costumeReady`), and a prop card exi
 
 ## Rules
 
+- How a prop is pictured comes from its `staging` in the shot planner's `propPlan`:
+  - `hand` and `set_dressing`: one object on a plain light grey surface and backdrop, nothing else;
+  - `set_piece` (too big to carry: a fallen tree, a train): a real full-size photograph in its `home`, never a model, miniature or diorama.
+  `prop_only_the_object` (must pass) fails any added building, sign, place name, person or lettering.
 - Exactly one object, unless the card gives a quantity. No surprise duplicate.
 - Text the card asks for (a phone showing 11:46 PM, a police form header) must be readable and correctly spelled. Any other text is a fail.
 - People in a photograph prop have the ages the story gives in the year the photo was taken.

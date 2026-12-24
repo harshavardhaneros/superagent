@@ -8,6 +8,7 @@ import type { FileAssetStore } from "../storage/fs-store.ts";
 import { getQcPacketForAsset, type QcPacketImageEvidence } from "../qc/get-qc-packet-for-asset.ts";
 import { recordIndependentQcVerdict, QcVerdictRefusal } from "../qc/record-independent-verdict.ts";
 import { recordQcMiss } from "../qc/miss.ts";
+import { writeQcRepairs } from "../qc/fix-list.ts";
 import type { SemanticReviewerMode } from "../qc/semantic-reviewer-config.ts";
 import { fitInsideReviewPicture, maxPxForQcPicture, QC_PICTURES } from "../image/review-picture.ts";
 
@@ -37,6 +38,8 @@ const AnswerSchema = z.object({
   answer: z.enum(["pass", "fail", "not_visible"]),
   evidence: z.string().min(8),
   confidence: z.number().min(0).max(1),
+  /** For a failed must-pass row: one imperative sentence telling the image model what the picture must show instead. */
+  repair: z.string().min(8).max(400).optional(),
 });
 
 const RecordVerdictInput = z.object({
@@ -334,6 +337,7 @@ export function buildErosQcMcpServer(ctx: ErosQcMcpContext): McpServer {
           },
         );
         ctx.answerDrafts.delete(input.packetId);
+        if (ctx.persistAssetQc) writeQcRepairs(ctx.store.projectDir(ctx.project.projectId), asset.assetId, answers);
         ctx.recordUsage?.("record_qc_verdict:ok");
         return {
           content: [{

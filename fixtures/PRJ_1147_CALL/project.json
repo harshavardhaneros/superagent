@@ -39,7 +39,8 @@
       "hair": "Black, shoulder-length, straight with slight wave, usually tied back loosely",
       "build": "Slim, lean, medium build",
       "marks": [],
-      "appearance": "Lean, alert woman in her mid-thirties with dark shoulder-length hair and a guarded, observant manner"
+      "appearance": "Lean, alert woman in her mid-thirties with dark shoulder-length hair and a guarded, observant manner",
+      "gender": "woman"
     },
     {
       "code": "ANANYA_YOUNG",
@@ -53,7 +54,9 @@
       "hair": "Black, same colour as adult, longer past shoulders, worn loose",
       "build": "Slim, slightly slighter than adult",
       "marks": [],
-      "appearance": "Slim 19-year-old with long loose dark hair, same face and eyes as adult Ananya, angry and impulsive"
+      "appearance": "Slim 19-year-old with long loose dark hair, same face and eyes as adult Ananya, angry and impulsive",
+      "gender": "woman",
+      "variantOf": "ANANYA"
     },
     {
       "code": "DOCTOR",
@@ -67,7 +70,8 @@
       "hair": "Short black hair, neatly cut, a few grey strands at the temples",
       "build": "Average, slightly lean",
       "marks": [],
-      "appearance": "Tired night-shift emergency doctor in his early 40s, composed and kind but weary, in a white coat with a stethoscope"
+      "appearance": "Tired night-shift emergency doctor in his early 40s, composed and kind but weary, in a white coat with a stethoscope",
+      "gender": "man"
     },
     {
       "code": "MEERA",
@@ -81,7 +85,8 @@
       "hair": "Dark hair streaked with grey, long, worn in a low bun.",
       "build": "Slight to medium, slightly stooped.",
       "marks": [],
-      "appearance": "A 58-year-old Indian widowed-looking matriarch of a modest ancestral home, guarded and tired, carrying a long-held secret."
+      "appearance": "A 58-year-old Indian widowed-looking matriarch of a modest ancestral home, guarded and tired, carrying a long-held secret.",
+      "gender": "woman"
     },
     {
       "code": "ROHAN",
@@ -95,7 +100,8 @@
       "hair": "Short, dark, slightly tousled black hair, school-boy cut",
       "build": "Slim, lean teenage build, not yet filled out",
       "marks": [],
-      "appearance": "Rohan, about 18 years old; Slim, lean teenage build, not yet filled out; Short, dark, slightly tousled black hair, school-boy cut."
+      "appearance": "Rohan, about 18 years old; Slim, lean teenage build, not yet filled out; Short, dark, slightly tousled black hair, school-boy cut.",
+      "gender": "man"
     },
     {
       "code": "VIKRAM",
@@ -109,7 +115,8 @@
       "hair": "Short, thinning, mostly grey hair, neatly combed to one side",
       "build": "Medium, slightly stocky frame, a little heavy at the middle, upright posture",
       "marks": [],
-      "appearance": "Inspector Vikram, about 52 years old; Medium, slightly stocky frame, a little heavy at the middle, upright posture; Short, thinning, mostly grey hair, neatly combed to one side."
+      "appearance": "Inspector Vikram, about 52 years old; Medium, slightly stocky frame, a little heavy at the middle, upright posture; Short, thinning, mostly grey hair, neatly combed to one side.",
+      "gender": "man"
     },
     {
       "code": "VOICE",
@@ -123,7 +130,8 @@
       "hair": "Short, dark, neatly cut black hair, slightly tousled",
       "build": "Medium, lean-athletic build",
       "marks": [],
-      "appearance": "A quiet man of 35 with a lean build and watchful dark eyes, plain and unremarkable, carrying an old photograph and a phone."
+      "appearance": "A quiet man of 35 with a lean build and watchful dark eyes, plain and unremarkable, carrying an old photograph and a phone.",
+      "gender": "man"
     },
     {
       "code": "YOUNG_RAHUL",
@@ -137,7 +145,9 @@
       "hair": "Short dark black hair, a little longer and fuller than at 35, soaked flat after the jump.",
       "build": "Lean, athletic, slighter than at 35.",
       "marks": [],
-      "appearance": "Young Rahul, about 20 years old; Lean, athletic, slighter than at 35.; Short dark black hair, a little longer and fuller than at 35, soaked flat after the jump.."
+      "appearance": "Young Rahul, about 20 years old; Lean, athletic, slighter than at 35.; Short dark black hair, a little longer and fuller than at 35, soaked flat after the jump..",
+      "gender": "man",
+      "variantOf": "VOICE"
     }
   ],
   "costumes": [
@@ -1028,12 +1038,12 @@
     {
       "code": "PROP_ANANYA_LAPTOP",
       "name": "Ananya's Laptop",
-      "description": "laptop computer; Laptop computer",
+      "description": "laptop computer",
       "material": "As described in world bible",
       "colour": "As described in world bible",
       "scaleCue": "Screen-plausible scale",
       "distinguishingDetails": [
-        "laptop computer; Laptop computer"
+        "laptop computer"
       ],
       "sceneCodes": [
         "SC012"
@@ -1043,12 +1053,12 @@
     {
       "code": "PROP_ANANYA_PHONE",
       "name": "Ananya's phone",
-      "description": "mobile phone receiving calls; displays digital clock 11:46 PM; Displays notification for 1 new voice message; Mobile phone; Displays time 11:46 PM",
+      "description": "mobile phone receiving calls; displays digital clock 11:46 PM; Displays notification for 1 new voice message; Displays time 11:46 PM",
       "material": "As described in world bible",
       "colour": "As described in world bible",
       "scaleCue": "Screen-plausible scale",
       "distinguishingDetails": [
-        "mobile phone receiving calls; displays digital clock 11:46 PM; Displays notification for 1 new voice message; Mobile pho"
+        "mobile phone receiving calls; displays digital clock 11:46 PM; Displays notification for 1 new voice message; Displays t"
       ],
       "sceneCodes": [
         "SC001",
@@ -1091,12 +1101,12 @@
     {
       "code": "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH",
       "name": "Framed childhood photograph",
-      "description": "Framed photo of Ananya and Rohan outside old house; framed photo of young Ananya and Rohan outside old house; Turned upright on desk",
+      "description": "framed photo of young Ananya and Rohan outside old house; Turned upright on desk",
       "material": "As described in world bible",
       "colour": "As described in world bible",
       "scaleCue": "Screen-plausible scale",
       "distinguishingDetails": [
-        "Framed photo of Ananya and Rohan outside old house; framed photo of young Ananya and Rohan outside old house; Turned upr"
+        "framed photo of young Ananya and Rohan outside old house; Turned upright on desk"
       ],
       "sceneCodes": [
         "SC001",
@@ -1123,12 +1133,12 @@
     {
       "code": "PROP_KITCHEN_CUPBOARD",
       "name": "Kitchen Cupboard",
-      "description": "Old cupboard in kitchen; old kitchen cupboard",
+      "description": "Old cupboard in kitchen",
       "material": "As described in world bible",
       "colour": "As described in world bible",
       "scaleCue": "Screen-plausible scale",
       "distinguishingDetails": [
-        "Old cupboard in kitchen; old kitchen cupboard"
+        "Old cupboard in kitchen"
       ],
       "sceneCodes": [
         "SC008"
@@ -1153,12 +1163,12 @@
     {
       "code": "PROP_OLD_SCHOOLBOOKS",
       "name": "Old schoolbooks",
-      "description": "stack of old schoolbooks; Stack of old schoolbooks on table",
+      "description": "Stack of old schoolbooks on table",
       "material": "As described in world bible",
       "colour": "As described in world bible",
       "scaleCue": "Screen-plausible scale",
       "distinguishingDetails": [
-        "stack of old schoolbooks; Stack of old schoolbooks on table"
+        "Stack of old schoolbooks on table"
       ],
       "sceneCodes": [
         "SC003"
@@ -1183,7 +1193,7 @@
     {
       "code": "PROP_PHOTOGRAPH_OF_ROHAN_AND",
       "name": "Photograph of Rohan and unknown woman",
-      "description": "photo showing older Rohan next to unknown woman; Shows Rohan standing beside a woman Ananya does not recognise; Photograph placed on table; Photograph of Rohan with an unknown woman",
+      "description": "photo showing older Rohan next to unknown woman; Shows Rohan standing beside a woman Ananya does not recognise; Photograph placed on table",
       "material": "As described in world bible",
       "colour": "As described in world bible",
       "scaleCue": "Screen-plausible scale",
@@ -1199,12 +1209,12 @@
     {
       "code": "PROP_PHOTOGRAPH_OF_ROHAN_AND_2",
       "name": "Photograph of Rohan and Rahul",
-      "description": "photo showing Rohan beside Rahul in hospital corridor; Photograph of Rohan and Rahul in hospital corridor",
+      "description": "photo showing Rohan beside Rahul in hospital corridor",
       "material": "As described in world bible",
       "colour": "As described in world bible",
       "scaleCue": "Screen-plausible scale",
       "distinguishingDetails": [
-        "photo showing Rohan beside Rahul in hospital corridor; Photograph of Rohan and Rahul in hospital corridor"
+        "photo showing Rohan beside Rahul in hospital corridor"
       ],
       "sceneCodes": [
         "SC011"
@@ -1274,12 +1284,12 @@
     {
       "code": "PROP_ROHAN_SMALL_BACKPACK",
       "name": "Rohan's Small Backpack",
-      "description": "Small backpack held by Rohan; small backpack",
+      "description": "Small backpack held by Rohan",
       "material": "As described in world bible",
       "colour": "As described in world bible",
       "scaleCue": "Screen-plausible scale",
       "distinguishingDetails": [
-        "Small backpack held by Rohan; small backpack"
+        "Small backpack held by Rohan"
       ],
       "sceneCodes": [
         "SC004"
@@ -1836,7 +1846,11 @@
       "textInFrame": "INCOMING CALL – UNKNOWN NUMBER, 11:46 PM",
       "camera": "locked off",
       "durationSeconds": 3,
-      "sourceNotes": "'INCOMING CALL – UNKNOWN NUMBER'; prop card: displays 11:46 PM"
+      "sourceNotes": "'INCOMING CALL – UNKNOWN NUMBER'; prop card: displays 11:46 PM",
+      "propPlacements": [
+        "PROP_ANANYA_PHONE: lying flat on the desk, screen up and lit, centre of the frame",
+        "PROP_CRIME_INVESTIGATION_PHOTOGRAPHS: spread on the desk around the phone"
+      ]
     },
     {
       "code": "SH001_03",
@@ -1890,7 +1904,11 @@
       "camera": "static",
       "durationSeconds": 4,
       "focus": "The photograph is sharp; Ananya behind it is soft and slightly out of focus, still recognisable.",
-      "sourceNotes": "'A framed childhood photograph sits on her desk.'"
+      "sourceNotes": "'A framed childhood photograph sits on her desk.'",
+      "propPlacements": [
+        "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH: standing upright on the desk in the foreground, left third of the frame",
+        "PROP_ANANYA_PHONE: held at Ananya's ear"
+      ]
     },
     {
       "code": "SH002_01",
@@ -1993,7 +2011,11 @@
       "storyboardReason": "exact_composition",
       "camera": "static",
       "durationSeconds": 4,
-      "sourceNotes": "Prop card: 'Photograph of Ananya and Rohan in drawer'"
+      "sourceNotes": "Prop card: 'Photograph of Ananya and Rohan in drawer'",
+      "propPlacements": [
+        "PROP_ROHAN_DESK_DRAWER: pulled open in Rohan's desk, below the camera",
+        "PROP_PHOTOGRAPH_OF_THE_TWO: being lifted out of the drawer in Ananya's hand"
+      ]
     },
     {
       "code": "SH004_01",
@@ -2052,6 +2074,9 @@
       "characterStates": [
         "ANANYA_YOUNG: angry, hair and clothes wet from the rain",
         "ROHAN: soaked, holding the small backpack"
+      ],
+      "propPlacements": [
+        "PROP_ROHAN_SMALL_BACKPACK: on Rohan's back, its straps over his shoulders"
       ]
     },
     {
@@ -2061,10 +2086,10 @@
       "shotSize": "medium wide two-shot",
       "cameraAngle": "eye level, from the road side of the bridge",
       "lens": "35mm",
-      "composition": "Young Ananya and Rohan stand at the edge of the bridge road, screen-left and centre, both turned towards screen-right. A truck comes along the road towards them from the background at screen-right, spray rising from its wheels; its headlights shine straight at them, lighting their faces and the fronts of their wet clothes hard white.",
+      "composition": "Young Ananya and Rohan stand on the wet pavement at screen-left and centre, turned towards screen-right. At the right edge of the frame, very close, the front corner of the truck noses into the shot (one bright headlight and part of the painted cab visible, spray at its wheel); that headlight throws hard white light sideways across both their faces and wet clothes, the brightest thing in the frame. The bridge road and city lights are behind them.",
       "eyeline": "both turn towards the passing headlights",
       "screenPosition": "Young Ananya screen-left, Rohan screen-right, truck headlights crossing from screen-right",
-      "action": "The oncoming truck's headlights light their faces white for an instant as it nears.",
+      "action": "The truck rolls past right beside them; its headlight lights their faces white for an instant.",
       "characterCodes": [
         "ANANYA_YOUNG",
         "ROHAN"
@@ -2083,7 +2108,10 @@
       "extras": [
         "the truck driver, an unlit shape in the cab, face not visible"
       ],
-      "sourceNotes": "'A truck passes, briefly illuminating their faces.' SC009 replays this night from another perspective. Composition rewritten 2026-12-23 as concrete geometry: 'a truck passes between camera and the siblings' was rendered three times as a truck parked beside them. Restaged 2026-12-23: a truck crossing in front of the lens was rendered parked in 6 attempts; the story beat (headlights briefly light their faces) is kept. 2026-12-23 07:00: motion is shown by wheel spray and headlight glare, not blur (a still frame). 07:02: headlights can only light faces turned towards an oncoming truck; the truck-behind staging was physically impossible and QC correctly failed it."
+      "sourceNotes": "'A truck passes, briefly illuminating their faces.' SC009 replays this night from another perspective. Composition rewritten 2026-12-23 as concrete geometry: 'a truck passes between camera and the siblings' was rendered three times as a truck parked beside them. Restaged 2026-12-23: a truck crossing in front of the lens was rendered parked in 6 attempts; the story beat (headlights briefly light their faces) is kept. 2026-12-23 07:00: motion is shown by wheel spray and headlight glare, not blur (a still frame). 07:02: headlights can only light faces turned towards an oncoming truck; the truck-behind staging was physically impossible and QC correctly failed it. 2026-12-23 v8: truck front cropped at the frame edge, close, so its light can physically reach their faces (v5-v7 kept the truck distant).",
+      "propPlacements": [
+        "PROP_PASSING_TRUCK: on the road at the right edge of the frame, its front corner and one headlight nosing in, very close"
+      ]
     },
     {
       "code": "SH004_04",
@@ -2205,7 +2233,11 @@
       "locationCode": "LOC_POLICE_STATION",
       "storyboardReason": "exact_composition",
       "camera": "static",
-      "durationSeconds": 3
+      "durationSeconds": 3,
+      "propPlacements": [
+        "PROP_ROHAN_CASE_FILE: lying open on the desk",
+        "PROP_WITNESS_STATEMENT: on top of the open case file, under Vikram's hand"
+      ]
     },
     {
       "code": "SH006_03",
@@ -2261,7 +2293,10 @@
         "ANANYA_YOUNG: clothes soaked, hair wet",
         "ROHAN: unconscious on the hospital bed, face partially covered"
       ],
-      "sourceNotes": "'Her clothes are soaked.'; 'Through the glass, a young man lies on a hospital bed.'; 'His face is partially covered'"
+      "sourceNotes": "'Her clothes are soaked.'; 'Through the glass, a young man lies on a hospital bed.'; 'His face is partially covered'",
+      "propPlacements": [
+        "PROP_HOSPITAL_BED: inside the ward behind the glass, Rohan lying on it"
+      ]
     },
     {
       "code": "SH007_02",
@@ -2350,7 +2385,10 @@
       "extras": [
         "the motorcycle rider in a helmet, face hidden, seen against the headlight glare"
       ],
-      "sourceNotes": "'The earlier scene plays again, but this time from a different perspective'; Rohan hit by a motorcycle and fell into the river."
+      "sourceNotes": "'The earlier scene plays again, but this time from a different perspective'; Rohan hit by a motorcycle and fell into the river.",
+      "propPlacements": [
+        "PROP_SPEEDING_MOTORCYCLE: on the bridge road, speeding towards Rohan, its headlight glaring"
+      ]
     },
     {
       "code": "SH009_02",
@@ -2458,7 +2496,11 @@
       "characterStates": [
         "VOICE: out in the rain at night, holding the photograph and Rohan's old phone"
       ],
-      "sourceNotes": "'Ananya recognises him immediately.'"
+      "sourceNotes": "'Ananya recognises him immediately.'",
+      "propPlacements": [
+        "PROP_PHOTOGRAPH_OF_ROHAN_AND_2: held out in Rahul's hand towards Ananya",
+        "PROP_ROHAN_OLD_PHONE: held out in Rahul's other hand beside the photograph"
+      ]
     },
     {
       "code": "SH011_03",
@@ -2512,7 +2554,12 @@
       "matchCutWith": "SH001_04",
       "camera": "static",
       "durationSeconds": 5,
-      "sourceNotes": "'Her phone screen lights up'; 'Ananya smiles through her tears'; framed photo 'Turned upright on desk'"
+      "sourceNotes": "'Her phone screen lights up'; 'Ananya smiles through her tears'; framed photo 'Turned upright on desk'",
+      "propPlacements": [
+        "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH: standing upright on the desk in the foreground",
+        "PROP_ANANYA_PHONE: lying on the desk beside the laptop, screen lit",
+        "PROP_ANANYA_LAPTOP: on the desk beside the phone"
+      ]
     }
   ],
   "keyframes": [],

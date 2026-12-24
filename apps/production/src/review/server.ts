@@ -173,7 +173,8 @@ export async function startReviewServer(input: {
       const catalog = loadPricingCatalog();
       const imageQuote = quoteImageCall({ catalog, modelId: "gemini-nano-banana-3", imageSize: "1K", referenceImageCount: 1 });
       const visionQuote = quoteVisionReview({ imageCount: 4, textTokens: 2500, model: "gemini-3.1-pro-preview" });
-      const ladder = readRepairLadder(input.store.projectDir(projectId), slotKey);
+      // Ladder files are keyed by deliverable type; the paid-execution grant keeps the bare character:view key.
+      const ladder = readRepairLadder(input.store.projectDir(projectId), repairSlotKey(characterCode, view, "character_reference_sheet"));
       const plan = ladder
         ? nextRepairPlan({ verdict: "fail", record: ladder, responseLost: false, executionAuthorized: false })
         : { action: "repeat_same_request" as const, reason: "No ladder yet.", callProvider: false };

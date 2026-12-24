@@ -31,3 +31,10 @@ How Our AI Makes a Movie.pdf
 The_Last_Signal.fountain
 PRJ_1147_CALL-world-brief-rev57.md
 PRJ_1147_CALL-world-brief-rev57.html
+
+# project input packages (scripts, world bibles)
+inputs/
+fixtures/PRJ_THE_LAST_SIGNAL/
+
+# internal guides and plugins from the team (server addresses, not for a public repo)
+Eros_how_to_use_*.pdf

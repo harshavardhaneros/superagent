@@ -7,13 +7,18 @@ import { frozenDesignAssetId, readDesignFreeze } from "./prj-1147-approved-desig
 
 const STAGE1_BATCH_SUFFIX = "stage_character-design";
 
-/** Stage 1 frozen design approved for identity anchor (Opus stage batch or qc pass under g1_only). */
+/** The design freeze governs identity QC for any project whose design stage wrote design-freeze.json. */
+export function usesDesignFreeze(store: FileAssetStore, project: ProjectFixture): boolean {
+  return Boolean(readDesignFreeze(store.projectDir(project.projectId)));
+}
+
+/** Stage 1 frozen design approved for identity anchor (Opus stage batch or qc pass under g1_only). Any project. */
 export function prj1147Stage1DesignApproved(
   store: FileAssetStore,
   project: ProjectFixture,
   designAssetId: string,
 ): boolean {
-  if (project.projectId !== "PRJ_1147_CALL") return false;
+  if (!usesDesignFreeze(store, project)) return false;
   const design = store.getAsset(project.projectId, designAssetId);
   if (design.deliverableType !== "character_design" || design.lineage !== "current") return false;
   const projectDir = store.projectDir(project.projectId);
@@ -51,7 +56,7 @@ export function assertPrj1147ReferenceViewIdentityReference(input: {
   asset: AssetRecord;
   attachedDesignAssetId: string | undefined;
 }): void {
-  if (input.project.projectId !== "PRJ_1147_CALL") return;
+  if (!usesDesignFreeze(input.store, input.project)) return;
   if (input.asset.deliverableType !== "character_reference_sheet") return;
 
   const frozenId = frozenDesignAssetId(input.asset.entityCode, input.store.projectDir(input.project.projectId));

@@ -54,7 +54,7 @@ Unified server implementation: **`apps/production/src/mcp/eros-qc-mcp.ts`**.
 ## Runner (paid; Opus QC + 3-attempt repair on every image)
 
 ```
-EROS_OUTPUT_ROOT=<root> node --experimental-strip-types scripts/production/prj-1147-fresh-grid-run.ts --confirm-paid \
+EROS_OUTPUT_ROOT=<root> node --experimental-strip-types scripts/production/run.ts --confirm-paid \
   --fixture fixtures/<PROJECT>/project.json --stage designs|refs|expressions|costumes|props|locations|scenes|storyboard|keyframes [--only CODES]
 ```
 

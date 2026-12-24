@@ -1,3 +1,4 @@
+import { imagedCharacters } from "../look/cast.ts";
 import type { ProjectFixture } from "../schemas.ts";
 import type { FileAssetStore } from "../storage/fs-store.ts";
 import { characterReferenceGateComplete, isLastLetterProject, lookDevHumanGate, readG1, qcQualifies, referenceLibraryReady, selectedDesign, sheetViews, technicalQualifies } from "./gates.ts";
@@ -71,7 +72,7 @@ function referenceLifecycle(store: FileAssetStore, project: ProjectFixture, char
 
 export function summarizeProjectStages(store: FileAssetStore, project: ProjectFixture): ProjectStageSnapshot {
   const blockers: string[] = [];
-  const characters = project.characters.map((character) => {
+  const characters = imagedCharacters(project).map((character) => {
     const design = designLifecycle(store, project, character.code);
     const reference = referenceLifecycle(store, project, character.code);
     const expressionDefs = requiredExpressions(project, character);
@@ -102,7 +103,7 @@ export function summarizeProjectStages(store: FileAssetStore, project: ProjectFi
   const g1Eligible = lookDevHumanGate(project) === "g1_only"
     ? readLookDevPackageSummary(store, project).complete
     : isLastLetterProject(project.projectId)
-      ? project.characters.every((c) => characterReferenceGateComplete(store, project, c.code))
+      ? imagedCharacters(project).every((c) => characterReferenceGateComplete(store, project, c.code))
       : characters.every((c) => c.reference.approved);
   const expressionsEligible = lookDevHumanGate(project) === "g1_only"
     ? characters.some((c) => c.expressions.lifecycle === "eligible" || c.expressions.lifecycle === "approved")

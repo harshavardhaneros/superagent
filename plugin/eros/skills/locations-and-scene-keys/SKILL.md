@@ -33,7 +33,7 @@ Harsha doc D.1 item 5 and WP3: "From Rishi's floor plan and lighting bible: key 
    - give a window line: night means black night, evening means dusk, plus rain streaks;
    - add the scene's story context.
 4. QC: task `scene_key`, checklist `scene_key_v1`, plus `scene_story_consistency`. Repair: a lighting failure never re-attaches the failed picture (`wholeFrameFailure`).
-5. Store the colour statistics: `scripts/production/prj-1147-scene-key-colour-targets.ts`, and `colour_target` in the hand-off.
+5. Store the colour statistics: `scripts/production/scene-key-colour-targets.ts <projectDir>`, and `colour_target` in the hand-off.
 
 ## Rules
 

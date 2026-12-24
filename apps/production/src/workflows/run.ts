@@ -2,7 +2,9 @@ import { createHash } from "node:crypto";
 import { isLowConfidenceMustPass } from "../qc/failure-classification.ts";
 import { randomUUID } from "node:crypto";
 import { referenceApprovedForQc } from "../qc/tll-canonical-design.ts";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { fixLines, fixListBlock, readQcRepairs } from "../qc/fix-list.ts";
+import { isLowKeyLight, lowKeyGrade } from "../image/low-key-grade.ts";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodePng, readJpegSize, readPngSize, stitchHorizontal } from "../image/png.ts";
 import { characterBrief, requiredExpressions } from "../look/brief.ts";
@@ -518,7 +520,7 @@ async function generateReferenceViewWithRepair(
   },
 ): Promise<{ assets: AssetRecord[]; reports: QcReport[]; ladder: RepairLadderRecord }> {
   const projectDir = deps.store.projectDir(input.project.projectId);
-  const slotKey = repairSlotKey(input.character.code, input.view);
+  const slotKey = repairSlotKey(input.character.code, input.view, "character_reference_sheet");
   const maxAttempts = Math.min(input.maxAttempts ?? STILL_IMAGE_REPAIR_POLICY.maxAttempts, STILL_IMAGE_REPAIR_POLICY.maxAttempts);
   let ladder = initRepairLadder({
     projectId: input.project.projectId,
@@ -1211,12 +1213,226 @@ export function routeDeliverable(deliverable: string): { agent: string; mileston
   return found;
 }
 
+/** Attempts any one picture slot may ever get, across all runs (EROS_MAX_ATTEMPTS_PER_IMAGE, default 4: 3 automatic + 1 after a prompt note). */
+export function lifetimeAttemptCap(): number {
+  const raw = Number(process.env.EROS_MAX_ATTEMPTS_PER_IMAGE ?? 4);
+  return Number.isFinite(raw) && raw >= 1 ? Math.floor(raw) : 4;
+}
+
+/**
+ * The card a slot is drawn from (shot card, prop/location/costume card, scene, or character). A new card from the
+ * planner (level 3) is a new picture and gets a fresh budget; a prompt note (level 2) is not part of the card and
+ * does not reset it.
+ */
+export function cardShaFor(project: ProjectFixture, slot: { deliverableType: string; entityCode: string; referenceIds?: string[] }): string {
+  const code = slot.entityCode;
+  const card = project.shots.find((entry) => entry.code === code)
+    ?? project.props.find((entry) => entry.code === code)
+    ?? project.locations.find((entry) => entry.code === code)
+    ?? project.costumes.find((entry) => entry.code === code)
+    ?? project.scenes.find((entry) => entry.code === code)
+    ?? project.characters.find((entry) => entry.code === code)
+    ?? null;
+  // The accepted pictures it is drawn from are part of the request: a replaced scene key or prop picture is a new
+  // request (a set fixed upstream), so it gets its own budget. Edit bases (take_frame) are not part of it.
+  const references = slot.referenceIds?.length ? [...slot.referenceIds].sort() : undefined;
+  return createHash("sha256").update(JSON.stringify(references ? { type: slot.deliverableType, card, references } : { type: slot.deliverableType, card })).digest("hex").slice(0, 16);
+}
+
+/** attempts: on the current version (card + references); total: on the slot, every version. The cap is on total. */
+type AttemptBudget = Record<string, { cardSha: string; attempts: number; total?: number; since?: string }>;
+function budgetPath(deps: WorkflowDeps, projectId: string): string {
+  return join(deps.store.projectDir(projectId), "attempt-budget.json");
+}
+function readBudget(deps: WorkflowDeps, projectId: string): AttemptBudget {
+  const path = budgetPath(deps, projectId);
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) as AttemptBudget : {};
+}
+function slotKeyOf(slot: { deliverableType: string; entityCode: string; view?: string }): string {
+  return `${slot.deliverableType}:${slot.entityCode}:${slot.view ?? ""}`;
+}
+
+/** Generated attempts already spent on this slot's current card, in any earlier run. */
+export function priorAttemptsForSlot(deps: WorkflowDeps, project: ProjectFixture, slot: { deliverableType: string; entityCode: string; view?: string; referenceIds?: string[] }): number {
+  // The cap is per picture, for good: a rewritten card or a replaced set does not buy new attempts (user rule
+  // 2026-12-24: "correct images by 4 attempts, not more than"). Card and set faults are caught before attempt 1.
+  const entry = readBudget(deps, project.projectId)[slotKeyOf(slot)];
+  return Math.max(entry?.total ?? entry?.attempts ?? 0, attemptsOnDisk(deps, project, slot));
+}
+
+/** Generated attempts of this slot on disk (a low-key grade is not a generation). */
+function attemptsOnDisk(deps: WorkflowDeps, project: ProjectFixture, slot: { deliverableType: string; entityCode: string; view?: string }): number {
+  return deps.store.listAssets(project.projectId).filter((asset) =>
+    asset.deliverableType === slot.deliverableType && asset.entityCode === slot.entityCode && (asset.view ?? "") === (slot.view ?? "")
+      && asset.revision > 0 && !asset.reused && asset.modelId !== "low_key_grade",
+  ).length;
+}
+
+/** Attempts on the slot's current version only (card + references): what "the best earlier attempt" looks at. */
+export function versionAttemptsForSlot(deps: WorkflowDeps, project: ProjectFixture, slot: { deliverableType: string; entityCode: string; view?: string; referenceIds?: string[] }): number {
+  const entry = readBudget(deps, project.projectId)[slotKeyOf(slot)];
+  return entry && entry.cardSha === cardShaFor(project, slot) ? entry.attempts : 0;
+}
+
+/** Record one more attempt on the slot. */
+export function recordAttempt(deps: WorkflowDeps, project: ProjectFixture, slot: { deliverableType: string; entityCode: string; view?: string; referenceIds?: string[] }): void {
+  const budget = readBudget(deps, project.projectId);
+  const key = slotKeyOf(slot);
+  const cardSha = cardShaFor(project, slot);
+  const total = priorAttemptsForSlot(deps, project, slot);
+  const entry = budget[key];
+  const sameVersion = entry && entry.cardSha === cardSha;
+  // `since`: when this version's attempts began, so a later run continues only from this version's own pictures.
+  const since = sameVersion ? entry.since : new Date(Date.now() - 1000).toISOString();
+  budget[key] = { cardSha, attempts: (sameVersion ? entry.attempts : 0) + 1, total: total + 1, ...(since ? { since } : {}) };
+  writeFileSync(budgetPath(deps, project.projectId), `${JSON.stringify(budget, null, 2)}\n`);
+}
+
+/** Seed the budget from the attempts on disk, against the current cards (run once before cards change). */
+export function seedAttemptBudget(deps: WorkflowDeps, project: ProjectFixture): AttemptBudget {
+  const budget = readBudget(deps, project.projectId);
+  for (const asset of deps.store.listAssets(project.projectId)) {
+    if (asset.revision <= 0 || asset.reused) continue;
+    const slot = { deliverableType: asset.deliverableType, entityCode: asset.entityCode, view: asset.view };
+    const key = slotKeyOf(slot);
+    if (!budget[key]) budget[key] = { cardSha: cardShaFor(project, slot), attempts: 0, since: asset.createdAt };
+    budget[key].attempts += 1;
+    if (!budget[key].since || asset.createdAt < budget[key].since!) budget[key].since = asset.createdAt;
+  }
+  writeFileSync(budgetPath(deps, project.projectId), `${JSON.stringify(budget, null, 2)}\n`);
+  return budget;
+}
+
+type Revisions = Record<string, { assetId: string; change: string; reason: string; at: string; doneAssetId?: string }>;
+function revisionsPath(deps: WorkflowDeps, projectId: string): string {
+  return join(deps.store.projectDir(projectId), "revisions.json");
+}
+/**
+ * A revision of an accepted picture: edit it, keep everything, change only what is written (ViMax keeps a set by
+ * editing its frame, never redrawing it). Written by scripts/production/revise.ts, which also supersedes the old
+ * picture so the stage draws the slot again; used here as the edit base until a revision passes.
+ */
+export function pendingRevision(deps: WorkflowDeps, projectId: string, slot: { deliverableType: string; entityCode: string; view?: string }): Revisions[string] | undefined {
+  const path = revisionsPath(deps, projectId);
+  if (!existsSync(path)) return undefined;
+  const entry = (JSON.parse(readFileSync(path, "utf8")) as Revisions)[slotKeyOf(slot)];
+  return entry && !entry.doneAssetId ? entry : undefined;
+}
+export function requestRevision(deps: WorkflowDeps, projectId: string, slot: { deliverableType: string; entityCode: string; view?: string }, entry: { assetId: string; change: string; reason: string }): void {
+  const path = revisionsPath(deps, projectId);
+  const all = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) as Revisions : {};
+  all[slotKeyOf(slot)] = { ...entry, at: new Date().toISOString() };
+  writeFileSync(path, `${JSON.stringify(all, null, 2)}\n`);
+}
+function finishRevision(deps: WorkflowDeps, projectId: string, slot: { deliverableType: string; entityCode: string; view?: string }, doneAssetId: string): void {
+  const path = revisionsPath(deps, projectId);
+  const all = JSON.parse(readFileSync(path, "utf8")) as Revisions;
+  const key = slotKeyOf(slot);
+  if (all[key]) all[key]!.doneAssetId = doneAssetId;
+  writeFileSync(path, `${JSON.stringify(all, null, 2)}\n`);
+}
+
+/** Failures that concern the whole frame: re-attaching such a picture as "keep everything" keeps the fault. */
+const WHOLE_FRAME = /light|palette|time|colour|color|shot_size|composition|screen_position|action|people_count|framing|set_continuity/;
+
+/**
+ * A picture that is right but for its light (and small placement faults) is relit as an edit, the way a scene key
+ * relights a daylight design. Drawing again from text cannot get very low light: with bright reference portraits
+ * attached, Nano Banana puts a fill light on every person (The Last Signal SH003_01, "almost black, lit only by the
+ * red flame": 6 fresh draws, all lit). Not when who, what they wear, the set or the framing is wrong.
+ */
+const LIGHT_ROW = /light|palette|colour|color|time_of_day/;
+const NOT_RELIGHTABLE = /identity|costume|set_continuity|shot_size|people_count|framing|age|hair|skin|mark/;
+export function relightable(failed: string[]): boolean {
+  return failed.some((item) => LIGHT_ROW.test(item)) && !failed.some((item) => NOT_RELIGHTABLE.test(item));
+}
+
+/** The short prompt of a relight edit: the fix list, then what the light must be, from the shot's own prompt. */
+export function relightPrompt(base: string, fixes: string[], keep: string[] = []): string {
+  const pick = (label: string, next: string) => new RegExp(`${label}: (.*?)(?= ${next}:|\n|$)`, "s").exec(base)?.[1]?.trim();
+  const light = pick("Light", "Setting");
+  const composition = pick("Composition", "Screen position");
+  return [
+    fixListBlock(fixes, keep),
+    "This is an EDIT of the last attached image, the previous attempt: keep the people, their faces, clothes and poses, the room and the camera exactly as they are. Change the light and fix only what is listed above.",
+    "Image 1 is the scene key: the light and darkness of this scene. Match its darkness: what it leaves dark stays dark, also on the people; no fill light, no rim light, nothing lit that the scene's light does not reach.",
+    composition ? `The shot: ${composition}` : "",
+    light ? `Light: ${light}` : "",
+  ].filter(Boolean).join("\n");
+}
+
+/**
+ * The best earlier attempt on this slot's current card (fewest failed must-pass rows, newest on a tie), when its
+ * remaining faults are all local. A later run edits it instead of starting over (ViMax edits its best candidate):
+ * SH001_06 had everything right but the picture inside the photo frame.
+ */
+/** The best earlier attempt that only needs relighting (see relightable). */
+export function relightCandidate(deps: WorkflowDeps, project: ProjectFixture, slot: { deliverableType: string; entityCode: string; view?: string; referenceIds?: string[] }) {
+  return bestEarlierAttempt(deps, project, slot, "relight");
+}
+
+export function bestEarlierAttempt(deps: WorkflowDeps, project: ProjectFixture, slot: { deliverableType: string; entityCode: string; view?: string; referenceIds?: string[] }, mode: "local" | "relight" | "light_only" = "local"): { asset: AssetRecord; report: QcReport; failed: string[] } | undefined {
+  const entry = readBudget(deps, project.projectId)[slotKeyOf(slot)];
+  if (!entry || entry.cardSha !== cardShaFor(project, slot)) return undefined;
+  const dir = deps.store.projectDir(project.projectId);
+  const readIds = (name: string): string[] => existsSync(join(dir, name)) ? ((JSON.parse(readFileSync(join(dir, name), "utf8")) as { assetIds?: string[] }).assetIds ?? []) : [];
+  const hidden = new Set([...readIds("discarded-attempts.json"), ...readIds("superseded-attempts.json")]);
+  const scored = deps.store.listAssets(project.projectId)
+    .filter((asset) => asset.deliverableType === slot.deliverableType && asset.entityCode === slot.entityCode && (asset.view ?? "") === (slot.view ?? "")
+      && asset.revision > 0 && !hidden.has(asset.assetId) && (!entry.since || asset.createdAt >= entry.since))
+    .map((asset) => {
+      const path = join(dir, "assets", asset.assetId, "qc.json");
+      if (!existsSync(path)) return undefined;
+      const report = JSON.parse(readFileSync(path, "utf8")) as QcReport;
+      const failed = report.answers.filter((a) => a.mustPass && (a.answer === "fail" || a.answer === "not_visible")).map((a) => a.item);
+      return { asset, report, failed };
+    })
+    .filter((row): row is { asset: AssetRecord; report: QcReport; failed: string[] } => Boolean(row))
+    // Only a picture whose remaining faults are all local can be edited; among those, the fewest faults, then newest.
+    .filter((row) => row.failed.length > 0 && (mode === "relight" ? relightable(row.failed) : mode === "light_only" ? row.failed.every((item) => LIGHT_ROW.test(item)) : !row.failed.some((item) => WHOLE_FRAME.test(item))))
+    .sort((l, r) => l.failed.length - r.failed.length || r.asset.createdAt.localeCompare(l.asset.createdAt));
+  return scored[0];
+}
+
+/** The light this picture's prompt asks for ("Light: …" up to the next field), or "" when the recipe has none. */
+function promptLight(text: string): string {
+  return /Light: (.*?)(?= Setting:|\n|$)/s.exec(text)?.[1] ?? "";
+}
+
+/**
+ * The low-key grade (image/low-key-grade.ts) for a picture whose only failures are its light, in a scene lit by one
+ * small source. Not a generation: no attempt is spent; the graded picture is saved as its own asset (model
+ * low_key_grade, parent = the graded attempt) and judged by the same QC.
+ */
+async function gradeLowKey(
+  deps: WorkflowDeps,
+  input: Parameters<typeof generateDeliverableWithRepair>[1],
+  latest: AssetRecord,
+  report: QcReport,
+): Promise<{ assets: AssetRecord[]; reports: QcReport[] } | undefined> {
+  const failed = report.answers.filter((a) => a.mustPass && (a.answer === "fail" || a.answer === "not_visible")).map((a) => a.item);
+  if (!failed.length || !failed.every((item) => LIGHT_ROW.test(item)) || !isLowKeyLight(promptLight(input.prompt.text))) return undefined;
+  const already = deps.store.listAssets(input.project.projectId).some((asset) => asset.parentAssetId === latest.assetId && asset.modelId === "low_key_grade");
+  if (already) return undefined;
+  const graded = lowKeyGrade(deps.store.readBytes(latest));
+  return persistResponse(deps, { bytes: graded.bytes, mimeType: "image/png", modelId: "low_key_grade" } as ImageResponse, {
+    ...input.persist,
+    parentAssetId: latest.assetId,
+    prompt: { ...input.prompt, text: `LOW-KEY GRADE of ${latest.assetId} (no generation): darkened by distance from the light source found at ${graded.source.x},${graded.source.y}, lit areas take its colour.\n\n${input.prompt.text}` },
+    modelId: "low_key_grade",
+    inputs: { ...input.inputs, grade: "low_key", gradedFrom: latest.assetId, source: graded.source },
+    revision: latest.revision + 1,
+    referenceBytes: input.sent.map((item) => ({ assetId: item.assetId, bytes: item.bytes, purpose: item.purpose })),
+  });
+}
+
 /**
  * One deliverable image with the targeted repair ladder (costumes, props, locations, scene keys).
  *
  * Attempt 1: the normal request. A QC fail/fix then gets a targeted correction built from the QC
- * evidence (never a blind identical retry). From the second repair on, the failed picture is also sent
- * as an edit base: "keep everything else, change only this". Enabled with EROS_SINGLE_IMAGE_REPAIR=1;
+ * evidence (never a blind identical retry). For a local defect the failed picture is also sent as an edit
+ * base: "keep everything else, change only this". A slot never gets more than lifetimeAttemptCap() attempts
+ * in total, however many runs ask for it. Enabled with EROS_SINGLE_IMAGE_REPAIR=1;
  * attempts are capped by STILL_IMAGE_REPAIR_POLICY (at most 3 here).
  */
 export async function generateDeliverableWithRepair(
@@ -1229,9 +1445,20 @@ export async function generateDeliverableWithRepair(
     persist: Omit<Parameters<typeof persistResponse>[2], "prompt" | "modelId" | "inputs" | "revision" | "providerCallId" | "referenceBytes">;
     call: Omit<PaidCallContext, "projectId" | "promptText" | "attemptNo">;
   },
-): Promise<{ assets: AssetRecord[]; reports: QcReport[] }> {
+): Promise<{ assets: AssetRecord[]; reports: QcReport[]; capReached?: boolean }> {
   const enabled = process.env.EROS_SINGLE_IMAGE_REPAIR === "1";
-  const maxAttempts = enabled ? Math.min(3, STILL_IMAGE_REPAIR_POLICY.maxAttempts) : 1;
+  // Lifetime cap per picture slot, across every run (a repair run used to start a fresh 3, so SH001_01 took 9).
+  const budgetSlot = { ...input.persist, referenceIds: input.sent.filter((item) => item.role !== "take_frame").map((item) => item.assetId) };
+  const prior = priorAttemptsForSlot(deps, input.project, budgetSlot);
+  const remaining = Math.max(0, lifetimeAttemptCap() - prior);
+  const maxAttempts = Math.min(enabled ? Math.min(3, STILL_IMAGE_REPAIR_POLICY.maxAttempts) : 1, remaining);
+  if (maxAttempts === 0) {
+    // The budget is spent; a picture that only fails on very low light can still be graded (no generation).
+    const lightOnly = enabled ? bestEarlierAttempt(deps, input.project, budgetSlot, "light_only") : undefined;
+    const graded = lightOnly ? await gradeLowKey(deps, input, lightOnly.asset, lightOnly.report) : undefined;
+    if (graded) return graded;
+    return { assets: [], reports: [], capReached: true };
+  }
   const assets: AssetRecord[] = [];
   const reports: QcReport[] = [];
   let prompt = input.prompt;
@@ -1239,8 +1466,56 @@ export async function generateDeliverableWithRepair(
   let inputs: Record<string, unknown> = input.inputs;
   let parentAssetId = input.persist.parentAssetId;
   const earlierFailures = new Map<string, string>();
+  // A later run on the same card continues from its best attempt when only local faults remain.
+  const revision = pendingRevision(deps, input.project.projectId, input.persist);
+  const revisionBase = revision ? deps.store.getAsset(input.project.projectId, revision.assetId) : undefined;
+  // Every attempt of a revision keeps the accepted picture attached: a whole-frame retry must not redraw the set.
+  const baseSent = revisionBase
+    ? [...input.sent, {
+      assetId: revisionBase.assetId,
+      role: "take_frame" as const,
+      purpose: `the current accepted picture. Keep everything in it exactly (walls, colours, light, camera, every object) and change only: ${revision!.change}`,
+      mimeType: revisionBase.mimeType,
+      bytes: deps.store.readBytes(revisionBase),
+    }]
+    : input.sent;
+  if (revisionBase) {
+    prompt = { ...input.prompt, text: `${fixListBlock([revision!.change])}\nThe last attached image is the current accepted picture: this is an edit of it. Keep every other pixel of it as it is.\n\n${input.prompt.text}` };
+    sent = baseSent;
+    parentAssetId = revisionBase.assetId;
+  }
+  const versionPrior = versionAttemptsForSlot(deps, input.project, budgetSlot);
+  const relightFrom = !revisionBase && versionPrior > 0 && enabled && input.sent.some((item) => item.role === "scene_key")
+    ? relightCandidate(deps, input.project, budgetSlot)
+    : undefined;
+  if (relightFrom) {
+    const fixes = fixLines(relightFrom.report, readQcRepairs(deps.store.projectDir(input.project.projectId), relightFrom.asset.assetId));
+    prompt = { ...input.prompt, text: relightPrompt(input.prompt.text, fixes) };
+    sent = [input.sent.find((item) => item.role === "scene_key")!, { assetId: relightFrom.asset.assetId, role: "take_frame" as const, purpose: "the best earlier attempt: the picture to relight", mimeType: relightFrom.asset.mimeType, bytes: deps.store.readBytes(relightFrom.asset) }];
+    parentAssetId = relightFrom.asset.assetId;
+  }
+  const best = !revisionBase && !relightFrom && versionPrior > 0 && enabled ? bestEarlierAttempt(deps, input.project, budgetSlot) : undefined;
+  if (best) {
+    const bestFixes = fixLines(best.report, readQcRepairs(deps.store.projectDir(input.project.projectId), best.asset.assetId));
+    const correction = bestFixes.length ? bestFixes.join(" ") : correctionFromReport(best.report, {
+      project: input.project,
+      asset: best.asset,
+      references: referenceFacts(deps, input.project.projectId, input.prompt, input.project),
+      projectDir: deps.store.projectDir(input.project.projectId),
+    });
+    prompt = { ...input.prompt, text: `${fixListBlock(bestFixes.length ? bestFixes : [correction])}\nThe last attached image is the best earlier attempt: keep everything else in it exactly.\n\n${input.prompt.text}` };
+    sent = [...input.sent, {
+      assetId: best.asset.assetId,
+      role: "take_frame" as const,
+      purpose: `the best earlier attempt. Keep its composition and everything that is already correct; change only: ${correction.slice(0, 300)}`,
+      mimeType: best.asset.mimeType,
+      bytes: deps.store.readBytes(best.asset),
+    }];
+    parentAssetId = best.asset.assetId;
+  }
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const response = await generateOnce(deps, input.project.projectId, prompt, sent, { ...input.call, attemptNo: attempt });
+    recordAttempt(deps, input.project, budgetSlot);
     const saved = await persistResponse(deps, response, {
       ...input.persist,
       parentAssetId,
@@ -1257,10 +1532,19 @@ export async function generateDeliverableWithRepair(
     const report = saved.reports.at(-1);
     // After Gate 1 nothing waits for a person (lookDevApprovalGate g1_only): a not_visible must-pass is
     // repaired like a fail instead of ending the loop at attempt 1.
+    if (revisionBase && latest && report?.verdict === "pass") finishRevision(deps, input.project.projectId, input.persist, latest.assetId);
     const parks = report?.verdict === "needs_person" && !autoResolvesAfterGate1(input.project, input.persist.deliverableType);
     if (!latest || !report || report.verdict === "pass" || parks) break;
-    if (attempt === maxAttempts) break;
-    const correction = correctionFromReport(report, {
+    if (attempt === maxAttempts) {
+      const graded = await gradeLowKey(deps, input, latest, report);
+      if (graded) {
+        assets.push(...graded.assets);
+        reports.push(...graded.reports);
+      }
+      break;
+    }
+    const fixes = fixLines(report, readQcRepairs(deps.store.projectDir(input.project.projectId), latest.assetId));
+    const correction = fixes.length ? fixes.join(" ") : correctionFromReport(report, {
       project: input.project,
       asset: latest,
       references: referenceFacts(deps, input.project.projectId, input.prompt, input.project),
@@ -1271,15 +1555,26 @@ export async function generateDeliverableWithRepair(
     const failedNow = new Set<string>(report.answers.filter((a) => a.answer === "fail" || (a.mustPass && a.answer === "not_visible") || isLowConfidenceMustPass(a)).map((a) => a.item));
     for (const item of failedNow) earlierFailures.set(item, report.answers.find((a) => a.item === item)?.evidence ?? "");
     const keepFixed = [...earlierFailures.keys()].filter((item) => !failedNow.has(item));
-    const keepLine = keepFixed.length ? ` Earlier attempts also failed ${keepFixed.map((i) => i.replaceAll("_", " ")).join(", ")}; keep those right.` : "";
-    prompt = { ...input.prompt, text: `${input.prompt.text}\nTargeted correction (attempt ${attempt + 1}): ${correction}${keepLine} Keep every other detail exactly as specified.` };
+    // The fix list goes FIRST, one numbered line per failed must-pass row (not evidence prose at the end).
+    const block = fixListBlock(fixes.length ? fixes : [correction], keepFixed);
+    prompt = { ...input.prompt, text: `${revision ? `${fixListBlock([revision.change, ...(fixes.length ? fixes : [correction])], keepFixed)}\nThe last attached image is the current accepted picture: an edit of it.` : block}\n\n${input.prompt.text}` };
     // Light, time of day and palette are whole-frame properties: attaching the failed picture as
     // "keep everything" anchors its wrong light (SC003/SC007 copied sunny windows 3 times). Send the
     // previous attempt only for local defects.
     // Framing, composition and the action instant are whole-frame too: a wrongly framed picture attached as
     // "keep everything" anchors the wrong framing (storyboard SH003_02 stayed a medium shot for 3 attempts).
-    const wholeFrameFailure = [...failedNow].some((item) => /lighting|palette|time|colour|color|shot_size|composition|screen_position|action|people_count|framing/.test(item));
-    sent = attempt >= 2 && !wholeFrameFailure
+    const wholeFrameFailure = [...failedNow].some((item) => WHOLE_FRAME.test(item));
+    // From the first repair on, a local defect is fixed as an edit of the failed picture, so what already passed
+    // stays (the fallen-tree prop: attempt 1 was right but for a corner flag, and a fresh draw became a diorama).
+    const sceneKeys = input.sent.filter((item) => item.role === "scene_key");
+    if (!revisionBase && sceneKeys.length && relightable([...failedNow])) {
+      prompt = { ...input.prompt, text: relightPrompt(input.prompt.text, fixes.length ? fixes : [correction], keepFixed) };
+      sent = [sceneKeys[0]!, { assetId: latest.assetId, role: "take_frame" as const, purpose: "the previous attempt: the picture to relight", mimeType: latest.mimeType, bytes: deps.store.readBytes(latest) }];
+      inputs = { ...input.inputs, revision: attempt + 1, repair: correction, relight: true };
+      parentAssetId = latest.assetId;
+      continue;
+    }
+    sent = revisionBase ? baseSent : !wholeFrameFailure
       ? [...input.sent, {
         assetId: latest.assetId,
         role: "take_frame" as const,

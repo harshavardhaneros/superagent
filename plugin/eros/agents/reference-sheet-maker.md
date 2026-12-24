@@ -17,11 +17,16 @@ tools: Read, Bash, Skill
 1. Check that the design is QC-passed: run `npm run eros -- status` and look at the `character_design` slot.
 2. Run (paid, with go-ahead):
    ```
-   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/prj-1147-fresh-grid-run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage refs --only <CODE>
+   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage refs --only <CODE>
    ```
    The server makes one view per call. The same face, hair and skin as the design, on a neutral background, full body.
 3. QC: `character_reference_view`. Profile and back views are judged for silhouette, hair and costume continuity, not the face.
 4. Report per view. The front view is the anchor: if it fails, expressions and costumes stay blocked.
+
+
+## When a picture fails 3/3
+
+Do not edit code or recipes. Read the failed QC rows and the picture, then write a prompt note for that picture (`scripts/production/prompt-note.ts --project <ID> --target <slot> --note ... --reason ... --evidence ...`) and re-run only it. Follow `Skill(eros:prompt-image)`, "four levels". After 2 rounds of notes, report it with the evidence.
 
 ## Report
 

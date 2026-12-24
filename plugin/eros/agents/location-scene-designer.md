@@ -14,18 +14,23 @@ tools: Read, Bash, Skill
 
 1. Locations (paid, with go-ahead):
    ```
-   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/prj-1147-fresh-grid-run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage locations --only <LOC_CODE>
+   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage locations --only <LOC_CODE>
    ```
    QC: `location` and `location_story_consistency`. The view is empty of people, with no text, and in the story's country and period.
 2. Scene keys, once that location has passed:
    ```
-   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/prj-1147-fresh-grid-run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage scenes --only <SC_CODE>
+   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage scenes --only <SC_CODE>
    ```
    QC: `scene_key` and `scene_story_consistency`. The light, time, window and weather match the scene's lighting row, and the layout matches the location.
 3. Store the colour targets for Charith:
    ```
-   node --experimental-strip-types scripts/production/prj-1147-scene-key-colour-targets.ts
+   node --experimental-strip-types scripts/production/scene-key-colour-targets.ts <projectDir>
    ```
+
+
+## When a picture fails 3/3
+
+Do not edit code or recipes. Read the failed QC rows and the picture, then write a prompt note for that picture (`scripts/production/prompt-note.ts --project <ID> --target <slot> --note ... --reason ... --evidence ...`) and re-run only it. Follow `Skill(eros:prompt-image)`, "four levels". After 2 rounds of notes, report it with the evidence.
 
 ## Report
 

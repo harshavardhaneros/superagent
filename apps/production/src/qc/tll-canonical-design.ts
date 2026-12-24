@@ -1,8 +1,8 @@
 import type { AssetRecord, DeliverableType, ProjectFixture } from "../schemas.ts";
 import type { FileAssetStore } from "../storage/fs-store.ts";
 import type { ApprovedReference } from "./checklist-v2.ts";
-import { frozenDesignAssetId } from "./prj-1147-approved-designs.ts";
-import { prj1147Stage1DesignApproved } from "./prj-1147-reference-view-validation.ts";
+import { frozenDesignAssetId, readDesignFreeze } from "./prj-1147-approved-designs.ts";
+import { prj1147Stage1DesignApproved, usesDesignFreeze } from "./prj-1147-reference-view-validation.ts";
 import { referenceQcRole } from "./reference-roles.ts";
 
 export function referenceApprovedForQc(project: ProjectFixture | undefined, ref: AssetRecord): boolean {
@@ -42,10 +42,9 @@ export function useCanonicalDesignIdentity(): boolean {
   return process.env.EROS_QC_CANONICAL_DESIGN_IDENTITY === "1";
 }
 
-export function canonicalDesignAssetId(entityCode: string, projectId?: string, projectDir?: string): string | undefined {
-  if (projectId === "PRJ_1147_CALL") {
-    return frozenDesignAssetId(entityCode, projectDir);
-  }
+/** The project's design freeze (data). The TLL ids are only a fallback for that archived demo, which has no freeze file. */
+export function canonicalDesignAssetId(entityCode: string, _projectId?: string, projectDir?: string): string | undefined {
+  if (projectDir && readDesignFreeze(projectDir)) return frozenDesignAssetId(entityCode, projectDir);
   return TLL_CANONICAL_APPROVED_DESIGN[entityCode];
 }
 
@@ -77,7 +76,7 @@ export function qcApprovedReferences(
       sha256: ref.sha256,
       role: referenceQcRole(ref, asset.deliverableType as DeliverableType),
       approved:
-        project && projectId === "PRJ_1147_CALL" && ref.deliverableType === "character_design"
+        project && usesDesignFreeze(store, project) && ref.deliverableType === "character_design"
           ? prj1147Stage1DesignApproved(store, project, ref.assetId)
           : referenceApprovedForQc(project, ref),
       lineage: ref.lineage,

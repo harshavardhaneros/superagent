@@ -33,7 +33,7 @@ export function probeMediaFile(bytes: Buffer, mimeType: string): MediaProbeResul
   if (mimeType.startsWith("image/") || mimeType === "image/png" || mimeType === "image/jpeg") {
     return probeStillImage(bytes, mimeType);
   }
-  const ffprobe = spawnSync("which", ["ffprobe"], { encoding: "utf8" });
+  const ffprobe = spawnSync(process.platform === "win32" ? "where" : "which", ["ffprobe"], { encoding: "utf8" });
   if (ffprobe.status !== 0) {
     return { tool: "none", readable: false, evidence: "ffprobe is not installed; video integrity was not measured." };
   }

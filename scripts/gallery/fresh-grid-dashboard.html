@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRJ_1147 · Look development QC</title>
+<title>Look development QC</title>
 <style>
   :root {
     --bg: #0e0f12; --panel: #16181d; --panel2: #1c1f26; --line: #2a2e37; --text: #e8e6e1; --muted: #9a9ca3;
@@ -88,7 +88,7 @@
 <body>
 <header>
   <div class="eyebrow">Eros · Look development · Independent Opus QC</div>
-  <h1 id="title">PRJ_1147_CALL</h1>
+  <h1 id="title">Look development QC</h1>
   <div class="sub"><span class="live" id="live"><span class="dot"></span><span id="liveText">loading…</span></span><span id="updated"></span><span id="last"></span></div>
 </header>
 <main>
@@ -100,7 +100,7 @@
   </div>
   <section id="content"></section>
 </main>
-<footer>Every image was generated on its own call and judged on its own by Claude Opus against a checklist built only from its own entity. Each image gets at most 3 attempts (first try + 2 targeted repairs). A person decides only at Gate 1 (character design); later stages resolve automatically. Cost = image generation + QC review, summed over all attempts. "Discarded spend" is attempts made before the retry-cap and Gate 1 fixes; they are hidden from the grids.</footer>
+<footer>Every image was generated on its own call and judged on its own by Claude Opus against a checklist built only from its own entity. Each picture card gets at most 4 attempts across all runs: the first try, 2 targeted repairs (a local defect is fixed as an edit of the failed picture), and 1 after a prompt note. The cap is per picture for good: a rewritten card or a fixed set does not reset it. A low-key grade is not a generation. A person decides only at Gate 1 (character design); later stages resolve automatically. Cost = image generation + QC review, summed over all attempts. "Discarded spend" is attempts made before the retry-cap and Gate 1 fixes; they are hidden from the grids.</footer>
 <dialog id="dlg"><button class="close" aria-label="Close" onclick="dlg.close()">✕</button><div class="dlg"><div class="left"><img id="dImg" alt=""><div class="attempts" id="dAtt"></div></div><div class="right" id="dRight"></div></div></dialog>
 <script>
 const $ = (s) => document.querySelector(s);
@@ -120,12 +120,13 @@ function card(cell) {
     <div class="ph" ${bg}>${id ? "" : "not generated yet"}</div>
     <span class="badge b-${cell.status}">${LABEL[cell.status] || cell.status}</span>
     <div class="meta"><div class="l" title="${esc(cell.label)}">${esc(cell.label)}</div>
-    <div class="s"><span>${cell.attempts.length ? cell.attempts.length + (cell.attempts.length === 1 ? " attempt" : " attempts") : "—"}</span><span>${usd(cell.genUsd + cell.qcUsd)}</span></div></div></div>`;
+    ${cell.notes && cell.notes.length ? `<div class="s" title="${esc(cell.notes.map((n) => n.note + " — why: " + n.reason).join(" | "))}"><span>prompt note ×${cell.notes.length} (agent)</span></div>` : ""}
+    <div class="s"><span>${cell.attempts.length ? cell.attempts.filter((a) => !a.graded).length + " of " + (DATA.attemptCap || 4) + " attempts" + (cell.attempts.some((a) => a.graded) ? " + grade" : "") : "—"}</span><span>${usd(cell.genUsd + cell.qcUsd)}</span></div></div></div>`;
 }
 
 function tiles(t, h) {
   const rows = [
-    ["Images", `${t.total}`], ["Pass", `${t.pass} <small>${t.total ? Math.round(100 * t.pass / t.total) : 0}%</small>`],
+    ["Images", `${t.total} <small>${DATA.lookDevTotals ? `${DATA.lookDevTotals.total} look-dev + ${DATA.storyboardTotals.total} storyboard` : ""}</small>`], ["Pass", `${t.pass} <small>${t.total ? Math.round(100 * t.pass / t.total) : 0}%</small>`],
     ["Fail", t.fail], ["Needs person", t.needs_person], ["Pending", t.pending], ["Attempts", t.attempts],
     ["Generation", usd(t.genUsd)], ["Opus QC", usd(t.qcUsd)],
     ["Discarded spend", `${usd(t.discardedUsd)} <small>${t.discardedAttempts || 0} imgs</small>`],
@@ -178,21 +179,22 @@ function openCell(slot, assetId) {
   const at = cell.attempts.find((a) => a.assetId === assetId) || cell.current || cell.attempts.at(-1);
   $("#dImg").src = `/img/full/${at.assetId}.jpg`;
   $("#dImg").alt = cell.label;
-  $("#dAtt").innerHTML = cell.attempts.map((a, i) => `<button class="${a.assetId === at.assetId ? "sel" : ""}" onclick="openCell('${esc(slot)}','${a.assetId}')" aria-label="Attempt ${i + 1}: ${LABEL[a.qcStatus] || a.qcStatus}"><img src="/img/thumb/${a.assetId}.jpg" alt=""><span class="tag b-${a.qcStatus}">#${i + 1}</span></button>`).join("");
+  $("#dAtt").innerHTML = cell.attempts.map((a, i) => `<button class="${a.assetId === at.assetId ? "sel" : ""}" onclick="openCell('${esc(slot)}','${a.assetId}')" aria-label="Attempt ${i + 1}: ${LABEL[a.qcStatus] || a.qcStatus}"><img src="/img/thumb/${a.assetId}.jpg" alt=""><span class="tag b-${a.qcStatus}">#${i + 1}${a.graded ? " grade" : ""}</span></button>`).join("");
   const sem = at.answers.filter((a) => a.kind !== "technical");
   const tech = at.answers.filter((a) => a.kind === "technical");
   const crit = (a) => `<div class="crit"><div class="h"><span>${esc(a.item)}${a.mustPass === false ? ' <span class="num">(optional)</span>' : ""}</span>${a.answer === "pass" && a.confidence != null && a.mustPass !== false && a.confidence < LOW_CONF ? `<span class="ans a-not_visible" title="A pass below ${LOW_CONF} confidence counts as a fail">pass · low confidence</span>` : `<span class="ans a-${a.answer}">${esc(a.answer.replace("_", " "))}</span>`}</div>
     <div class="e">${esc(a.evidence || "")}</div>${a.confidence != null ? `<div class="c">confidence ${Number(a.confidence).toFixed(2)}</div>` : ""}</div>`;
   $("#dRight").innerHTML = `<div class="eyebrow">${esc(cell.group)}</div><h3>${esc(cell.label)} <span class="badge b-${at.qcStatus}" style="position:static;margin-left:6px">${LABEL[at.qcStatus] || at.qcStatus}</span></h3>
     <div class="kv">${esc(slot)} · attempt ${cell.attempts.indexOf(at) + 1} of ${cell.attempts.length} · ${esc(at.assetId)}<br>
-    This attempt: generation ${usd(at.genUsd)} + Opus QC ${usd(at.qcUsd)} · Slot total ${usd(cell.genUsd + cell.qcUsd)}</div>
+    This attempt: generation ${usd(at.genUsd)} + Opus QC ${usd(at.qcUsd)} · Slot total ${usd(cell.genUsd + cell.qcUsd)}${at.graded ? `<br><b>Low-key grade</b> of ${esc(String(at.graded))}: no new generation; darkened by distance from the scene's one light source, then judged by the same QC.` : ""}</div>
+    ${cell.notes && cell.notes.length ? `<div class="crit"><div class="h"><span>Prompt notes from the ${esc(cell.notes[0].by || "agent")} (data, not code)</span></div>${cell.notes.map((n) => `<div class="e">${esc(n.note)}<br><span class="num">Why: ${esc(n.reason)}</span></div>`).join("")}</div>` : ""}
     ${sem.length ? sem.map(crit).join("") : '<div class="num">QC has not recorded criteria for this attempt yet.</div>'}
     ${tech.length ? `<details class="tech"><summary>Technical measurements (${tech.filter((t) => t.answer === "pass").length}/${tech.length} pass)</summary>${tech.map(crit).join("")}</details>` : ""}`;
   if (!$("#dlg").open) $("#dlg").showModal();
 }
 
 function chrome() {
-  const tabs = [["characters", "Characters (grids)"], ["props", "Props"], ["locations", "Locations"], ["scenes", "Scene keys"], ["storyboard", "Storyboard"]];
+  const tabs = [["characters", "Characters (grids)"], ["props", "Props"], ["locations", "Locations"], ["scenes", "Scene keys"], ["storyboard", `Storyboard${DATA && DATA.storyboardTotals ? ` (${DATA.storyboardTotals.pass}/${DATA.storyboardTotals.total})` : ""}`]];
   $("#tabs").innerHTML = tabs.map(([k, v]) => `<button class="tab ${TAB === k ? "active" : ""}" onclick="TAB='${k}';chrome();render()">${v}</button>`).join("");
   const chips = [["all", "All"], ["pass", "Pass"], ["fail", "Fail"], ["needs_person", "Needs person"], ["pending", "Pending"]];
   $("#chips").innerHTML = chips.map(([k, v]) => `<button class="chip ${FILTER === k ? "active" : ""}" onclick="FILTER='${k}';chrome();applyFilter()">${v}</button>`).join("");

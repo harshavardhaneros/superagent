@@ -20,6 +20,11 @@ Read `world_bible_qc.prop` and the checklist `expected` text **before** judging 
 
 - Text the prop card asks for must be readable and spelled exactly.
 - **Pseudo-lettering fails** `no_unwanted_text` and `prop_story_consistency`: glyphs that look like script but form no real words, for example on a truck's painted header board, a shop sign or a label. Decorative patterns, stripes and folk art without letters are fine.
+- Printed matter whose words the card does not give (a notice, a letter): lines of print too small or blurred to read pass. Large lettering that looks like words but is not fails.
 - A small, angled number plate is fine. A plate that is readable must be a plausible format for the story's state and year (for example "MH" for Maharashtra).
 
 Why: a prop picture is copied into every storyboard frame and keyframe that uses it. Lettering that passes here fails there (PRJ_1147 `PROP_PASSING_TRUCK`, storyboard `SH004_03`).
+
+## States
+
+A prop card may list `sceneStates` (cracked from SC005 on, torn off in SC007). The prop picture shows the normal state. A picture showing one of those states fails `prop_story_consistency`.

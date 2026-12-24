@@ -134,5 +134,8 @@ export function splitCostumeGarments(garments: string[]): { base: string[]; scen
 
 /** Text the prop must show (phone display, signature, labels). Such text is wanted, not "unwanted text". */
 export function propRequiresVisibleText(description: string): boolean {
-  return /\b(display(s|ing)?|reads|shows the (time|text|words)|notification|signature|written|label(led)?|caption|screen text)\b/i.test(description);
+  return /\b(display(s|ing)?|reads|shows the (time|text|words)|notification|signature|written|label(led)?|caption|screen text)\b/i.test(description)
+    // "screen shows CLOSE SIGNAL 9 TONIGHT": quoted or capitalised words on a screen are required text.
+    || /\b(screen|display|sign|board)\s+(shows|says|reads)\b/i.test(description)
+    || /["“][^"”]{3,}["”]/.test(description);
 }

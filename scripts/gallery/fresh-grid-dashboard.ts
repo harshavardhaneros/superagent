@@ -1,5 +1,5 @@
 /**
- * Live results page for the PRJ_1147_CALL fresh grid run.
+ * Live results page for a project's look-development run (any project: EROS_PROJECT=<ID>).
  *
  *   EROS_OUTPUT_ROOT=outputs/fresh_grid_2026-12-22 PORT=4330 node --experimental-strip-types scripts/gallery/fresh-grid-dashboard.ts
  *
@@ -15,10 +15,14 @@ import { fitInsideReviewPicture } from "../../src/image/review-picture.ts";
 import type { AssetRecord } from "../../src/schemas.ts";
 import { FileAssetStore } from "../../src/storage/fs-store.ts";
 import { hiddenAttempts } from "../../src/handoff/current-deliverables.ts";
+import { lifetimeAttemptCap } from "../../src/workflows/run.ts";
+import { getsIdentityImages } from "../../src/look/cast.ts";
+import { readDesignFreeze } from "../../src/qc/prj-1147-approved-designs.ts";
 
 const PORT = Number(process.env.PORT ?? 4330);
 const config = loadConfig();
-const PROJECT = "PRJ_1147_CALL";
+// EROS_PROJECT=<ID> for any project (a second dashboard on another PORT shows a second project).
+const PROJECT = process.env.EROS_PROJECT ?? "PRJ_1147_CALL";
 const store = new FileAssetStore(config.outputRoot);
 const projectDir = store.projectDir(PROJECT);
 const thumbDir = join(projectDir, ".thumbs");
@@ -26,10 +30,11 @@ mkdirSync(thumbDir, { recursive: true });
 
 type Answer = { item: string; answer: string; confidence?: number; evidence?: string; mustPass?: boolean; kind?: string };
 type Attempt = {
+  graded?: string | boolean;
   assetId: string; revision: number; createdAt: string; qcStatus: string; workflowState?: string;
   answers: Answer[]; genUsd: number; qcUsd: number;
 };
-type Cell = { slot: string; label: string; group: string; status: string; attempts: Attempt[]; current?: Attempt; genUsd: number; qcUsd: number };
+type Cell = { slot: string; label: string; group: string; status: string; attempts: Attempt[]; versionAttempts: number; current?: Attempt; genUsd: number; qcUsd: number; notes?: Array<{ note: string; reason: string; by?: string; at?: string }> };
 
 function readJson<T>(path: string, fallback: T): T {
   try {
@@ -91,22 +96,33 @@ function buildData() {
   const toAttempt = (a: AssetRecord): Attempt => ({
     assetId: a.assetId, revision: a.revision, createdAt: a.createdAt, qcStatus: statusOf(a), workflowState: a.workflowState,
     answers: answersFor(a), genUsd: gen.get(a.assetId) ?? 0, qcUsd: qc.get(a.assetId) ?? 0,
+    graded: a.modelId === "low_key_grade" ? a.parentAssetId ?? true : undefined,
   });
+  const frozen = new Set(Object.values(readDesignFreeze(projectDir) ?? {}));
   const cell = (slot: string, label: string, group: string, match: (a: AssetRecord) => boolean): Cell => {
     const list = assets.filter(match).sort((l, r) => l.createdAt.localeCompare(r.createdAt));
-    // Shown image: the newest QC pass, otherwise the newest attempt.
-    const chosen = [...list].reverse().find((a) => statusOf(a) === "pass") ?? list.at(-1);
+    // Shown image: the design picked for the freeze (best-of-3), else the newest QC pass, else the newest attempt.
+    const chosen = list.find((a) => frozen.has(a.assetId)) ?? [...list].reverse().find((a) => statusOf(a) === "pass") ?? list.at(-1);
     const attempts = list.map(toAttempt);
+    // Attempts on the current version (card + its accepted references), the count the 4-attempt cap applies to.
+    // Earlier versions (a card the planner rewrote, a set fixed upstream) stay visible in the attempt strip.
+    const last = list.at(-1);
+    const budget = readJson<Record<string, { attempts: number; total?: number }>>(join(projectDir, "attempt-budget.json"), {});
+    const entry = last ? budget[`${last.deliverableType}:${last.entityCode}:${last.view ?? ""}`] : undefined;
+    const versionAttempts = entry?.attempts ?? attempts.filter((t) => !t.graded).length;
+    const costumeCode = slot.includes(":costume:") ? slot.split(":costume:")[1] : undefined;
+    const notes = (project.promptNotes ?? []).filter((n: any) => n.target === slot || n.target === costumeCode).map((n: any) => ({ note: n.note, reason: n.reason, by: n.addedBy, at: n.at }));
     return {
-      slot, label, group, status: statusOf(chosen), attempts,
+      slot, label, group, status: statusOf(chosen), attempts, versionAttempts, notes,
       current: chosen ? attempts.find((t) => t.assetId === chosen.assetId) : undefined,
       genUsd: attempts.reduce((s, t) => s + t.genUsd, 0), qcUsd: attempts.reduce((s, t) => s + t.qcUsd, 0),
     };
   };
-  const characters = project.characters.map((c: any) => {
+  // Unseen voices and crowds get no identity images (src/look/cast.ts); they are listed, not counted.
+  const characters = project.characters.filter((c: any) => getsIdentityImages(c)).map((c: any) => {
     const cells: Cell[] = [];
     cells.push(cell(`${c.code}:design`, "Design", "Character design", (a) => a.deliverableType === "character_design" && a.entityCode === c.code));
-    for (const v of ["front", "three_quarter", "profile", "back"]) {
+    for (const v of (project.referenceViews ?? ["front", "three_quarter", "profile", "back"])) {
       cells.push(cell(`${c.code}:view:${v}`, v.replace("_", "-"), "Reference views", (a) => a.deliverableType === "character_reference_sheet" && a.entityCode === c.code && a.view === v));
     }
     for (const e of (project.expressions ?? []).filter((x: any) => x.characterCode === c.code)) {
@@ -115,9 +131,8 @@ function buildData() {
     for (const k of project.costumes.filter((x: any) => x.characterCode === c.code)) {
       cells.push(cell(`${c.code}:costume:${k.code}`, k.code, "Costumes", (a) => a.deliverableType === "costume_reference" && a.entityCode === k.code));
     }
-    const note = c.code === "VOICE"
-      ? "Script cue VOICE = present-day Rahul. Voice only in SC001 and SC010 (phone caller); on screen in SC011."
-      : undefined;
+    const variantOf = c.variantOf ? ` Younger/older self of ${c.variantOf}.` : "";
+    const note = variantOf ? variantOf.trim() : undefined;
     return { code: c.code, name: c.name, age: c.ageYears, presentation: c.appearance, note, cells };
   });
   const singles = (type: string, items: any[], name: (x: any) => string) =>
@@ -125,10 +140,12 @@ function buildData() {
   const props = singles("prop_reference", project.props, (p) => p.name ?? p.code);
   const locations = singles("location_design", project.locations, (l) => l.name ?? l.code);
   const scenes = singles("scene_key", project.scenes, (s) => `${s.code} · ${s.timeOfDay}`);
-  // Storyboard frames (step 7): one cell per shot the shot list marks needsImage. Not part of look-development totals.
+  // Storyboard frames (step 7): one cell per shot the shot list marks needsImage. Counted in the totals:
+  // the deliverables run from character design through storyboard frames.
   const storyboard = project.shots.filter((x: any) => x.needsImage).map((x: any) =>
     cell(x.code, `${x.code} · ${x.storyboardReason ?? ""} · ${x.shotSize}`, "storyboard_frame", (a) => a.deliverableType === "storyboard_frame" && a.entityCode === x.code));
-  const all = [...characters.flatMap((c: any) => c.cells), ...props, ...locations, ...scenes];
+  const lookDev = [...characters.flatMap((c: any) => c.cells), ...props, ...locations, ...scenes];
+  const all = [...lookDev, ...storyboard];
   const tally = (cells: Cell[]) => ({
     total: cells.length,
     pass: cells.filter((c) => c.status === "pass").length,
@@ -141,7 +158,10 @@ function buildData() {
   });
   const logPath = join(projectDir, "fresh-grid-run.jsonl");
   const lastEvent = existsSync(logPath) ? readFileSync(logPath, "utf8").trim().split("\n").at(-1) : undefined;
+  const notImaged = project.characters.filter((c: any) => !getsIdentityImages(c)).map((c: any) => `${c.name} (${c.group ? "crowd: appears as extras in frames" : "heard only"})`);
   return {
+    notImaged,
+    attemptCap: lifetimeAttemptCap(),
     title: project.title ?? PROJECT,
     generatedAt: new Date().toISOString(),
     running: existsSync(join(projectDir, ".live-qc.lock")),
@@ -156,7 +176,9 @@ function buildData() {
       Expressions: tally(all.filter((c) => c.group === "Expressions")),
       Costumes: tally(all.filter((c) => c.group === "Costumes")),
       Props: tally(props), Locations: tally(locations), "Scene keys": tally(scenes),
+      "Storyboard frames": tally(storyboard),
     },
+    lookDevTotals: tally(lookDev),
     storyboardTotals: tally(storyboard),
     characters, props, locations, scenes, storyboard,
   };

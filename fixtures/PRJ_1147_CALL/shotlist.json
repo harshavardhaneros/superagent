@@ -1,739 +1,776 @@
 {
-  "version": "shotlist-v1",
-  "project": "PRJ_1147_CALL",
-  "source": "Stand-in for Rishi's step 6 shot list and storyboard plan, written from the script lines quoted in PRJ_1147_CALL-world-brief-rev57.md and the scene rows of PRJ_1147_CALL-world-handoff-rev57.json. Replace with Rishi's shot list when it exists.",
-  "storyboardRule": "WP4: draw a frame only for text in frame, match cuts, exact compositions and hero shots; every other shot goes to video from the references.",
-  "openQuestionsForRishi": [
-    "SC009 cuts from the bridge to the hospital ('The scene cuts to the hospital'), but the scene has one location (LOC_RIVERSIDE_BRIDGE). The hospital half needs its own scene or a second location before it can be shot.",
-    "SC010 and SC012: the exact words on Ananya's phone are inferred from the prop card (11:46 PM, 1 new voice message). Confirm the on-screen text.",
-    "SC002 location is INT/EXT; the doorway two-shot assumes Meera inside and Ananya outside on the step."
-  ],
-  "shots": [
-    {
-      "code": "SH001_01",
-      "sceneCode": "SC001",
-      "needsImage": false,
-      "shotSize": "wide",
-      "cameraAngle": "eye level",
-      "lens": "32mm",
-      "camera": "slow handheld drift towards the desk",
-      "composition": "Ananya at her desk under the lamp, crime photographs spread across it, rain streaking the dark window behind her.",
-      "eyeline": "down at the photographs",
-      "screenPosition": "Ananya centre-left at the desk, window screen-right",
-      "action": "Ananya studies the crime investigation photographs late at night while rain hits the windows.",
-      "characterCodes": [
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_CRIME_INVESTIGATION_PHOTOGRAPHS",
-        "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH"
-      ],
-      "locationCode": "LOC_ANANYA_APARTMENT",
-      "durationSeconds": 5,
-      "sourceNotes": "'Rain hits the windows'; 'A framed childhood photograph sits on her desk.'"
-    },
-    {
-      "code": "SH001_02",
-      "sceneCode": "SC001",
-      "needsImage": true,
-      "storyboardReason": "text_in_frame",
-      "textInFrame": "INCOMING CALL – UNKNOWN NUMBER, 11:46 PM",
-      "shotSize": "extreme close-up insert",
-      "cameraAngle": "top-down, slightly angled",
-      "lens": "100mm macro",
-      "camera": "locked off",
-      "composition": "Ananya's phone lying on the desk among the photographs, its screen lit and filling the centre of the frame, lamp glow on the glass.",
-      "eyeline": "no person; the screen faces the camera",
-      "screenPosition": "phone centre frame, photographs soft at the edges",
-      "action": "The phone screen lights up with an incoming call from an unknown number at 11:46 PM.",
-      "characterCodes": [],
-      "costumeCodes": [],
-      "propCodes": [
-        "PROP_ANANYA_PHONE",
-        "PROP_CRIME_INVESTIGATION_PHOTOGRAPHS"
-      ],
-      "locationCode": "LOC_ANANYA_APARTMENT",
-      "durationSeconds": 3,
-      "sourceNotes": "'INCOMING CALL – UNKNOWN NUMBER'; prop card: displays 11:46 PM"
-    },
-    {
-      "code": "SH001_03",
-      "sceneCode": "SC001",
-      "needsImage": false,
-      "shotSize": "close-up",
-      "cameraAngle": "eye level",
-      "lens": "85mm",
-      "camera": "static",
-      "composition": "Ananya with the phone at her ear, lamp light on one side of her face.",
-      "eyeline": "off-screen left, unfocused, listening",
-      "screenPosition": "Ananya screen-right third, looking screen-left",
-      "action": "She hears a familiar male voice and freezes; her eyes fill.",
-      "characterCodes": [
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_ANANYA_PHONE"
-      ],
-      "locationCode": "LOC_ANANYA_APARTMENT",
-      "durationSeconds": 6,
-      "dialogue": "VOICE (V.O.) on the phone",
-      "sourceNotes": "'Then a familiar male voice.'"
-    },
-    {
-      "code": "SH001_04",
-      "sceneCode": "SC001",
-      "needsImage": true,
-      "storyboardReason": "hero_shot",
-      "shotSize": "medium close-up",
-      "cameraAngle": "eye level from across the desk",
-      "lens": "50mm",
-      "camera": "static",
-      "composition": "The framed childhood photograph stands on the desk close to the camera, filling the left third of the frame; Ananya sits behind it at screen-right, phone at her ear, looking at it.",
-      "eyeline": "Ananya looks down at the framed photograph",
-      "screenPosition": "photograph foreground screen-left, Ananya background screen-right",
-      "action": "Ananya looks at the childhood photograph of herself and Rohan while the voice speaks.",
-      "characterCodes": [
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH",
-        "PROP_ANANYA_PHONE"
-      ],
-      "locationCode": "LOC_ANANYA_APARTMENT",
-      "durationSeconds": 4,
-      "sourceNotes": "'A framed childhood photograph sits on her desk.'",
-      "focus": "The photograph is sharp; Ananya behind it is soft and slightly out of focus, still recognisable."
-    },
-    {
-      "code": "SH002_01",
-      "sceneCode": "SC002",
-      "needsImage": true,
-      "storyboardReason": "exact_composition",
-      "shotSize": "medium two-shot",
-      "cameraAngle": "eye level, from inside the house",
-      "lens": "35mm",
-      "camera": "static",
-      "composition": "Through the open front door of the ancestral house: Meera inside holding the door, Ananya outside on the step in afternoon daylight, the threshold between them.",
-      "eyeline": "Meera and Ananya look at each other",
-      "screenPosition": "Meera screen-left inside the door, Ananya screen-right outside on the step",
-      "action": "Meera opens the door and sees Ananya; she looks uncomfortable.",
-      "characterCodes": [
-        "MEERA",
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "MEERA_LOOK_01",
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [],
-      "locationCode": "LOC_ANCESTRAL_HOUSE",
-      "durationSeconds": 5,
-      "sourceNotes": "'Meera opens the door'; 'Meera looks uncomfortable'; 'looks older than she remembers'"
-    },
-    {
-      "code": "SH002_02",
-      "sceneCode": "SC002",
-      "needsImage": false,
-      "shotSize": "close-up",
-      "cameraAngle": "eye level",
-      "lens": "85mm",
-      "camera": "static",
-      "composition": "Meera at the door, guarded.",
-      "eyeline": "screen-right at Ananya",
-      "screenPosition": "Meera screen-left third",
-      "action": "Meera answers curtly and avoids the question about Rohan.",
-      "characterCodes": [
-        "MEERA"
-      ],
-      "costumeCodes": [
-        "MEERA_LOOK_01"
-      ],
-      "propCodes": [],
-      "locationCode": "LOC_ANCESTRAL_HOUSE",
-      "durationSeconds": 4,
-      "dialogue": "MEERA: Don't start this again."
-    },
-    {
-      "code": "SH003_01",
-      "sceneCode": "SC003",
-      "needsImage": false,
-      "shotSize": "wide",
-      "cameraAngle": "eye level from the doorway",
-      "lens": "28mm",
-      "camera": "slow push-in",
-      "composition": "Rohan's untouched bedroom in evening light: cricket bat against the wall, old schoolbooks, the cassette player on the desk; Ananya stepping in.",
-      "eyeline": "Ananya looks around the room",
-      "screenPosition": "Ananya screen-left entering, desk screen-right",
-      "action": "Ananya enters her brother's bedroom, which has not changed in fifteen years.",
-      "characterCodes": [
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_CRICKET_BAT",
-        "PROP_OLD_SCHOOLBOOKS",
-        "PROP_OLD_CASSETTE_PLAYER",
-        "PROP_ROHAN_DESK_DRAWER"
-      ],
-      "locationCode": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
-      "durationSeconds": 6
-    },
-    {
-      "code": "SH003_02",
-      "sceneCode": "SC003",
-      "needsImage": true,
-      "storyboardReason": "exact_composition",
-      "shotSize": "close-up insert over the shoulder",
-      "cameraAngle": "high angle looking down into the drawer",
-      "lens": "50mm",
-      "camera": "static",
-      "composition": "Over Ananya's shoulder into the open desk drawer; her hand lifts out the photograph of the two siblings.",
-      "eyeline": "Ananya looks down into the drawer",
-      "screenPosition": "Ananya's shoulder and hand screen-left foreground, open drawer centre",
-      "action": "Ananya finds the photograph of herself and Rohan in his desk drawer.",
-      "characterCodes": [
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_ROHAN_DESK_DRAWER",
-        "PROP_PHOTOGRAPH_OF_THE_TWO"
-      ],
-      "locationCode": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
-      "durationSeconds": 4,
-      "sourceNotes": "Prop card: 'Photograph of Ananya and Rohan in drawer'"
-    },
-    {
-      "code": "SH004_01",
-      "sceneCode": "SC004",
-      "needsImage": false,
-      "shotSize": "wide",
-      "cameraAngle": "eye level",
-      "lens": "28mm",
-      "camera": "tracking alongside",
-      "composition": "The riverside bridge at night in heavy rain; Young Ananya walking fast, Rohan following with his backpack.",
-      "eyeline": "Young Ananya looks ahead; Rohan looks at her",
-      "screenPosition": "Young Ananya screen-right ahead, Rohan screen-left behind",
-      "action": "Young Ananya storms away from home across the bridge; Rohan follows her holding a small backpack.",
-      "characterCodes": [
-        "ANANYA_YOUNG",
-        "ROHAN"
-      ],
-      "costumeCodes": [
-        "ANANYA_YOUNG_LOOK_01",
-        "ROHAN_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_ROHAN_SMALL_BACKPACK"
-      ],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 5,
-      "sourceNotes": "'follows her'; 'holding a small backpack'"
-    },
-    {
-      "code": "SH004_02",
-      "sceneCode": "SC004",
-      "needsImage": true,
-      "storyboardReason": "hero_shot",
-      "shotSize": "medium two-shot",
-      "cameraAngle": "eye level",
-      "lens": "40mm",
-      "camera": "handheld",
-      "composition": "Young Ananya and Rohan face each other on the wet bridge in the rain, close, both soaked; she has just pushed his hand away.",
-      "eyeline": "Young Ananya glares at Rohan; Rohan looks at her, hurt",
-      "screenPosition": "Young Ananya screen-left facing screen-right, Rohan screen-right facing screen-left",
-      "action": "Young Ananya shouts 'Stay out of my life!' at Rohan.",
-      "characterCodes": [
-        "ANANYA_YOUNG",
-        "ROHAN"
-      ],
-      "costumeCodes": [
-        "ANANYA_YOUNG_LOOK_01",
-        "ROHAN_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_ROHAN_SMALL_BACKPACK"
-      ],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 4,
-      "dialogue": "YOUNG ANANYA: Stay out of my life!",
-      "characterStates": [
-        "ANANYA_YOUNG: angry, hair and clothes wet from the rain",
-        "ROHAN: soaked, holding the small backpack"
-      ]
-    },
-    {
-      "code": "SH004_03",
-      "sceneCode": "SC004",
-      "needsImage": true,
-      "storyboardReason": "exact_composition",
-      "shotSize": "medium wide two-shot",
-      "cameraAngle": "eye level, from the road side of the bridge",
-      "lens": "35mm",
-      "camera": "static",
-      "composition": "Young Ananya and Rohan stand at the edge of the bridge road, screen-left and centre, both turned towards screen-right. A truck comes along the road towards them from the background at screen-right, spray rising from its wheels; its headlights shine straight at them, lighting their faces and the fronts of their wet clothes hard white.",
-      "eyeline": "both turn towards the passing headlights",
-      "screenPosition": "Young Ananya screen-left, Rohan screen-right, truck headlights crossing from screen-right",
-      "action": "The oncoming truck's headlights light their faces white for an instant as it nears.",
-      "characterCodes": [
-        "ANANYA_YOUNG",
-        "ROHAN"
-      ],
-      "costumeCodes": [
-        "ANANYA_YOUNG_LOOK_01",
-        "ROHAN_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_PASSING_TRUCK"
-      ],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 3,
-      "sourceNotes": "'A truck passes, briefly illuminating their faces.' SC009 replays this night from another perspective. Composition rewritten 2026-12-23 as concrete geometry: 'a truck passes between camera and the siblings' was rendered three times as a truck parked beside them. Restaged 2026-12-23: a truck crossing in front of the lens was rendered parked in 6 attempts; the story beat (headlights briefly light their faces) is kept. 2026-12-23 07:00: motion is shown by wheel spray and headlight glare, not blur (a still frame). 07:02: headlights can only light faces turned towards an oncoming truck; the truck-behind staging was physically impossible and QC correctly failed it.",
-      "extras": [
-        "the truck driver, an unlit shape in the cab, face not visible"
-      ]
-    },
-    {
-      "code": "SH004_04",
-      "sceneCode": "SC004",
-      "needsImage": false,
-      "shotSize": "wide",
-      "cameraAngle": "eye level",
-      "lens": "35mm",
-      "camera": "static",
-      "composition": "Rohan alone on the bridge in the rain, the backpack in his hand, Young Ananya gone.",
-      "eyeline": "Rohan looks after her, screen-left",
-      "screenPosition": "Rohan centre",
-      "action": "Rohan remains standing in the rain.",
-      "characterCodes": [
-        "ROHAN"
-      ],
-      "costumeCodes": [
-        "ROHAN_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_ROHAN_SMALL_BACKPACK"
-      ],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 4,
-      "sourceNotes": "'Rohan remains standing in the rain.'"
-    },
-    {
-      "code": "SH005_01",
-      "sceneCode": "SC005",
-      "needsImage": false,
-      "shotSize": "medium two-shot",
-      "cameraAngle": "eye level",
-      "lens": "35mm",
-      "camera": "static",
-      "composition": "Rohan's bedroom at night; Meera stands at the doorway, Ananya inside the room facing her.",
-      "eyeline": "Ananya looks at Meera; Meera looks away",
-      "screenPosition": "Meera screen-right in the doorway, Ananya screen-left in the room",
-      "action": "Ananya confronts her mother; Meera looks away.",
-      "characterCodes": [
-        "ANANYA",
-        "MEERA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01",
-        "MEERA_LOOK_01"
-      ],
-      "propCodes": [],
-      "locationCode": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
-      "durationSeconds": 6,
-      "sourceNotes": "'Her mother stands at the doorway'; 'Meera looks away'"
-    },
-    {
-      "code": "SH005_02",
-      "sceneCode": "SC005",
-      "needsImage": false,
-      "shotSize": "close-up",
-      "cameraAngle": "eye level",
-      "lens": "85mm",
-      "camera": "static",
-      "composition": "Meera in the doorway, tears starting.",
-      "eyeline": "down and away",
-      "screenPosition": "Meera centre",
-      "action": "Meera starts crying and admits Rohan recovered and left the hospital.",
-      "characterCodes": [
-        "MEERA"
-      ],
-      "costumeCodes": [
-        "MEERA_LOOK_01"
-      ],
-      "propCodes": [],
-      "locationCode": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
-      "durationSeconds": 6,
-      "dialogue": "MEERA: He recovered. He left the hospital."
-    },
-    {
-      "code": "SH006_01",
-      "sceneCode": "SC006",
-      "needsImage": false,
-      "shotSize": "medium two-shot",
-      "cameraAngle": "eye level",
-      "lens": "35mm",
-      "camera": "static",
-      "composition": "Across a desk in the police station: Inspector Vikram opens an old case file; Ananya opposite.",
-      "eyeline": "Vikram looks at the file; Ananya watches him",
-      "screenPosition": "Inspector Vikram screen-left behind the desk, Ananya screen-right",
-      "action": "Retired Inspector Vikram opens an old case file.",
-      "characterCodes": [
-        "VIKRAM",
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "VIKRAM_LOOK_01",
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_ROHAN_CASE_FILE"
-      ],
-      "locationCode": "LOC_POLICE_STATION",
-      "durationSeconds": 5,
-      "sourceNotes": "'He opens an old case file.'"
-    },
-    {
-      "code": "SH006_02",
-      "sceneCode": "SC006",
-      "needsImage": true,
-      "storyboardReason": "exact_composition",
-      "shotSize": "close-up insert",
-      "cameraAngle": "high angle onto the desk",
-      "lens": "65mm",
-      "camera": "static",
-      "composition": "The open case file on the desk with the witness statement on top; Vikram's hand rests on the page.",
-      "eyeline": "no face in frame",
-      "screenPosition": "case file centre, Vikram's hand screen-left",
-      "action": "Vikram lays the witness statement from Rohan's case file in front of Ananya.",
-      "characterCodes": [],
-      "costumeCodes": [],
-      "propCodes": [
-        "PROP_ROHAN_CASE_FILE",
-        "PROP_WITNESS_STATEMENT"
-      ],
-      "locationCode": "LOC_POLICE_STATION",
-      "durationSeconds": 3
-    },
-    {
-      "code": "SH006_03",
-      "sceneCode": "SC006",
-      "needsImage": false,
-      "shotSize": "close-up",
-      "cameraAngle": "eye level",
-      "lens": "85mm",
-      "camera": "static",
-      "composition": "Vikram behind the desk, uneasy.",
-      "eyeline": "screen-right towards Ananya, then down",
-      "screenPosition": "Inspector Vikram screen-left third",
-      "action": "Vikram hesitates before answering.",
-      "characterCodes": [
-        "VIKRAM"
-      ],
-      "costumeCodes": [
-        "VIKRAM_LOOK_01"
-      ],
-      "propCodes": [],
-      "locationCode": "LOC_POLICE_STATION",
-      "durationSeconds": 4,
-      "dialogue": "VIKRAM: Correct.",
-      "sourceNotes": "'Vikram hesitates.'"
-    },
-    {
-      "code": "SH007_01",
-      "sceneCode": "SC007",
-      "needsImage": true,
-      "storyboardReason": "exact_composition",
-      "shotSize": "wide",
-      "cameraAngle": "eye level",
-      "lens": "32mm",
-      "camera": "static",
-      "composition": "The 2011 hospital corridor under fluorescent tubes: Young Ananya sits soaked on a bench in the foreground; behind the glass of the ward, Rohan lies on a hospital bed, face partly covered.",
-      "eyeline": "Young Ananya stares at the floor",
-      "screenPosition": "Young Ananya foreground screen-left on the bench, Rohan background screen-right through the glass",
-      "action": "Young Ananya waits outside the ward while Rohan lies unconscious behind the glass.",
-      "characterCodes": [
-        "ANANYA_YOUNG",
-        "ROHAN"
-      ],
-      "costumeCodes": [
-        "ANANYA_YOUNG_OUTFIT_01",
-        "ROHAN_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_HOSPITAL_BED"
-      ],
-      "locationCode": "LOC_HOSPITAL_CORRIDOR",
-      "durationSeconds": 5,
-      "characterStates": [
-        "ANANYA_YOUNG: clothes soaked, hair wet",
-        "ROHAN: unconscious on the hospital bed, face partially covered"
-      ],
-      "sourceNotes": "'Her clothes are soaked.'; 'Through the glass, a young man lies on a hospital bed.'; 'His face is partially covered'"
-    },
-    {
-      "code": "SH007_02",
-      "sceneCode": "SC007",
-      "needsImage": false,
-      "shotSize": "medium two-shot",
-      "cameraAngle": "slightly high, over the seated girl",
-      "lens": "40mm",
-      "camera": "static",
-      "composition": "The doctor stands over Young Ananya on the bench.",
-      "eyeline": "Doctor looks down at her; she looks up",
-      "screenPosition": "Doctor screen-right standing, Young Ananya screen-left seated",
-      "action": "A doctor approaches; he hesitates before saying 'He's being treated.'",
-      "characterCodes": [
-        "DOCTOR",
-        "ANANYA_YOUNG"
-      ],
-      "costumeCodes": [
-        "DOCTOR_LOOK_01",
-        "ANANYA_YOUNG_OUTFIT_01"
-      ],
-      "propCodes": [],
-      "locationCode": "LOC_HOSPITAL_CORRIDOR",
-      "durationSeconds": 6,
-      "dialogue": "DOCTOR: He's being treated."
-    },
-    {
-      "code": "SH008_01",
-      "sceneCode": "SC008",
-      "needsImage": false,
-      "shotSize": "medium",
-      "cameraAngle": "eye level",
-      "lens": "40mm",
-      "camera": "static",
-      "composition": "The kitchen at night under one overhead light; Meera at the old cupboard, Ananya watching from the table.",
-      "eyeline": "Meera looks into the cupboard; Ananya watches Meera",
-      "screenPosition": "Meera screen-left at the cupboard, Ananya screen-right",
-      "action": "Meera takes a photograph from an old cupboard.",
-      "characterCodes": [
-        "MEERA",
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "MEERA_LOOK_01",
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_KITCHEN_CUPBOARD",
-        "PROP_PHOTOGRAPH_OF_ROHAN_AND"
-      ],
-      "locationCode": "LOC_ANCESTRAL_HOUSE_KITCHEN",
-      "durationSeconds": 6,
-      "sourceNotes": "'Meera takes a photograph from an old cupboard'"
-    },
-    {
-      "code": "SH009_01",
-      "sceneCode": "SC009",
-      "needsImage": true,
-      "storyboardReason": "match_cut",
-      "matchCutWith": "SH004_03",
-      "shotSize": "medium wide",
-      "cameraAngle": "eye level, from the far side of the bridge",
-      "lens": "35mm",
-      "camera": "static",
-      "composition": "The same rainy bridge and the same night as SH004_03, seen from the other side: Rohan alone with his backpack in the headlight glare as a motorcycle speeds towards him; Young Rahul in the foreground, seeing it.",
-      "eyeline": "Young Rahul looks at Rohan; Rohan looks into the oncoming headlight",
-      "screenPosition": "Young Rahul foreground screen-left, Rohan background screen-right, motorcycle headlight from screen-right",
-      "action": "The instant before the speeding motorcycle reaches Rohan on the bridge; Young Rahul sees it happen.",
-      "characterCodes": [
-        "YOUNG_RAHUL",
-        "ROHAN"
-      ],
-      "costumeCodes": [
-        "YOUNG_RAHUL_LOOK_01",
-        "ROHAN_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_SPEEDING_MOTORCYCLE"
-      ],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 3,
-      "characterStates": [
-        "ROHAN: soaked, holding the small backpack",
-        "YOUNG_RAHUL: in the rain, hair and clothes wet"
-      ],
-      "sourceNotes": "'The earlier scene plays again, but this time from a different perspective'; Rohan hit by a motorcycle and fell into the river.",
-      "extras": [
-        "the motorcycle rider in a helmet, face hidden, seen against the headlight glare"
-      ]
-    },
-    {
-      "code": "SH009_02",
-      "sceneCode": "SC009",
-      "needsImage": false,
-      "shotSize": "medium",
-      "cameraAngle": "low angle from the riverbank",
-      "lens": "28mm",
-      "camera": "handheld",
-      "composition": "Young Rahul, soaked, drags Rohan up the muddy bank out of the river in the rain.",
-      "eyeline": "Young Rahul looks down at Rohan",
-      "screenPosition": "Young Rahul screen-left, Rohan screen-right on the ground",
-      "action": "Young Rahul pulls Rohan out of the river.",
-      "characterCodes": [
-        "YOUNG_RAHUL",
-        "ROHAN"
-      ],
-      "costumeCodes": [
-        "YOUNG_RAHUL_LOOK_01",
-        "ROHAN_LOOK_01"
-      ],
-      "propCodes": [],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 5,
-      "sourceNotes": "SC011: 'I was the person who pulled your brother out of the river.'"
-    },
-    {
-      "code": "SH010_01",
-      "sceneCode": "SC010",
-      "needsImage": false,
-      "shotSize": "medium close-up",
-      "cameraAngle": "eye level",
-      "lens": "50mm",
-      "camera": "static",
-      "composition": "Ananya alone at night in the ancestral house, the photograph of Rohan and the unknown woman in one hand, her phone in the other.",
-      "eyeline": "down at the photograph, then the phone",
-      "screenPosition": "Ananya centre-right, lamp screen-left",
-      "action": "Ananya compares the photograph with the number on her phone.",
-      "characterCodes": [
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_PHOTOGRAPH_OF_ROHAN_AND",
-        "PROP_ANANYA_PHONE"
-      ],
-      "locationCode": "LOC_ANCESTRAL_HOUSE",
-      "durationSeconds": 5
-    },
-    {
-      "code": "SH011_01",
-      "sceneCode": "SC011",
-      "needsImage": false,
-      "shotSize": "wide",
-      "cameraAngle": "eye level",
-      "lens": "28mm",
-      "camera": "static",
-      "composition": "The riverside bridge at night in the rain, present day; Ananya stands alone; a man walks out of the dark towards her.",
-      "eyeline": "Ananya looks towards the approaching man",
-      "screenPosition": "Ananya screen-left, Rahul approaching from screen-right background",
-      "action": "A mysterious man approaches Ananya on the bridge.",
-      "characterCodes": [
-        "ANANYA",
-        "VOICE"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01",
-        "VOICE_LOOK_01"
-      ],
-      "propCodes": [],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 5,
-      "sourceNotes": "'She stands in the rain'; 'A mysterious man'"
-    },
-    {
-      "code": "SH011_02",
-      "sceneCode": "SC011",
-      "needsImage": true,
-      "storyboardReason": "hero_shot",
-      "shotSize": "medium two-shot",
-      "cameraAngle": "eye level",
-      "lens": "40mm",
-      "camera": "slow push-in",
-      "composition": "Ananya and Rahul face each other on the wet bridge at night; Rahul holds out the photograph of Rohan and Rahul and Rohan's old phone.",
-      "eyeline": "Ananya stares at Rahul's face; Rahul looks at her",
-      "screenPosition": "Ananya screen-left facing screen-right, Rahul screen-right facing screen-left",
-      "action": "Rahul reveals he pulled Rohan out of the river; Ananya recognises him immediately.",
-      "characterCodes": [
-        "ANANYA",
-        "VOICE"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01",
-        "VOICE_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_PHOTOGRAPH_OF_ROHAN_AND_2",
-        "PROP_ROHAN_OLD_PHONE"
-      ],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 6,
-      "dialogue": "RAHUL: I was the person who pulled your brother out of the river.",
-      "characterStates": [
-        "VOICE: out in the rain at night, holding the photograph and Rohan's old phone"
-      ],
-      "sourceNotes": "'Ananya recognises him immediately.'"
-    },
-    {
-      "code": "SH011_03",
-      "sceneCode": "SC011",
-      "needsImage": false,
-      "shotSize": "close-up",
-      "cameraAngle": "eye level",
-      "lens": "85mm",
-      "camera": "static",
-      "composition": "Ananya in the rain, shaken.",
-      "eyeline": "screen-right at Rahul",
-      "screenPosition": "Ananya screen-left third",
-      "action": "Ananya asks: 'Then who called me?'",
-      "characterCodes": [
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_ANANYA_PHONE"
-      ],
-      "locationCode": "LOC_RIVERSIDE_BRIDGE",
-      "durationSeconds": 4,
-      "dialogue": "ANANYA: Then who called me?"
-    },
-    {
-      "code": "SH012_01",
-      "sceneCode": "SC012",
-      "needsImage": true,
-      "storyboardReason": "match_cut",
-      "matchCutWith": "SH001_04",
-      "shotSize": "medium close-up",
-      "cameraAngle": "eye level from across the desk",
-      "lens": "50mm",
-      "camera": "static",
-      "composition": "The same desk and framing as SH001_04, now in soft morning light: the framed childhood photograph upright in the foreground, Ananya behind it, her phone screen lit on the desk beside the laptop.",
-      "eyeline": "Ananya looks down at the lit phone",
-      "screenPosition": "photograph foreground screen-left, Ananya background screen-right",
-      "action": "Her phone screen lights up; Ananya smiles through her tears.",
-      "characterCodes": [
-        "ANANYA"
-      ],
-      "costumeCodes": [
-        "ANANYA_LOOK_01"
-      ],
-      "propCodes": [
-        "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH",
-        "PROP_ANANYA_PHONE",
-        "PROP_ANANYA_LAPTOP"
-      ],
-      "locationCode": "LOC_ANANYA_APARTMENT",
-      "durationSeconds": 5,
-      "sourceNotes": "'Her phone screen lights up'; 'Ananya smiles through her tears'; framed photo 'Turned upright on desk'"
-    }
-  ]
+ "version": "shotlist-v1",
+ "project": "PRJ_1147_CALL",
+ "source": "Stand-in for Rishi's step 6 shot list and storyboard plan, written from the script lines quoted in PRJ_1147_CALL-world-brief-rev57.md and the scene rows of PRJ_1147_CALL-world-handoff-rev57.json. Replace with Rishi's shot list when it exists.",
+ "storyboardRule": "WP4: draw a frame only for text in frame, match cuts, exact compositions and hero shots; every other shot goes to video from the references.",
+ "openQuestionsForRishi": [
+  "SC009 cuts from the bridge to the hospital ('The scene cuts to the hospital'), but the scene has one location (LOC_RIVERSIDE_BRIDGE). The hospital half needs its own scene or a second location before it can be shot.",
+  "SC010 and SC012: the exact words on Ananya's phone are inferred from the prop card (11:46 PM, 1 new voice message). Confirm the on-screen text.",
+  "SC002 location is INT/EXT; the doorway two-shot assumes Meera inside and Ananya outside on the step."
+ ],
+ "shots": [
+  {
+   "code": "SH001_01",
+   "sceneCode": "SC001",
+   "needsImage": false,
+   "shotSize": "wide",
+   "cameraAngle": "eye level",
+   "lens": "32mm",
+   "camera": "slow handheld drift towards the desk",
+   "composition": "Ananya at her desk under the lamp, crime photographs spread across it, rain streaking the dark window behind her.",
+   "eyeline": "down at the photographs",
+   "screenPosition": "Ananya centre-left at the desk, window screen-right",
+   "action": "Ananya studies the crime investigation photographs late at night while rain hits the windows.",
+   "characterCodes": [
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_CRIME_INVESTIGATION_PHOTOGRAPHS",
+    "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH"
+   ],
+   "locationCode": "LOC_ANANYA_APARTMENT",
+   "durationSeconds": 5,
+   "sourceNotes": "'Rain hits the windows'; 'A framed childhood photograph sits on her desk.'"
+  },
+  {
+   "code": "SH001_02",
+   "sceneCode": "SC001",
+   "needsImage": true,
+   "storyboardReason": "text_in_frame",
+   "textInFrame": "INCOMING CALL – UNKNOWN NUMBER, 11:46 PM",
+   "shotSize": "extreme close-up insert",
+   "cameraAngle": "top-down, slightly angled",
+   "lens": "100mm macro",
+   "camera": "locked off",
+   "composition": "Ananya's phone lying on the desk among the photographs, its screen lit and filling the centre of the frame, lamp glow on the glass.",
+   "eyeline": "no person; the screen faces the camera",
+   "screenPosition": "phone centre frame, photographs soft at the edges",
+   "action": "The phone screen lights up with an incoming call from an unknown number at 11:46 PM.",
+   "characterCodes": [],
+   "costumeCodes": [],
+   "propCodes": [
+    "PROP_ANANYA_PHONE",
+    "PROP_CRIME_INVESTIGATION_PHOTOGRAPHS"
+   ],
+   "locationCode": "LOC_ANANYA_APARTMENT",
+   "durationSeconds": 3,
+   "sourceNotes": "'INCOMING CALL – UNKNOWN NUMBER'; prop card: displays 11:46 PM",
+   "propPlacements": [
+    "PROP_ANANYA_PHONE: lying flat on the desk, screen up and lit, centre of the frame",
+    "PROP_CRIME_INVESTIGATION_PHOTOGRAPHS: spread on the desk around the phone"
+   ]
+  },
+  {
+   "code": "SH001_03",
+   "sceneCode": "SC001",
+   "needsImage": false,
+   "shotSize": "close-up",
+   "cameraAngle": "eye level",
+   "lens": "85mm",
+   "camera": "static",
+   "composition": "Ananya with the phone at her ear, lamp light on one side of her face.",
+   "eyeline": "off-screen left, unfocused, listening",
+   "screenPosition": "Ananya screen-right third, looking screen-left",
+   "action": "She hears a familiar male voice and freezes; her eyes fill.",
+   "characterCodes": [
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_ANANYA_PHONE"
+   ],
+   "locationCode": "LOC_ANANYA_APARTMENT",
+   "durationSeconds": 6,
+   "dialogue": "VOICE (V.O.) on the phone",
+   "sourceNotes": "'Then a familiar male voice.'"
+  },
+  {
+   "code": "SH001_04",
+   "sceneCode": "SC001",
+   "needsImage": true,
+   "storyboardReason": "hero_shot",
+   "shotSize": "medium close-up",
+   "cameraAngle": "eye level from across the desk",
+   "lens": "50mm",
+   "camera": "static",
+   "composition": "The framed childhood photograph stands on the desk close to the camera, filling the left third of the frame; Ananya sits behind it at screen-right, phone at her ear, looking at it.",
+   "eyeline": "Ananya looks down at the framed photograph",
+   "screenPosition": "photograph foreground screen-left, Ananya background screen-right",
+   "action": "Ananya looks at the childhood photograph of herself and Rohan while the voice speaks.",
+   "characterCodes": [
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH",
+    "PROP_ANANYA_PHONE"
+   ],
+   "locationCode": "LOC_ANANYA_APARTMENT",
+   "durationSeconds": 4,
+   "sourceNotes": "'A framed childhood photograph sits on her desk.'",
+   "focus": "The photograph is sharp; Ananya behind it is soft and slightly out of focus, still recognisable.",
+   "propPlacements": [
+    "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH: standing upright on the desk in the foreground, left third of the frame",
+    "PROP_ANANYA_PHONE: held at Ananya's ear"
+   ]
+  },
+  {
+   "code": "SH002_01",
+   "sceneCode": "SC002",
+   "needsImage": true,
+   "storyboardReason": "exact_composition",
+   "shotSize": "medium two-shot",
+   "cameraAngle": "eye level, from inside the house",
+   "lens": "35mm",
+   "camera": "static",
+   "composition": "Through the open front door of the ancestral house: Meera inside holding the door, Ananya outside on the step in afternoon daylight, the threshold between them.",
+   "eyeline": "Meera and Ananya look at each other",
+   "screenPosition": "Meera screen-left inside the door, Ananya screen-right outside on the step",
+   "action": "Meera opens the door and sees Ananya; she looks uncomfortable.",
+   "characterCodes": [
+    "MEERA",
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "MEERA_LOOK_01",
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [],
+   "locationCode": "LOC_ANCESTRAL_HOUSE",
+   "durationSeconds": 5,
+   "sourceNotes": "'Meera opens the door'; 'Meera looks uncomfortable'; 'looks older than she remembers'"
+  },
+  {
+   "code": "SH002_02",
+   "sceneCode": "SC002",
+   "needsImage": false,
+   "shotSize": "close-up",
+   "cameraAngle": "eye level",
+   "lens": "85mm",
+   "camera": "static",
+   "composition": "Meera at the door, guarded.",
+   "eyeline": "screen-right at Ananya",
+   "screenPosition": "Meera screen-left third",
+   "action": "Meera answers curtly and avoids the question about Rohan.",
+   "characterCodes": [
+    "MEERA"
+   ],
+   "costumeCodes": [
+    "MEERA_LOOK_01"
+   ],
+   "propCodes": [],
+   "locationCode": "LOC_ANCESTRAL_HOUSE",
+   "durationSeconds": 4,
+   "dialogue": "MEERA: Don't start this again."
+  },
+  {
+   "code": "SH003_01",
+   "sceneCode": "SC003",
+   "needsImage": false,
+   "shotSize": "wide",
+   "cameraAngle": "eye level from the doorway",
+   "lens": "28mm",
+   "camera": "slow push-in",
+   "composition": "Rohan's untouched bedroom in evening light: cricket bat against the wall, old schoolbooks, the cassette player on the desk; Ananya stepping in.",
+   "eyeline": "Ananya looks around the room",
+   "screenPosition": "Ananya screen-left entering, desk screen-right",
+   "action": "Ananya enters her brother's bedroom, which has not changed in fifteen years.",
+   "characterCodes": [
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_CRICKET_BAT",
+    "PROP_OLD_SCHOOLBOOKS",
+    "PROP_OLD_CASSETTE_PLAYER",
+    "PROP_ROHAN_DESK_DRAWER"
+   ],
+   "locationCode": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
+   "durationSeconds": 6
+  },
+  {
+   "code": "SH003_02",
+   "sceneCode": "SC003",
+   "needsImage": true,
+   "storyboardReason": "exact_composition",
+   "shotSize": "close-up insert over the shoulder",
+   "cameraAngle": "high angle looking down into the drawer",
+   "lens": "50mm",
+   "camera": "static",
+   "composition": "Over Ananya's shoulder into the open desk drawer; her hand lifts out the photograph of the two siblings.",
+   "eyeline": "Ananya looks down into the drawer",
+   "screenPosition": "Ananya's shoulder and hand screen-left foreground, open drawer centre",
+   "action": "Ananya finds the photograph of herself and Rohan in his desk drawer.",
+   "characterCodes": [
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_ROHAN_DESK_DRAWER",
+    "PROP_PHOTOGRAPH_OF_THE_TWO"
+   ],
+   "locationCode": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
+   "durationSeconds": 4,
+   "sourceNotes": "Prop card: 'Photograph of Ananya and Rohan in drawer'",
+   "propPlacements": [
+    "PROP_ROHAN_DESK_DRAWER: pulled open in Rohan's desk, below the camera",
+    "PROP_PHOTOGRAPH_OF_THE_TWO: being lifted out of the drawer in Ananya's hand"
+   ]
+  },
+  {
+   "code": "SH004_01",
+   "sceneCode": "SC004",
+   "needsImage": false,
+   "shotSize": "wide",
+   "cameraAngle": "eye level",
+   "lens": "28mm",
+   "camera": "tracking alongside",
+   "composition": "The riverside bridge at night in heavy rain; Young Ananya walking fast, Rohan following with his backpack.",
+   "eyeline": "Young Ananya looks ahead; Rohan looks at her",
+   "screenPosition": "Young Ananya screen-right ahead, Rohan screen-left behind",
+   "action": "Young Ananya storms away from home across the bridge; Rohan follows her holding a small backpack.",
+   "characterCodes": [
+    "ANANYA_YOUNG",
+    "ROHAN"
+   ],
+   "costumeCodes": [
+    "ANANYA_YOUNG_LOOK_01",
+    "ROHAN_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_ROHAN_SMALL_BACKPACK"
+   ],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 5,
+   "sourceNotes": "'follows her'; 'holding a small backpack'"
+  },
+  {
+   "code": "SH004_02",
+   "sceneCode": "SC004",
+   "needsImage": true,
+   "storyboardReason": "hero_shot",
+   "shotSize": "medium two-shot",
+   "cameraAngle": "eye level",
+   "lens": "40mm",
+   "camera": "handheld",
+   "composition": "Young Ananya and Rohan face each other on the wet bridge in the rain, close, both soaked; she has just pushed his hand away.",
+   "eyeline": "Young Ananya glares at Rohan; Rohan looks at her, hurt",
+   "screenPosition": "Young Ananya screen-left facing screen-right, Rohan screen-right facing screen-left",
+   "action": "Young Ananya shouts 'Stay out of my life!' at Rohan.",
+   "characterCodes": [
+    "ANANYA_YOUNG",
+    "ROHAN"
+   ],
+   "costumeCodes": [
+    "ANANYA_YOUNG_LOOK_01",
+    "ROHAN_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_ROHAN_SMALL_BACKPACK"
+   ],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 4,
+   "dialogue": "YOUNG ANANYA: Stay out of my life!",
+   "characterStates": [
+    "ANANYA_YOUNG: angry, hair and clothes wet from the rain",
+    "ROHAN: soaked, holding the small backpack"
+   ],
+   "propPlacements": [
+    "PROP_ROHAN_SMALL_BACKPACK: on Rohan's back, its straps over his shoulders"
+   ]
+  },
+  {
+   "code": "SH004_03",
+   "sceneCode": "SC004",
+   "needsImage": true,
+   "storyboardReason": "exact_composition",
+   "shotSize": "medium wide two-shot",
+   "cameraAngle": "eye level, from the road side of the bridge",
+   "lens": "35mm",
+   "camera": "static",
+   "composition": "Young Ananya and Rohan stand on the wet pavement at screen-left and centre, turned towards screen-right. At the right edge of the frame, very close, the front corner of the truck noses into the shot (one bright headlight and part of the painted cab visible, spray at its wheel); that headlight throws hard white light sideways across both their faces and wet clothes, the brightest thing in the frame. The bridge road and city lights are behind them.",
+   "eyeline": "both turn towards the passing headlights",
+   "screenPosition": "Young Ananya screen-left, Rohan screen-right, truck headlights crossing from screen-right",
+   "action": "The truck rolls past right beside them; its headlight lights their faces white for an instant.",
+   "characterCodes": [
+    "ANANYA_YOUNG",
+    "ROHAN"
+   ],
+   "costumeCodes": [
+    "ANANYA_YOUNG_LOOK_01",
+    "ROHAN_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_PASSING_TRUCK"
+   ],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 3,
+   "sourceNotes": "'A truck passes, briefly illuminating their faces.' SC009 replays this night from another perspective. Composition rewritten 2026-12-23 as concrete geometry: 'a truck passes between camera and the siblings' was rendered three times as a truck parked beside them. Restaged 2026-12-23: a truck crossing in front of the lens was rendered parked in 6 attempts; the story beat (headlights briefly light their faces) is kept. 2026-12-23 07:00: motion is shown by wheel spray and headlight glare, not blur (a still frame). 07:02: headlights can only light faces turned towards an oncoming truck; the truck-behind staging was physically impossible and QC correctly failed it. 2026-12-23 v8: truck front cropped at the frame edge, close, so its light can physically reach their faces (v5-v7 kept the truck distant).",
+   "extras": [
+    "the truck driver, an unlit shape in the cab, face not visible"
+   ],
+   "propPlacements": [
+    "PROP_PASSING_TRUCK: on the road at the right edge of the frame, its front corner and one headlight nosing in, very close"
+   ]
+  },
+  {
+   "code": "SH004_04",
+   "sceneCode": "SC004",
+   "needsImage": false,
+   "shotSize": "wide",
+   "cameraAngle": "eye level",
+   "lens": "35mm",
+   "camera": "static",
+   "composition": "Rohan alone on the bridge in the rain, the backpack in his hand, Young Ananya gone.",
+   "eyeline": "Rohan looks after her, screen-left",
+   "screenPosition": "Rohan centre",
+   "action": "Rohan remains standing in the rain.",
+   "characterCodes": [
+    "ROHAN"
+   ],
+   "costumeCodes": [
+    "ROHAN_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_ROHAN_SMALL_BACKPACK"
+   ],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 4,
+   "sourceNotes": "'Rohan remains standing in the rain.'"
+  },
+  {
+   "code": "SH005_01",
+   "sceneCode": "SC005",
+   "needsImage": false,
+   "shotSize": "medium two-shot",
+   "cameraAngle": "eye level",
+   "lens": "35mm",
+   "camera": "static",
+   "composition": "Rohan's bedroom at night; Meera stands at the doorway, Ananya inside the room facing her.",
+   "eyeline": "Ananya looks at Meera; Meera looks away",
+   "screenPosition": "Meera screen-right in the doorway, Ananya screen-left in the room",
+   "action": "Ananya confronts her mother; Meera looks away.",
+   "characterCodes": [
+    "ANANYA",
+    "MEERA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01",
+    "MEERA_LOOK_01"
+   ],
+   "propCodes": [],
+   "locationCode": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
+   "durationSeconds": 6,
+   "sourceNotes": "'Her mother stands at the doorway'; 'Meera looks away'"
+  },
+  {
+   "code": "SH005_02",
+   "sceneCode": "SC005",
+   "needsImage": false,
+   "shotSize": "close-up",
+   "cameraAngle": "eye level",
+   "lens": "85mm",
+   "camera": "static",
+   "composition": "Meera in the doorway, tears starting.",
+   "eyeline": "down and away",
+   "screenPosition": "Meera centre",
+   "action": "Meera starts crying and admits Rohan recovered and left the hospital.",
+   "characterCodes": [
+    "MEERA"
+   ],
+   "costumeCodes": [
+    "MEERA_LOOK_01"
+   ],
+   "propCodes": [],
+   "locationCode": "LOC_ANCESTRAL_HOUSE_ROHAN_BEDROOM",
+   "durationSeconds": 6,
+   "dialogue": "MEERA: He recovered. He left the hospital."
+  },
+  {
+   "code": "SH006_01",
+   "sceneCode": "SC006",
+   "needsImage": false,
+   "shotSize": "medium two-shot",
+   "cameraAngle": "eye level",
+   "lens": "35mm",
+   "camera": "static",
+   "composition": "Across a desk in the police station: Inspector Vikram opens an old case file; Ananya opposite.",
+   "eyeline": "Vikram looks at the file; Ananya watches him",
+   "screenPosition": "Inspector Vikram screen-left behind the desk, Ananya screen-right",
+   "action": "Retired Inspector Vikram opens an old case file.",
+   "characterCodes": [
+    "VIKRAM",
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "VIKRAM_LOOK_01",
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_ROHAN_CASE_FILE"
+   ],
+   "locationCode": "LOC_POLICE_STATION",
+   "durationSeconds": 5,
+   "sourceNotes": "'He opens an old case file.'"
+  },
+  {
+   "code": "SH006_02",
+   "sceneCode": "SC006",
+   "needsImage": true,
+   "storyboardReason": "exact_composition",
+   "shotSize": "close-up insert",
+   "cameraAngle": "high angle onto the desk",
+   "lens": "65mm",
+   "camera": "static",
+   "composition": "The open case file on the desk with the witness statement on top; Vikram's hand rests on the page.",
+   "eyeline": "no face in frame",
+   "screenPosition": "case file centre, Vikram's hand screen-left",
+   "action": "Vikram lays the witness statement from Rohan's case file in front of Ananya.",
+   "characterCodes": [],
+   "costumeCodes": [],
+   "propCodes": [
+    "PROP_ROHAN_CASE_FILE",
+    "PROP_WITNESS_STATEMENT"
+   ],
+   "locationCode": "LOC_POLICE_STATION",
+   "durationSeconds": 3,
+   "propPlacements": [
+    "PROP_ROHAN_CASE_FILE: lying open on the desk",
+    "PROP_WITNESS_STATEMENT: on top of the open case file, under Vikram's hand"
+   ]
+  },
+  {
+   "code": "SH006_03",
+   "sceneCode": "SC006",
+   "needsImage": false,
+   "shotSize": "close-up",
+   "cameraAngle": "eye level",
+   "lens": "85mm",
+   "camera": "static",
+   "composition": "Vikram behind the desk, uneasy.",
+   "eyeline": "screen-right towards Ananya, then down",
+   "screenPosition": "Inspector Vikram screen-left third",
+   "action": "Vikram hesitates before answering.",
+   "characterCodes": [
+    "VIKRAM"
+   ],
+   "costumeCodes": [
+    "VIKRAM_LOOK_01"
+   ],
+   "propCodes": [],
+   "locationCode": "LOC_POLICE_STATION",
+   "durationSeconds": 4,
+   "dialogue": "VIKRAM: Correct.",
+   "sourceNotes": "'Vikram hesitates.'"
+  },
+  {
+   "code": "SH007_01",
+   "sceneCode": "SC007",
+   "needsImage": true,
+   "storyboardReason": "exact_composition",
+   "shotSize": "wide",
+   "cameraAngle": "eye level",
+   "lens": "32mm",
+   "camera": "static",
+   "composition": "The 2011 hospital corridor under fluorescent tubes: Young Ananya sits soaked on a bench in the foreground; behind the glass of the ward, Rohan lies on a hospital bed, face partly covered.",
+   "eyeline": "Young Ananya stares at the floor",
+   "screenPosition": "Young Ananya foreground screen-left on the bench, Rohan background screen-right through the glass",
+   "action": "Young Ananya waits outside the ward while Rohan lies unconscious behind the glass.",
+   "characterCodes": [
+    "ANANYA_YOUNG",
+    "ROHAN"
+   ],
+   "costumeCodes": [
+    "ANANYA_YOUNG_OUTFIT_01",
+    "ROHAN_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_HOSPITAL_BED"
+   ],
+   "locationCode": "LOC_HOSPITAL_CORRIDOR",
+   "durationSeconds": 5,
+   "characterStates": [
+    "ANANYA_YOUNG: clothes soaked, hair wet",
+    "ROHAN: unconscious on the hospital bed, face partially covered"
+   ],
+   "sourceNotes": "'Her clothes are soaked.'; 'Through the glass, a young man lies on a hospital bed.'; 'His face is partially covered'",
+   "propPlacements": [
+    "PROP_HOSPITAL_BED: inside the ward behind the glass, Rohan lying on it"
+   ]
+  },
+  {
+   "code": "SH007_02",
+   "sceneCode": "SC007",
+   "needsImage": false,
+   "shotSize": "medium two-shot",
+   "cameraAngle": "slightly high, over the seated girl",
+   "lens": "40mm",
+   "camera": "static",
+   "composition": "The doctor stands over Young Ananya on the bench.",
+   "eyeline": "Doctor looks down at her; she looks up",
+   "screenPosition": "Doctor screen-right standing, Young Ananya screen-left seated",
+   "action": "A doctor approaches; he hesitates before saying 'He's being treated.'",
+   "characterCodes": [
+    "DOCTOR",
+    "ANANYA_YOUNG"
+   ],
+   "costumeCodes": [
+    "DOCTOR_LOOK_01",
+    "ANANYA_YOUNG_OUTFIT_01"
+   ],
+   "propCodes": [],
+   "locationCode": "LOC_HOSPITAL_CORRIDOR",
+   "durationSeconds": 6,
+   "dialogue": "DOCTOR: He's being treated."
+  },
+  {
+   "code": "SH008_01",
+   "sceneCode": "SC008",
+   "needsImage": false,
+   "shotSize": "medium",
+   "cameraAngle": "eye level",
+   "lens": "40mm",
+   "camera": "static",
+   "composition": "The kitchen at night under one overhead light; Meera at the old cupboard, Ananya watching from the table.",
+   "eyeline": "Meera looks into the cupboard; Ananya watches Meera",
+   "screenPosition": "Meera screen-left at the cupboard, Ananya screen-right",
+   "action": "Meera takes a photograph from an old cupboard.",
+   "characterCodes": [
+    "MEERA",
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "MEERA_LOOK_01",
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_KITCHEN_CUPBOARD",
+    "PROP_PHOTOGRAPH_OF_ROHAN_AND"
+   ],
+   "locationCode": "LOC_ANCESTRAL_HOUSE_KITCHEN",
+   "durationSeconds": 6,
+   "sourceNotes": "'Meera takes a photograph from an old cupboard'"
+  },
+  {
+   "code": "SH009_01",
+   "sceneCode": "SC009",
+   "needsImage": true,
+   "storyboardReason": "match_cut",
+   "matchCutWith": "SH004_03",
+   "shotSize": "medium wide",
+   "cameraAngle": "eye level, from the far side of the bridge",
+   "lens": "35mm",
+   "camera": "static",
+   "composition": "The same rainy bridge and the same night as SH004_03, seen from the other side: Rohan alone with his backpack in the headlight glare as a motorcycle speeds towards him; Young Rahul in the foreground, seeing it.",
+   "eyeline": "Young Rahul looks at Rohan; Rohan looks into the oncoming headlight",
+   "screenPosition": "Young Rahul foreground screen-left, Rohan background screen-right, motorcycle headlight from screen-right",
+   "action": "The instant before the speeding motorcycle reaches Rohan on the bridge; Young Rahul sees it happen.",
+   "characterCodes": [
+    "YOUNG_RAHUL",
+    "ROHAN"
+   ],
+   "costumeCodes": [
+    "YOUNG_RAHUL_LOOK_01",
+    "ROHAN_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_SPEEDING_MOTORCYCLE"
+   ],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 3,
+   "characterStates": [
+    "ROHAN: soaked, holding the small backpack",
+    "YOUNG_RAHUL: in the rain, hair and clothes wet"
+   ],
+   "sourceNotes": "'The earlier scene plays again, but this time from a different perspective'; Rohan hit by a motorcycle and fell into the river.",
+   "extras": [
+    "the motorcycle rider in a helmet, face hidden, seen against the headlight glare"
+   ],
+   "propPlacements": [
+    "PROP_SPEEDING_MOTORCYCLE: on the bridge road, speeding towards Rohan, its headlight glaring"
+   ]
+  },
+  {
+   "code": "SH009_02",
+   "sceneCode": "SC009",
+   "needsImage": false,
+   "shotSize": "medium",
+   "cameraAngle": "low angle from the riverbank",
+   "lens": "28mm",
+   "camera": "handheld",
+   "composition": "Young Rahul, soaked, drags Rohan up the muddy bank out of the river in the rain.",
+   "eyeline": "Young Rahul looks down at Rohan",
+   "screenPosition": "Young Rahul screen-left, Rohan screen-right on the ground",
+   "action": "Young Rahul pulls Rohan out of the river.",
+   "characterCodes": [
+    "YOUNG_RAHUL",
+    "ROHAN"
+   ],
+   "costumeCodes": [
+    "YOUNG_RAHUL_LOOK_01",
+    "ROHAN_LOOK_01"
+   ],
+   "propCodes": [],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 5,
+   "sourceNotes": "SC011: 'I was the person who pulled your brother out of the river.'"
+  },
+  {
+   "code": "SH010_01",
+   "sceneCode": "SC010",
+   "needsImage": false,
+   "shotSize": "medium close-up",
+   "cameraAngle": "eye level",
+   "lens": "50mm",
+   "camera": "static",
+   "composition": "Ananya alone at night in the ancestral house, the photograph of Rohan and the unknown woman in one hand, her phone in the other.",
+   "eyeline": "down at the photograph, then the phone",
+   "screenPosition": "Ananya centre-right, lamp screen-left",
+   "action": "Ananya compares the photograph with the number on her phone.",
+   "characterCodes": [
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_PHOTOGRAPH_OF_ROHAN_AND",
+    "PROP_ANANYA_PHONE"
+   ],
+   "locationCode": "LOC_ANCESTRAL_HOUSE",
+   "durationSeconds": 5
+  },
+  {
+   "code": "SH011_01",
+   "sceneCode": "SC011",
+   "needsImage": false,
+   "shotSize": "wide",
+   "cameraAngle": "eye level",
+   "lens": "28mm",
+   "camera": "static",
+   "composition": "The riverside bridge at night in the rain, present day; Ananya stands alone; a man walks out of the dark towards her.",
+   "eyeline": "Ananya looks towards the approaching man",
+   "screenPosition": "Ananya screen-left, Rahul approaching from screen-right background",
+   "action": "A mysterious man approaches Ananya on the bridge.",
+   "characterCodes": [
+    "ANANYA",
+    "VOICE"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01",
+    "VOICE_LOOK_01"
+   ],
+   "propCodes": [],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 5,
+   "sourceNotes": "'She stands in the rain'; 'A mysterious man'"
+  },
+  {
+   "code": "SH011_02",
+   "sceneCode": "SC011",
+   "needsImage": true,
+   "storyboardReason": "hero_shot",
+   "shotSize": "medium two-shot",
+   "cameraAngle": "eye level",
+   "lens": "40mm",
+   "camera": "slow push-in",
+   "composition": "Ananya and Rahul face each other on the wet bridge at night; Rahul holds out the photograph of Rohan and Rahul and Rohan's old phone.",
+   "eyeline": "Ananya stares at Rahul's face; Rahul looks at her",
+   "screenPosition": "Ananya screen-left facing screen-right, Rahul screen-right facing screen-left",
+   "action": "Rahul reveals he pulled Rohan out of the river; Ananya recognises him immediately.",
+   "characterCodes": [
+    "ANANYA",
+    "VOICE"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01",
+    "VOICE_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_PHOTOGRAPH_OF_ROHAN_AND_2",
+    "PROP_ROHAN_OLD_PHONE"
+   ],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 6,
+   "dialogue": "RAHUL: I was the person who pulled your brother out of the river.",
+   "characterStates": [
+    "VOICE: out in the rain at night, holding the photograph and Rohan's old phone"
+   ],
+   "sourceNotes": "'Ananya recognises him immediately.'",
+   "propPlacements": [
+    "PROP_PHOTOGRAPH_OF_ROHAN_AND_2: held out in Rahul's hand towards Ananya",
+    "PROP_ROHAN_OLD_PHONE: held out in Rahul's other hand beside the photograph"
+   ]
+  },
+  {
+   "code": "SH011_03",
+   "sceneCode": "SC011",
+   "needsImage": false,
+   "shotSize": "close-up",
+   "cameraAngle": "eye level",
+   "lens": "85mm",
+   "camera": "static",
+   "composition": "Ananya in the rain, shaken.",
+   "eyeline": "screen-right at Rahul",
+   "screenPosition": "Ananya screen-left third",
+   "action": "Ananya asks: 'Then who called me?'",
+   "characterCodes": [
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_ANANYA_PHONE"
+   ],
+   "locationCode": "LOC_RIVERSIDE_BRIDGE",
+   "durationSeconds": 4,
+   "dialogue": "ANANYA: Then who called me?"
+  },
+  {
+   "code": "SH012_01",
+   "sceneCode": "SC012",
+   "needsImage": true,
+   "storyboardReason": "match_cut",
+   "matchCutWith": "SH001_04",
+   "shotSize": "medium close-up",
+   "cameraAngle": "eye level from across the desk",
+   "lens": "50mm",
+   "camera": "static",
+   "composition": "The same desk and framing as SH001_04, now in soft morning light: the framed childhood photograph upright in the foreground, Ananya behind it, her phone screen lit on the desk beside the laptop.",
+   "eyeline": "Ananya looks down at the lit phone",
+   "screenPosition": "photograph foreground screen-left, Ananya background screen-right",
+   "action": "Her phone screen lights up; Ananya smiles through her tears.",
+   "characterCodes": [
+    "ANANYA"
+   ],
+   "costumeCodes": [
+    "ANANYA_LOOK_01"
+   ],
+   "propCodes": [
+    "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH",
+    "PROP_ANANYA_PHONE",
+    "PROP_ANANYA_LAPTOP"
+   ],
+   "locationCode": "LOC_ANANYA_APARTMENT",
+   "durationSeconds": 5,
+   "sourceNotes": "'Her phone screen lights up'; 'Ananya smiles through her tears'; framed photo 'Turned upright on desk'",
+   "propPlacements": [
+    "PROP_FRAMED_CHILDHOOD_PHOTOGRAPH: standing upright on the desk in the foreground",
+    "PROP_ANANYA_PHONE: lying on the desk beside the laptop, screen lit",
+    "PROP_ANANYA_LAPTOP: on the desk beside the phone"
+   ]
+  }
+ ]
 }

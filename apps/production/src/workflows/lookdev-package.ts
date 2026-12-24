@@ -1,3 +1,4 @@
+import { imagedCharacters } from "../look/cast.ts";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { readEffectiveQcReport } from "../qc/authoritative-qc.ts";
@@ -57,7 +58,7 @@ export function summarizeLookDevPackage(store: FileAssetStore, project: ProjectF
   const needsPerson: string[] = [];
   const assetIds: string[] = [];
 
-  for (const character of project.characters) {
+  for (const character of imagedCharacters(project)) {
     const design = selectedDesign(store, project.projectId, character.code, project);
     if (!design || !packageAssetQualifiesForProject(store, project, design)) {
       blockers.push(`${character.code}: missing QC-pass character design.`);
@@ -158,7 +159,7 @@ export function recordLookDevG1IfReady(store: FileAssetStore, project: ProjectFi
   const trimmed = reviewer.trim();
   if (trimmed.length < 2) return false;
   if (isLastLetterProject(project.projectId)) {
-    if (project.characters.some((character) => !characterReferenceGateComplete(store, project, character.code))) return false;
+    if (imagedCharacters(project).some((character) => !characterReferenceGateComplete(store, project, character.code))) return false;
   }
   const pkg = summarizeLookDevPackage(store, project);
   if (!pkg.complete) return false;

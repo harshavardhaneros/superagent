@@ -36,13 +36,15 @@ export interface BudgetPolicy {
 
 /** Ledger caps: explicit development project policy when EROS_DEVELOPMENT_MODE is enabled. */
 export function ledgerPolicy(config: PipelineConfig, projectId: string): BudgetPolicy {
-  const fullLookDev = process.env.EROS_PRJ_1147_FULL_LOOKDEV === "1" || process.env.EROS_FULL_LOOKDEV_UNCAPPED === "1";
-  if (fullLookDev && projectId === "PRJ_1147_CALL") {
-    const totalUsd = process.env.EROS_PRJ_1147_BUDGET_USD?.trim() || "500.00000000";
-    const maxCalls = Number(process.env.EROS_PRJ_1147_MAX_CALLS ?? 2500);
+  const fullLookDev = process.env.EROS_FULL_LOOKDEV === "1" || process.env.EROS_PRJ_1147_FULL_LOOKDEV === "1" || process.env.EROS_FULL_LOOKDEV_UNCAPPED === "1";
+  // Development look-dev run, any project (no budget cap for now; every call is still costed in the ledger).
+  if (fullLookDev) {
+    const totalUsd = (process.env.EROS_LOOKDEV_BUDGET_USD ?? process.env.EROS_PRJ_1147_BUDGET_USD)?.trim() || "500.00000000";
+    const maxCalls = Number(process.env.EROS_LOOKDEV_MAX_CALLS ?? process.env.EROS_PRJ_1147_MAX_CALLS ?? 2500);
     return { totalUsd, maxCalls, maxPerCallUsd: config.maxPerCallUsd };
   }
-  if (config.developmentMode && (projectId === "THE_LAST_LETTER" || projectId === "PRJ_1147_CALL")) {
+  // Development mode applies to every project (it used to name two projects).
+  if (config.developmentMode) {
     return { totalUsd: config.devBudgetUsd, maxCalls: config.devMaxCalls, maxPerCallUsd: config.maxPerCallUsd };
   }
   return { totalUsd: config.projectBudgetUsd, maxCalls: config.maxCalls, maxPerCallUsd: config.maxPerCallUsd };

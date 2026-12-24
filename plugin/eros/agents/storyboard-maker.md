@@ -15,7 +15,7 @@ tools: Read, Bash, Skill
 1. Check shot-list QC. The run logs `shot_list_qc`; it must have `ok: true` and no errors. If there are errors, hand back to `shot-planner`.
 2. Run pass 1 (normal shots), then pass 2 (match cuts, which need their partner frame). The runner does both. Paid, with go-ahead:
    ```
-   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/prj-1147-fresh-grid-run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage storyboard [--only SH001_02,SH004_02]
+   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage storyboard [--only SH001_02,SH004_02]
    ```
 3. QC: `storyboard_frame` (`storyboard_v1`). The must-pass rows are:
    - shot size, composition, screen positions, action, people count;
@@ -29,7 +29,7 @@ tools: Read, Bash, Skill
    - **Colour off:** the close-shot colour-match line.
    - **A person QC calls "extra":** name them in `extras` on the shot card.
 
-   Write the fix into the recipe or the shot card with a test. Mark the old attempts superseded. Then re-run only that shot.
+   Write the fix as a **prompt note** for that shot (`scripts/production/prompt-note.ts`, see `Skill(eros:prompt-image)` "four levels"). If the card itself is wrong, hand the card change to `shot-planner`. Never edit code or recipes during a run. Then re-run only that shot. After 2 rounds of notes, report it with the evidence.
 
 ## Report
 

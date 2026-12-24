@@ -1,3 +1,4 @@
+import { imagedCharacters } from "../look/cast.ts";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { readEffectiveQcReport } from "../qc/authoritative-qc.ts";
@@ -12,6 +13,7 @@ const VIEWS = ["front", "three_quarter", "back", "profile"] as const;
 
 /** Reference views required for look-dev (Blue Hour uses true left/right profiles). */
 export function referenceViewsForProject(project: ProjectFixture): readonly string[] {
+  if (project.referenceViews?.length) return project.referenceViews;
   if (project.projectId === "THE_BLUE_HOUR") {
     return ["front", "three_quarter", "profile_left", "profile_right", "back"];
   }
@@ -34,9 +36,9 @@ export function characterReferenceGateComplete(store: FileAssetStore, project: P
 function recordLastLetterG1IfReady(store: FileAssetStore, project: ProjectFixture, reviewer: string): boolean {
   if (lookDevHumanGate(project) === "g1_only") return false;
   if (!isLastLetterProject(project.projectId)) return false;
-  if (project.characters.some((character) => !characterReferenceGateComplete(store, project, character.code))) return false;
+  if (imagedCharacters(project).some((character) => !characterReferenceGateComplete(store, project, character.code))) return false;
   const assetIds: string[] = [];
-  for (const character of project.characters) {
+  for (const character of imagedCharacters(project)) {
     const design = selectedDesign(store, project.projectId, character.code, project)!;
     assetIds.push(...sheetViews(store, project.projectId, character.code, design, project).map((view) => view.assetId));
   }
@@ -241,7 +243,7 @@ export function referenceLibraryReady(store: FileAssetStore, project: ProjectFix
   }
   if (lookDevHumanGate(project) === "g1_only") {
     if (isLastLetterProject(project.projectId)) {
-      const allRefs = project.characters.every((character) => characterReferenceGateComplete(store, project, character.code));
+      const allRefs = imagedCharacters(project).every((character) => characterReferenceGateComplete(store, project, character.code));
       if (!allRefs) {
         return { ready: false, reason: "Every character must complete reference QC gates before expressions." };
       }

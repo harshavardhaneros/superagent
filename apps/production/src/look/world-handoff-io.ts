@@ -15,7 +15,11 @@ export interface WorldHandoffValidationResult {
 }
 
 export function parseWorldHandoffJson(raw: unknown): WorldHandoffValidationResult {
-  const parsed = worldHandoffSchema.safeParse(raw);
+  // Module 1 exports wrap the hand-off as { "handoff": { ... } } (The Last Signal, rev 15); rev57 was bare.
+  const body = raw && typeof raw === "object" && !Array.isArray(raw) && "handoff" in raw && !("version" in raw)
+    ? (raw as { handoff: unknown }).handoff
+    : raw;
+  const parsed = worldHandoffSchema.safeParse(body);
   if (!parsed.success) {
     return {
       ok: false,

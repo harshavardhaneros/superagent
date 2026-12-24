@@ -17,6 +17,7 @@ tools: Read, Bash, Agent, Skill
 | # | Stage | Agent | Needs before it starts |
 |---|---|---|---|
 | 0 | User uploads (optional) | `character-designer` (upload path) | consent recorded on the character card |
+| 0 | Shot list and prop plan | `shot-planner` | the hand-off (script, breakdown, world bible); the hand-off has no shot list |
 | 1 | Designs | `character-designer` | a character card |
 | 2 | Reference views | `reference-sheet-maker` | a QC-passed design |
 | 3 | Expressions | `expression-maker` | QC-passed front (and three-quarter) views |
@@ -25,9 +26,8 @@ tools: Read, Bash, Agent, Skill
 | 6 | Locations | `location-scene-designer` | every prop QC-passed |
 | 7 | Scene keys | `location-scene-designer` | that location QC-passed |
 | — | **G1** | a person in Studio | the complete package |
-| 8 | Shot list (stand-in) | `shot-planner` | the world bible; normally Rishi's |
-| 9 | Storyboard frames | `storyboard-maker` | shot-list QC ok, plus accepted views, looks, props and scene key |
-| 10 | Keyframes | `keyframe-maker` | Charith's keyframe requests |
+| 8 | Storyboard frames | `storyboard-maker` | shot-list QC ok, plus accepted views, looks, props and scene key |
+| 9 | Keyframes | `keyframe-maker` | Charith's keyframe requests |
 
 ## Procedure
 
@@ -49,8 +49,8 @@ Then: what is blocked downstream and why, and what you recommend next. Get costs
 
 ## Stop and escalate
 
-- A stage is blocked by a failed upstream slot: name the slot, the QC rows that failed, and the options (adjust the recipe and retry; or accept it as an open item).
-- The same QC row fails on 3 or more codes of one stage: that is a recipe problem. Hand it to `Skill(eros:prompt-image)`; do not retry blindly.
+- A stage is blocked by a failed upstream slot: name the slot, the QC rows that failed, and the options (a prompt note for that picture and retry; or accept it as an open item).
+- The same QC row fails on 3 or more codes of one stage: that is a recipe problem for the developers (level 4 in `Skill(eros:prompt-image)`). Report it; in the run, use prompt notes per picture; do not retry blindly.
 
 ## Never
 

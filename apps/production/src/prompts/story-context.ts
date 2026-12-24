@@ -23,7 +23,7 @@ export type StoryContext = {
 
 const INDIAN_PLACES = /\b(mumbai|delhi|bengaluru|bangalore|kolkata|chennai|hyderabad|pune|india|indian|kerala|goa)\b/i;
 
-function sceneEra(scene: ProjectFixture["scenes"][number]): Era | undefined {
+export function sceneEra(scene: ProjectFixture["scenes"][number]): Era | undefined {
   const text = `${scene.purpose ?? ""} ${scene.continuityNotes ?? ""}`;
   if (/FLASHBACK/i.test(text)) return "flashback";
   if (/\bPRESENT\b/i.test(text)) return "present";
@@ -33,9 +33,14 @@ function sceneEra(scene: ProjectFixture["scenes"][number]): Era | undefined {
 /** The flashback year and how many years earlier it is, read from the project's period text. */
 export function storyYears(project: ProjectFixture): { flashbackYear?: number; gapYears?: number; presentYear?: number } {
   const period = `${project.period ?? ""} ${project.synopsis ?? ""}`;
-  const flashbackYear = Number(/\b(19|20)\d{2}\b/.exec(period)?.[0]) || undefined;
   const gapYears = Number(/(\d{1,2})\s+years?\s+(earlier|ago|before)/i.exec(period)?.[1]) || undefined;
-  return { flashbackYear, gapYears, presentYear: flashbackYear && gapYears ? flashbackYear + gapYears : undefined };
+  // A year next to "present day" is the present ("Present day, 2026"); a year next to "flashback" is the flashback
+  // ("2011 flashbacks"). The first year in the text is not always the flashback (The Last Signal, 2026-12-23).
+  const present = Number(/present[- ]day[^0-9]{0,12}((?:19|20)\d{2})(?!\s*flashback)/i.exec(period)?.[1]) || undefined;
+  const flash = Number(/((?:19|20)\d{2})\s+flashbacks?/i.exec(period)?.[1] ?? /flashbacks?[^0-9.]{0,20}((?:19|20)\d{2})/i.exec(period)?.[1]) || undefined;
+  const flashbackYear = flash ?? (present && gapYears ? present - gapYears : undefined);
+  const presentYear = present ?? (flashbackYear && gapYears ? flashbackYear + gapYears : undefined);
+  return { flashbackYear, gapYears, presentYear };
 }
 
 function eraOf(project: ProjectFixture, sceneCodes: string[]): Era | "both" | undefined {
@@ -53,7 +58,7 @@ export function placeLine(project: ProjectFixture): string {
   if (!setting) return "";
   const indian = INDIAN_PLACES.test(`${setting} ${project.synopsis ?? ""}`);
   return indian
-    ? `Setting: ${setting}, India. Every object, document, vehicle, sign, road marking and building is Indian, not American or British.`
+    ? `Setting: ${/\bIndia\b/i.test(setting) ? setting : `${setting}, India`}. Every object, document, vehicle, sign, road marking and building is Indian, not American or British.`
     : `Setting: ${setting}.`;
 }
 
@@ -134,4 +139,36 @@ export function sceneStoryContext(project: ProjectFixture, scene: ProjectFixture
   const era = sceneEra(scene);
   const lines = [placeLine(project), eraLine(project, era)].filter(Boolean);
   return { promptLines: lines, expected: lines.join(" "), era };
+}
+
+/**
+ * Which of a prop's written states hold in this shot. States are free text from the world hand-off, e.g.
+ * "red glass has one long crack from SC005 onward (whole before that)", "whole in the flashback",
+ * "cracked and still burning in the last shot". A state with no scene cue is not applied.
+ */
+export function propStatesForShot(project: ProjectFixture, prop: ProjectFixture["props"][number], shot: { code: string; sceneCode: string }): string[] {
+  const order = project.scenes.map((s) => s.code);
+  const at = order.indexOf(shot.sceneCode);
+  const scene = project.scenes.find((s) => s.code === shot.sceneCode);
+  const flashback = scene ? sceneEra(scene) === "flashback" : false;
+  const lastShot = project.shots.at(-1)?.code === shot.code;
+  const out: string[] = [];
+  for (const raw of prop.sceneStates ?? []) {
+    const state = raw.trim();
+    const from = state.match(/\bfrom (SC\d+)\b(?: onwards?)?/i);
+    const until = state.match(/\b(?:until|before) (SC\d+)\b/i);
+    const named = [...state.matchAll(/\bSC\d+\b/g)].map((m) => m[0]);
+    let applies: boolean | undefined;
+    if (/\bin the flashback\b/i.test(state)) applies = flashback;
+    else if (/\b(in )?the last shot\b|\bfinal shot\b/i.test(state)) applies = lastShot;
+    else if (from && at >= 0) {
+      const start = order.indexOf(from[1]!);
+      applies = start >= 0 && at >= start && !flashback;
+    } else if (until && at >= 0) applies = at < order.indexOf(until[1]!);
+    else if (named.length) applies = named.includes(shot.sceneCode);
+    if (!applies) continue;
+    // Keep the state itself, not the bookkeeping: "(whole before that)" and the scene cue go.
+    out.push(state.replace(/\s*\([^)]*before that[^)]*\)/i, "").replace(/\s*\bfrom SC\d+ onwards?\b/i, "").replace(/\s*\bin the (last|final) shot\b/i, "").trim());
+  }
+  return out;
 }

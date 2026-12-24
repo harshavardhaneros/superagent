@@ -6,7 +6,7 @@ description: Draw storyboard frames for the shots the shot list marks needsImage
 
 Draw the frames the shot list marks, or one shot:
 
-`EROS_OUTPUT_ROOT=<run root> node --experimental-strip-types scripts/production/prj-1147-fresh-grid-run.ts --confirm-paid --stage storyboard [--only SH004_02]`
+`EROS_OUTPUT_ROOT=<run root> node --experimental-strip-types scripts/production/run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage storyboard [--only SH004_02]`
 
 - The shot list is checked first (`validateShotList`); a failing shot list draws nothing.
 - Frames that are not match cuts are drawn first, then match cuts.

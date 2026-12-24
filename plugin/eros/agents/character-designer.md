@@ -20,10 +20,15 @@ tools: Read, Bash, Skill
    - **Design path.** Use N = 3 for a hero (on screen in 3 or more scenes and not a variant), otherwise N = 1.
 3. Run the stage (paid, only with the user's go-ahead):
    ```
-   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/prj-1147-fresh-grid-run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage designs --only <CODE>
+   EROS_OUTPUT_ROOT=<output root> node --experimental-strip-types scripts/production/run.ts --confirm-paid --fixture fixtures/<PROJECT>/project.json --stage designs --only <CODE>
    ```
 4. Every option goes to `qc-reviewer` (`character_design`). Failed options get targeted repairs, at most 3 attempts each.
 5. For N = 3, compare the QC-passed options and recommend one. Give 2–3 reasons, each citing a card fact (for example "brows straight and strong as the card says; option B's are arched"). Write the pick to `design-freeze.json` with the reasons. A person confirms it at G1.
+
+
+## When a picture fails 3/3
+
+Do not edit code or recipes. Read the failed QC rows and the picture, then write a prompt note for that picture (`scripts/production/prompt-note.ts --project <ID> --target <slot> --note ... --reason ... --evidence ...`) and re-run only it. Follow `Skill(eros:prompt-image)`, "four levels". After 2 rounds of notes, report it with the evidence.
 
 ## Report
 

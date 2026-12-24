@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { locationStoryContext, propStoryContext, sceneStoryContext } from "./story-context.ts";
-import { framingGuide, isCloseShot, isVehicleProp, storyboardBrief, VEHICLE_LETTERING_LINE, windowLine } from "./storyboard-brief.ts";
+import { exteriorSkyLine, framingGuide, isCloseShot, isVehicleProp, storyboardBrief, VEHICLE_LETTERING_LINE, windowLine, setDressingFor } from "./storyboard-brief.ts";
 import { isPlaceholderFact, meaningfulFacts, propRequiresVisibleText, splitCostumeGarments } from "../qc/entity-binding.ts";
 import {
   builtPromptSchema,
@@ -65,7 +65,8 @@ function styleLine(project: ProjectFixture): string {
   return `${project.filmStyle.vocabulary}${forbid}`;
 }
 
-export function ownWords(character: { presentation: string }): { subject: "She" | "He"; possessive: "her" | "his" } {
+export function ownWords(character: { presentation: string; gender?: string }): { subject: "She" | "He"; possessive: "her" | "his" } {
+  if (character.gender) return /\b(man|boy)$/.test(character.gender) ? { subject: "He", possessive: "his" } : { subject: "She", possessive: "her" };
   return /\b(man|boy|male)\b/i.test(character.presentation)
     ? { subject: "He", possessive: "his" }
     : { subject: "She", possessive: "her" };
@@ -104,6 +105,17 @@ function finish(input: Omit<BuiltPrompt, never>): BuiltPrompt {
   return builtPromptSchema.parse(input);
 }
 
+/** The prompt notes for these slot ids (project.promptNotes, written by the plugin agent after QC failures). */
+export function promptNotesFor(project: ProjectFixture, targets: string[]): string[] {
+  return (project.promptNotes ?? []).filter((entry) => targets.includes(entry.target)).map((entry) => entry.note.trim());
+}
+
+/** finish(), plus this picture's prompt notes appended as director's notes. */
+function withNotes(project: ProjectFixture, targets: string[], input: Omit<BuiltPrompt, never>): BuiltPrompt {
+  const notes = promptNotesFor(project, targets);
+  return finish(notes.length ? { ...input, text: `${input.text}\nDirector's notes for this picture (they override anything above that conflicts): ${notes.join(" ")}` } : input);
+}
+
 /** Same framing for every design option. A crop change is not a design option. */
 export const CANONICAL_PORTRAIT_COMPOSITION = "Head-and-shoulders portrait, centred, looking straight into the camera. A calm neutral expression. 85mm lens. Plain light grey background. Soft even light from the front. Eye level. The whole head is inside the frame.";
 
@@ -133,7 +145,7 @@ export const DESIGN_OPTIONS = [
 ] as const;
 
 /** Option text keeps the character card's hairstyle. It does not copy another character's hair. */
-export function designOptionsFor(character: { hair: string; presentation: string }): Array<{ id: string; label: string; variation: string }> {
+export function designOptionsFor(character: { hair: string; presentation: string; ageYears?: number }): Array<{ id: string; label: string; variation: string }> {
   const hair = character.hair.trim();
   const { possessive } = ownWords(character);
   const short = /\bshort\b/i.test(hair);
@@ -148,9 +160,11 @@ export function designOptionsFor(character: { hair: string; presentation: string
         { id: "waves-tucked-own-right", label: `Hair tucked on ${possessive} own right`, variation: `Unspecified design only: the hair is tucked behind ${possessive} own right ear so the other cheek stays visible. Brows are a little fuller but still natural. No makeup and no jewellery.` },
         { id: "looser-wave-ends", label: "Fuller hair ends", variation: "Unspecified design only: the ends sit a little fuller and the part is centred. Brows are finer and natural. No makeup and no jewellery." },
       ];
+  // "Natural adult shape" on an 8-year-old's card asked the model for an adult face.
+  const child = typeof character.ageYears === "number" && character.ageYears < 16;
   return options.map((option) => ({
     ...option,
-    variation: `${option.variation} Keep this hairstyle unchanged: ${hair}.`,
+    variation: `${child ? option.variation.replace("a natural adult shape", "a natural child's shape for the age") : option.variation} Keep this hairstyle unchanged: ${hair}.`,
   }));
 }
 
@@ -174,7 +188,7 @@ export function buildCharacterFromUploadPrompt(project: ProjectFixture, characte
     "One person. No text and no watermark.",
     styleLine(project),
   ].filter(Boolean).join(" ");
-  return finish({
+  return withNotes(project, [`${character.code}:design`], {
     recipeId: "character_from_upload",
     recipeVersion: RECIPE_VERSION,
     text,
@@ -190,7 +204,9 @@ export function buildCharacterFromUploadPrompt(project: ProjectFixture, characte
 export function buildCharacterFacePrompt(project: ProjectFixture, character: Character, imageSize: ImageSize, concept = 1): BuiltPrompt {
   const option = designOptionsFor(character)[concept - 1] ?? designOption(concept);
   const { subject } = ownWords(character);
-  const presentationLine = /\b(man|boy|male)\b/i.test(character.presentation)
+  const presentationLine = character.gender
+    ? `${subject} is ${/\b(man|boy)$/.test(character.gender) ? "male" : "female"}.`
+    : /\b(man|boy|male)\b/i.test(character.presentation)
     ? `${subject} is male.`
     : /\b(woman|girl|female)\b/i.test(character.presentation)
       ? `${subject} is female.`
@@ -199,10 +215,12 @@ export function buildCharacterFacePrompt(project: ProjectFixture, character: Cha
     ? `Keep ${character.hair}. Do not lengthen the cut or add long hair. Do not tuck hair behind the ear.`
     : "";
   const text = [
-    `A portrait photograph of ${character.name}, a ${character.build} ${character.ageYears}-year-old ${character.presentation}.`,
+    character.gender
+      ? `A portrait photograph of ${character.name}, ${/^(8|11|18)$|^8\d$/.test(String(character.ageYears)) ? "an" : "a"} ${character.ageYears}-year-old ${character.gender}. Build: ${character.build}.`
+      : `A portrait photograph of ${character.name}, a ${character.build} ${character.ageYears}-year-old ${character.presentation}.`,
     presentationLine,
     hairGuard,
-    `${character.faceShape} face, ${character.eyes}, ${character.skinTone} skin, ${character.hair}.`,
+    `${/\bface\b/i.test(character.faceShape) ? character.faceShape : `${character.faceShape} face`}, ${character.eyes}, ${/\bskin\b/i.test(character.skinTone) ? character.skinTone : `${character.skinTone} skin`}, ${character.hair}.`,
     marksFacingCamera(character),
     character.appearance,
     CANONICAL_PORTRAIT_COMPOSITION,
@@ -211,7 +229,7 @@ export function buildCharacterFacePrompt(project: ProjectFixture, character: Cha
     `${character.name} is alone. No text, no logo, no watermark, no extra person. Do not change age, skin tone, face shape, eyes, the recorded hairstyle, build, or the own-side mark.`,
     styleLine(project),
   ].filter(Boolean).join(" ");
-  return finish({
+  return withNotes(project, [`${character.code}:design`], {
     recipeId: "character_face",
     recipeVersion: RECIPE_VERSION,
     text,
@@ -290,7 +308,7 @@ export function buildReferenceSheetPrompt(
     "Plain light grey background. Even studio light. No scene, no costume, no expression change, no text, no watermark.",
     styleLine(project),
   ].join(" ");
-  return finish({
+  return withNotes(project, views.map((v) => `${character.code}:view:${v}`), {
     recipeId: "character_reference_sheet",
     recipeVersion: RECIPE_VERSION,
     text,
@@ -354,7 +372,7 @@ export function buildExpressionSetPrompt(project: ProjectFixture, character: Cha
     "No costume change, no text, no watermark.",
     styleLine(project),
   ].join(" ");
-  return finish({
+  return withNotes(project, expressions.map((e) => `${character.code}:expr:${e}`), {
     recipeId: "expression_set",
     recipeVersion: RECIPE_VERSION,
     text,
@@ -369,7 +387,9 @@ export function buildExpressionSetPrompt(project: ProjectFixture, character: Cha
 
 export function buildCostumePrompt(project: ProjectFixture, character: Character, costume: Costume, imageSize: ImageSize, references: PromptReference[]): BuiltPrompt {
   const accessories = costume.accessories
-    .map((item) => `${item.description} on ${ownWords(character).possessive} own ${item.ownSide} side, which is ${screenSideWhenFacingCamera(item.ownSide)}`)
+    .map((item) => item.ownSide === "left" || item.ownSide === "right"
+      ? `${item.description} on ${ownWords(character).possessive} own ${item.ownSide} side, which is ${screenSideWhenFacingCamera(item.ownSide)}`
+      : item.description)
     .join("; ");
   const text = [
     referenceLines(references),
@@ -379,7 +399,7 @@ export function buildCostumePrompt(project: ProjectFixture, character: Character
     "Plain light grey background. Even studio light. Sharp cloth texture. One person. No text and no watermark.",
     styleLine(project),
   ].join(" ");
-  return finish({
+  return withNotes(project, [costume.code, `${character.code}:costume:${costume.code}`], {
     recipeId: "costume_design",
     recipeVersion: RECIPE_VERSION,
     text,
@@ -412,20 +432,58 @@ export function buildCostumeEditPrompt(project: ProjectFixture, change: string, 
   });
 }
 
+/** First clause of a description, at most about 120 characters (for listing several objects in one line). */
+function shortDescription(text: string): string {
+  const first = text.split(/;\s*/)[0]!.trim();
+  return first.length > 120 ? `${first.slice(0, 117).replace(/\s+\S*$/, "")}…` : first;
+}
+
+/**
+ * A set piece (a fallen tree, a train) is too big for a tabletop: on a grey studio surface the model shrinks it
+ * into a miniature diorama. It is photographed full size, in its place, with nothing the card does not name.
+ */
+function buildSetPiecePrompt(project: ProjectFixture, prop: Prop): string {
+  const location = prop.home ? project.locations.find((entry) => prop.home!.startsWith(`${entry.code}:`)) : undefined;
+  const where = prop.home?.replace(/^[A-Z][A-Z0-9_]+:\s*/, "");
+  return [
+    `A real photograph of one full-size ${prop.name}: ${prop.description}.`,
+    meaningfulFacts([prop.material, prop.colour]).length ? `Material and colour: ${meaningfulFacts([prop.material, prop.colour]).join(", ")}.` : "",
+    where ? `It is shown where it belongs${location ? `, in ${location.name} (${shortDescription(location.description)})` : ""}: ${where}.` : "It is shown outdoors on plain open ground.",
+    ...propStoryContext(project, prop).promptLines.map((line) => line.replace(/^Setting: /, "It belongs to this story's world: ")),
+    "Real scale, photographed as a real object from a person's eye height, three-quarter view, the whole object in frame. Not a model, miniature, toy or diorama, and no base or cut-away ground block.",
+    "Nothing else is added: no people, no buildings, no signs, boards, place names, numbers or lettering, unless the description names them.",
+    isVehicleProp(prop) ? VEHICLE_LETTERING_LINE : "",
+    prop.sceneStates?.length ? `Show its normal state. These belong to other moments and are not in this picture: ${prop.sceneStates.join("; ")}.` : "",
+    "Soft even daylight, sharp focus, no watermark.",
+    styleLine(project),
+  ].filter(Boolean).join(" ");
+}
+
 export function buildPropPrompt(project: ProjectFixture, prop: Prop, imageSize: ImageSize): BuiltPrompt {
-  const text = [
+  const text = prop.staging === "set_piece" ? buildSetPiecePrompt(project, prop) : [
     `A studio photograph of one ${prop.name}: ${prop.description}.`,
     meaningfulFacts([prop.material, prop.colour]).length ? `Material and colour: ${meaningfulFacts([prop.material, prop.colour]).join(", ")}.` : "",
-    meaningfulFacts(prop.distinguishingDetails).length ? `Distinguishing details: ${meaningfulFacts(prop.distinguishingDetails).join("; ")}.` : "",
-    ...propStoryContext(project, prop).promptLines,
+    (() => {
+      const extra = meaningfulFacts(prop.distinguishingDetails).filter((d) => !prop.description.toLowerCase().includes(d.toLowerCase().replace(/\.$/, "")));
+      return extra.length ? `Distinguishing details: ${extra.join("; ")}.` : "";
+    })(),
+    // The story's place and period say what kind of object this is, never what is behind it:
+    // "Setting: a hill station" made Nano Banana paint the whole station (with a real station's name board).
+    ...propStoryContext(project, prop).promptLines.map((line) => line.replace(/^Setting: /, "It is an object from this story's world (that world is not shown): ")),
+    "Background: only the plain light grey surface and a plain grey backdrop; no place, scenery, building, sign, furniture or any other object.",
     isVehicleProp(prop) ? VEHICLE_LETTERING_LINE : "",
+    // Printed matter whose words the card does not give: text-like lines, too small to read, never invented words.
+    !propRequiresVisibleText(prop.description) && /\b(printed|notice|letter|sheet|poster|newspaper|form|document|certificate|ticket)\b/i.test(`${prop.name} ${prop.description}`)
+      ? "Its printed lines are small and blurred at this distance: they read as lines of print, with no legible words and no large lettering. Any stamp is a plain ink mark without readable letters."
+      : "",
+    prop.sceneStates?.length ? `Show its normal, undamaged state. These belong to other moments and are not in this picture: ${prop.sceneStates.join("; ")}.` : "",
     `Scale cue: ${prop.scaleCue}. The object is shown once, from a three-quarter angle slightly above, entirely inside the frame, on a plain light grey surface.`,
     propRequiresVisibleText(prop.description)
       ? "Soft even light, sharp focus, no duplicate object, no hands unless the scale cue requires one still hand. Show only the text or display content the description names, legibly; no other text, no watermark."
-      : "Soft even light, sharp focus, no duplicate object, no hands unless the scale cue requires one still hand, no text, no watermark.",
+      : `Soft even light, sharp focus, no duplicate object, no hands unless the scale cue requires one still hand, ${/\b(printed|notice|letter|sheet|poster|newspaper|form|document|certificate|ticket)\b/i.test(`${prop.name} ${prop.description}`) ? "no other text" : "no text"}, no watermark.`,
     styleLine(project),
   ].filter(Boolean).join(" ");
-  return finish({
+  return withNotes(project, [prop.code], {
     recipeId: "prop_design",
     recipeVersion: RECIPE_VERSION,
     text,
@@ -459,24 +517,34 @@ export function buildPropSheetPrompt(project: ProjectFixture, prop: Prop, imageS
   });
 }
 
-export function buildLocationPrompt(project: ProjectFixture, location: Location, imageSize: ImageSize): BuiltPrompt {
+/** One line per set-dressing prop: draw this exact object (its picture is attached) in its place. */
+export function setDressingLines(project: ProjectFixture, locationCode: string, references: PromptReference[]): string[] {
+  return setDressingFor(project, locationCode).map(({ prop, place }) => {
+    const ref = references.find((reference) => reference.role === "prop" && reference.purpose.includes(`(${prop.code})`));
+    return `${ref ? `Image ${ref.index} is the ${prop.name}` : `The ${prop.name}`} (${prop.description}): it belongs to this place and is always here: ${place}. Draw exactly this object: the same shape, material and colour as its picture, at real size; never a different design.`;
+  });
+}
+
+export function buildLocationPrompt(project: ProjectFixture, location: Location, imageSize: ImageSize, references: PromptReference[] = []): BuiltPrompt {
   const text = [
+    referenceLines(references),
     `A photograph of ${location.name}: ${location.description}.`,
     `Layout from the chosen camera position: ${location.layout.join(" ")}`,
     meaningfulFacts(location.architecture).length ? `Architectural details: ${meaningfulFacts(location.architecture).join(" ")}` : "",
     ...locationStoryContext(project, location).promptLines,
+    ...setDressingLines(project, location.code, references),
     "Neutral daylight for the location design, so the room's layout can be read. The room is empty: nobody is present.",
     "One single photograph from one viewpoint, filling the frame. Eye level, 24mm lens, deep focus.",
     "Do not make a sheet, grid, collage, or turnaround.",
     styleLine(project),
   ].join(" ");
-  return finish({
+  return withNotes(project, [location.code], {
     recipeId: "location_design",
     recipeVersion: RECIPE_VERSION,
     text,
     aspectRatio: "16:9",
     imageSize,
-    references: [],
+    references,
     mustChange: ["Establish the physical location."],
     mustRemain: ["Layout, furniture, windows, doors, and architecture."],
     qcItems: [...TECHNICAL, { item: "single_viewpoint", mustPass: true, kind: "composition" }, { item: "layout_match", mustPass: true, kind: "continuity" }, { item: "no_people", mustPass: true, kind: "composition" }],
@@ -513,6 +581,7 @@ export function buildSceneKeyPrompt(project: ProjectFixture, location: Location,
   const text = [
     referenceLines(references),
     `Image 1 is the location design of ${location.name}. Keep the same layout, furniture, windows, doors, and architecture.`,
+    ...setDressingLines(project, location.code, references),
     `This is a scene lighting key for ${scene.code}, not a new location. Time of day: ${scene.timeOfDay}.`,
     scene.setting === "interior" && location.intExt === "INT/EXT"
       ? `This scene plays INSIDE ${location.name}: show the main room inside, not the outside of the building. Image 1 shows the building; take its architecture, materials and period from it.`
@@ -521,13 +590,15 @@ export function buildSceneKeyPrompt(project: ProjectFixture, location: Location,
         : "",
     ...sceneStoryContext(project, scene).promptLines,
     `Key light: ${scene.lightDirection}. Practical lights: ${scene.practicalLights.join("; ")}. Colour temperature and palette: ${scene.colourTemperature}. Atmosphere: ${scene.atmosphere}.`,
-    scene.weather && !/not specified|where script implies|period weather/i.test(scene.weather) ? `Weather outside: ${scene.weather}; let it show at the windows.` : "",
+    scene.weather && !/not specified|where script implies|period weather/i.test(scene.weather)
+      ? scene.setting === "exterior" ? `Weather: ${scene.weather}.` : `Weather outside: ${scene.weather}; let it show at the windows.`
+      : "",
     "Relight completely for this scene: the daylight and colour of Image 1 are not this scene's light. Keep only its layout.",
-    windowLine(scene),
+    scene.setting === "exterior" ? exteriorSkyLine(scene) : windowLine(scene),
     "One photograph from the same viewpoint as Image 1. Nobody is present. No text and no watermark.",
     styleLine(project),
   ].join(" ");
-  return finish({
+  return withNotes(project, [scene.code], {
     recipeId: "scene_key",
     recipeVersion: RECIPE_VERSION,
     text,
@@ -554,8 +625,15 @@ export function buildStoryboardPrompt(project: ProjectFixture, shot: StoryboardS
     `Camera: ${shot.shotSize}, ${shot.cameraAngle}, ${shot.lens} lens${shot.camera ? `, ${shot.camera}` : ""}.`,
     `Composition: ${shot.composition} Screen position: ${shot.screenPosition}. Eyeline: ${shot.eyeline}.`,
     `The exact moment: ${shot.action}`,
+    brief.setLine,
     brief.peopleLine,
-    brief.props.length ? `Objects that must be visible and match their pictures: ${brief.props.map((prop) => prop.name).join(", ")}.` : "",
+    // Name plus a short description: the name alone ("lantern") let the model draw its own idea of one.
+    brief.props.length ? `Objects that must be visible and match their pictures: ${brief.props.map((prop) => prop.description ? `${prop.name} (${shortDescription(prop.description)})` : prop.name).join("; ")}.` : "",
+    // Where each object is: a lantern that lives on its hook stays on that hook unless the card puts it in a hand.
+    ...brief.props.filter((prop) => prop.placement).map((prop) => `Where ${/'s\b/.test(prop.name) ? "" : "the "}${prop.name} is in this instant: ${prop.placement}.`),
+    ...brief.props.filter((prop) => /\b(photo|photograph|picture|portrait|painting|poster)\b/i.test(`${prop.name} ${prop.description}`))
+      .map((prop) => `The ${prop.name} shows exactly the image in its prop picture (same people, pose, background and framing inside it); never a different picture.`),
+    ...brief.props.filter((prop) => prop.states.length).map((prop) => `State of the ${prop.name} at this point in the story: ${prop.states.join("; ")}. Show that state clearly; its shape, material and colour match its picture.`),
     brief.lightLine,
     // On close shots the scene key is sent as light only; the colour must still match it (SH006_02 came out warm
     // against a cool key, 41 RGB units off).
@@ -566,7 +644,7 @@ export function buildStoryboardPrompt(project: ProjectFixture, shot: StoryboardS
     "One clear instant. Do not change the shot size, lens, side of the frame, or action.",
     styleLine(project),
   ].filter(Boolean).join(" ");
-  return finish({
+  return withNotes(project, [shot.code], {
     recipeId: "storyboard_frame",
     recipeVersion: RECIPE_VERSION,
     text,

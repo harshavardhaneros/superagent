@@ -5,7 +5,7 @@ description: One image per expression named by this character's script. Each ima
 
 # expressions
 
-Read the story-driven expression set (`project.expressions`, for PRJ_1147 `fixtures/PRJ_1147_CALL/expressions.story.json`). Keep only the expressions the script needs. Do not add happy, sad, angry, surprised, fearful, or confused unless the fixture names them.
+Read the story-driven expression set (`project.expressions`, from `fixtures/<PROJECT>/expressions.story.json`). Keep only the expressions the script needs. Do not add happy, sad, angry, surprised, fearful, or confused unless the fixture names them.
 
 Each request is one expression with the accepted front and three-quarter views as identity references (their neutral expression is not to be copied). The close-up keeps the approved face and changes the expression only. A head tilt is required only when the shot says the head moves. Gaze is not a tilt.
 
@@ -22,6 +22,10 @@ Use this skill only after the character's reference views pass QC (under `g1_onl
 3. Measure the image, then ask qc-reviewer with the picture, references, and the **v2_simple** expression checklist (`character_identity`, `requested_expression_present`, plus CPU technical rows). Judge overall emotion presence — not tears, brow angle, or mouth micro-details.
 4. Repair with the capped ladder. Preserve the failed image.
 5. Leave approval pending. Do not start costumes.
+
+## Where the expression list comes from
+
+A world hand-off has no expression list. Write `fixtures/<ID>/expressions.story.json` from the script: one `neutral` anchor per on-screen person, plus the faces the story needs, read from the breakdown's `[[MOOD: …]]` notes and the scene text (`01_breakdown/scenes/SC00N.json`). Give each entry `sceneEvidence` quoting the scene. Crowds and unseen voices get none. Rebuild the fixture afterwards.
 
 ## Rules
 

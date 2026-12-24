@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, it } from "node:test";
+import { expect } from "../helpers/expect.ts";
 import { getQcPacketForAsset } from "../../apps/production/src/qc/get-qc-packet-for-asset.ts";
 import { assertPacketIdentityMatchesAsset, QcPacketIdentityError } from "../../apps/production/src/qc/qc-packet-identity-validation.ts";
 import { buildImageChecklist } from "../../apps/production/src/qc/checklist-v2.ts";

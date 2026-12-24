@@ -87,6 +87,8 @@ export const identifyingMarkSchema = z.object({
   ownSide: z.enum(["left", "right", "center", "unspecified"]),
   placement: z.string().min(3),
   fromScene: z.string().min(3).optional(),
+  /** Last scene the mark is visible in (inclusive). Unset with fromScene set: to the end of the film. */
+  untilScene: z.string().min(3).optional(),
 });
 
 export const characterSchema = z.object({
@@ -103,6 +105,16 @@ export const characterSchema = z.object({
   marks: z.array(identifyingMarkSchema),
   appearance: z.string().min(8),
   personality: z.array(z.string().min(2)).optional(),
+  /** Marks that begin or end at a scene (an injury, a bandage). Never drawn on the design, views or expressions. */
+  sceneMarks: z.array(identifyingMarkSchema).optional(),
+  /** Pronouns and the portrait's first line ("a 29-year-old woman"). From the card or the voice brief. */
+  gender: z.enum(["woman", "man", "girl", "boy", "teenage girl", "teenage boy"]).optional(),
+  /** Worn in every look ("brass whistle on a red cord, never removed"): added to each costume picture. */
+  signatureAccessories: z.array(z.object({ description: z.string().min(3), ownSide: z.enum(["left", "right", "center", "unspecified"]) })).optional(),
+  /** "unseen": heard only (a radio voice). No images are made for an unseen character. */
+  appears: z.enum(["on_screen", "unseen"]).optional(),
+  /** A crowd (passengers, workers). No identity images: frames show them as unnamed people in their group look. */
+  group: z.boolean().optional(),
   /** Harsha doc WP2: hero cards get best-of-3 designs. Unset means "on screen in 3 or more scenes and not a variant". */
   hero: z.boolean().optional(),
   /** Code of the character this one is a younger or older self of; a variant keeps the parent's fixed features. */
@@ -138,8 +150,19 @@ export const propSchema = z.object({
   colour: z.string().min(2),
   scaleCue: z.string().min(3),
   distinguishingDetails: z.array(z.string().min(3)).min(1),
+  /** Later or earlier states ("red glass cracked from SC005 on"). The prop picture shows the normal state. */
+  sceneStates: z.array(z.string().min(3)).optional(),
   sceneCodes: z.array(z.string().min(3)).optional(),
   continuityNotes: z.string().min(8).optional(),
+  /**
+   * How the prop lives in the story (written by the shot planner in shotlist.json propPlan):
+   * - hand: carried or used by a person; it moves with them;
+   * - set_dressing: belongs to a location and stays where it is put (a lantern on its hook, a photo on the desk);
+   * - set_piece: too big to carry (a fallen tree, a train); pictured full size in its place, never as a tabletop object.
+   */
+  staging: z.enum(["hand", "set_dressing", "set_piece"]).optional(),
+  /** Where the prop normally is, when it is not in someone's hand ("LOC_SIGNAL_CABIN: on its hook on the wall beside the door, inside"). */
+  home: z.string().min(8).optional(),
 });
 
 export const locationSchema = z.object({
@@ -162,6 +185,8 @@ export const sceneKeyBriefSchema = z.object({
   code: z.string().min(3),
   purpose: z.string().min(8).optional(),
   locationCode: z.string().min(3),
+  /** "INT. SIGNAL CABIN - NIGHT - INTERCUT WITH RAILWAY TRACK": shots of this scene may also be at these locations. */
+  intercutLocationCodes: z.array(z.string().min(3)).optional(),
   characterCodes: z.array(z.string()).optional(),
   costumeCodes: z.array(z.string()).optional(),
   propCodes: z.array(z.string()).optional(),
@@ -230,6 +255,10 @@ export const storyboardShotSchema = z.object({
   extras: z.array(z.string().min(3)).optional(),
   /** Script lines or brief rows the shot is taken from. */
   sourceNotes: z.string().optional(),
+  /** Which way the camera looks inside the set, so fixed things land on the right side ("faces the track-side windows: desk screen-left, door screen-right"). */
+  cameraFacing: z.string().min(8).optional(),
+  /** Where every prop of the shot is in this instant, "CODE: where" ("PROP_SIGNAL_LANTERN: hanging lit on its hook on the wall beside the door, inside the cabin"). */
+  propPlacements: z.array(z.string().min(8)).optional(),
 });
 
 export const keyframeRequestSchema = z.object({
@@ -258,6 +287,21 @@ export const projectFixtureSchema = z.object({
   props: z.array(propSchema),
   locations: z.array(locationSchema),
   scenes: z.array(sceneKeyBriefSchema),
+  /**
+   * Per-picture prompt notes written by the plugin's agent after QC failures (fixtures/<ID>/prompt-notes.json).
+   * target is the slot id: CODE:design, CODE:view:<view>, CODE:expr:<id>, a costume, prop, location, scene or shot code.
+   * Data, not code: the agent adjusts one picture's prompt without changing the recipes.
+   */
+  promptNotes: z.array(z.object({
+    target: z.string().min(2),
+    note: z.string().min(8),
+    reason: z.string().min(8),
+    evidence: z.string().optional(),
+    addedBy: z.string().optional(),
+    at: z.string().optional(),
+  })).optional(),
+  /** Reference views per character; default front, three-quarter, profile, back. */
+  referenceViews: z.array(z.string().min(3)).optional(),
   shots: z.array(storyboardShotSchema),
   keyframes: z.array(keyframeRequestSchema),
   /** Frozen world-handoff binding when the project is built from a production hand-off package. */

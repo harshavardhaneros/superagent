@@ -75,5 +75,21 @@ export function buildPropSemanticItems(input: {
           referenceAssetIds: [],
           unavailableReason: "Scale is not required for this prop image; item is not applicable.",
         },
+    // The picture is a reference of ONE object. The fallen-tree prop passed as a miniature diorama with a station,
+    // a bench and a real station's name board; the margin/corner pixel checks cannot see that.
+    ...(prop ? [{
+      item: "prop_only_the_object",
+      description: prop.staging === "set_piece"
+        ? "A real, full-size object photographed in its place: not a model, miniature, toy or diorama on a base. Nothing is added that the card does not name: no buildings, signs, boards, place names, people or lettering, and no watermark."
+        : "Only this one object on a plain surface and backdrop: no scenery, building, sign, board, place name, furniture, person, other object, miniature diorama or lettering the card does not name, and no watermark.",
+      expected: prop.staging === "set_piece"
+        ? `${prop.name}, full size${prop.home ? `, where it belongs (${prop.home.replace(/^[A-Z][A-Z0-9_]+:\s*/, "")})` : ""}, with nothing added.`
+        : `${prop.name} alone on a plain surface.`,
+      source: `prop ${prop.code}`,
+      mustPass: true,
+      checkable: true,
+      kind: "composition" as const,
+      referenceAssetIds: [],
+    }] : []),
   ];
 }

@@ -54,10 +54,14 @@ export interface RequiredExpression {
 
 /** Expressions from the World Bible, or shot/keyframe inference when no bible list exists. */
 export function requiredExpressions(project: ProjectFixture, character: Character): RequiredExpression[] {
-  if (project.worldHandoffBinding && !(project.expressions?.length) && project.projectId !== "PRJ_1147_CALL") {
+  // A world-handoff project's expressions come from its story list (expressions.story.json, expression-maker).
+  if (project.worldHandoffBinding && !(project.expressions?.length)) {
     return [];
   }
   const bible = (project.expressions ?? []).filter((entry) => entry.characterCode === character.code);
+  // The story list is the whole truth for a hand-off project: a character it leaves out has no expressions,
+  // rather than inferred ones that nothing will ever generate (which blocked that character's costume).
+  if (project.worldHandoffBinding && !bible.length) return [];
   if (bible.length) {
     return bible.map((entry) => ({
       id: entry.id,

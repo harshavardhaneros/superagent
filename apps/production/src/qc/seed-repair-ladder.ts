@@ -15,7 +15,7 @@ export function ensureRepairLadderForSlot(
   view: string,
 ): RepairLadderRecord {
   const projectDir = store.projectDir(projectId);
-  const slotKey = repairSlotKey(characterCode, view);
+  const slotKey = repairSlotKey(characterCode, view, "character_reference_sheet");
   const existing = readRepairLadder(projectDir, slotKey);
   if (existing?.entries.length) return existing;
   const ladder = initRepairLadder({

@@ -31,7 +31,7 @@ export interface RecordIndependentVerdictInput {
   reviewer: string;
   reviewerMode: SemanticReviewerMode;
   reviewerConfigurationId: string;
-  answers: Array<{ item: string; answer: "pass" | "fail" | "not_visible"; evidence: string; confidence: number }>;
+  answers: Array<{ item: string; answer: "pass" | "fail" | "not_visible"; evidence: string; confidence: number; repair?: string }>;
   aspectRatio?: string;
   expressionId?: string;
   referenceView?: string;

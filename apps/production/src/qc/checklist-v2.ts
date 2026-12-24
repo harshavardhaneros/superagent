@@ -1,3 +1,5 @@
+import { isLowKeyLight } from "../image/low-key-grade.ts";
+import { setDressingFor } from "../prompts/storyboard-brief.ts";
 import { locationStoryContext, propStoryContext, sceneStoryContext } from "../prompts/story-context.ts";
 import type { DeliverableType, ProjectFixture } from "../schemas.ts";
 import { buildCharacterDesignSemanticItems } from "./character-design-checklist.ts";
@@ -148,7 +150,7 @@ export function buildImageChecklist(input: {
       // Margin/corner contrast heuristics are built for plain-background studio images. On a
       // photographic environment (roof lines, window frames, wires) they misfire, so they are
       // advisory there and the reviewer's visual no-text check below decides.
-      : (PHOTOGRAPHIC_ENVIRONMENT.has(input.deliverableType) || PHOTOGRAPHIC_FRAME.has(input.deliverableType)) && (entry.item === "no_unwanted_text" || entry.item === "no_watermark")
+      : (PHOTOGRAPHIC_ENVIRONMENT.has(input.deliverableType) || PHOTOGRAPHIC_FRAME.has(input.deliverableType) || VISUALLY_JUDGED_PROP.has(input.deliverableType)) && (entry.item === "no_unwanted_text" || entry.item === "no_watermark")
         ? false
         : entry.mustPass,
     checkable: entry.item === "colour_match" ? approved(input.references, "scene_key").length > 0 : true,
@@ -173,6 +175,8 @@ export function buildImageChecklist(input: {
 }
 
 const PHOTOGRAPHIC_ENVIRONMENT = new Set<string>(["location_design", "scene_key"]);
+/** Prop pictures: the reviewer's prop_only_the_object row judges text and watermarks; pixel flags only advise. */
+const VISUALLY_JUDGED_PROP = new Set<string>(["prop_reference"]);
 /** Full film frames: the margin/corner heuristics are advisory; the frame's own text item decides (a phone screen may be required text). */
 const PHOTOGRAPHIC_FRAME = new Set<string>(["storyboard_frame", "keyframe_first", "keyframe_middle", "keyframe_last", "frame_patch"]);
 
@@ -346,9 +350,26 @@ function checklistFor(
     ];
   }
 
+  // The set's own objects must be the accepted props, in their place: the set is sent with every frame.
+  const dressing = location ? setDressingFor(project, location.code) : [];
+  const dressingRow = dressing.length && (type === "location_design" || type === "scene_key")
+    ? [item(
+      "set_dressing_matches_props",
+      "Every object that belongs to this place is present, in its place, and is the same object as its prop picture (shape, material, colour). A different design of the object (e.g. a black box lamp instead of a brass globe lantern) fails. An object the scene's own light leaves too dark to make out is a pass, never not_visible: judge what the light shows.",
+      dressing.map(({ prop, place }) => `${prop.name}: ${place}`).join("; "),
+      `location ${location!.code} set dressing`,
+      true,
+      "continuity",
+      propIds.length > 0,
+      propIds,
+      propIds.length ? undefined : "The set-dressing prop pictures are not attached.",
+    )]
+    : [];
+
   if (type === "location_design" || type === "location_reference_sheet") {
     return [
       ...buildLocationSemanticItems({ location, scene, locationIds, sceneIds }),
+      ...dressingRow,
       ...storyItem("location_story_consistency", location ? locationStoryContext(project, location).expected : "", location ? `location ${location.code} + project setting/period` : "location card", locationIds),
     ];
   }
@@ -356,6 +377,21 @@ function checklistFor(
   if (type === "scene_key") {
     return [
       ...buildSceneKeySemanticItems({ location, scene, shot, locationIds, sceneIds, identityIds, propIds }),
+      ...dressingRow,
+      // A one-source scene ("almost black, only the flame") must be dark in its key: every frame takes the key's
+      // light. SC003's first key showed a readable room in neutral fill and its frame copied that fill 6 times.
+      ...(scene && isLowKeyLight(`${scene.lightDirection} ${scene.colourTemperature} ${scene.practicalLights.join(" ")}`)
+        ? [item(
+          "low_key_darkness",
+          "The scene is lit by one small source only: the picture is dark. Only what that source reaches is lit, in its colour; the rest of the room is near-black, its shapes barely readable. An evenly readable room, or any neutral, blue or daylight fill, fails.",
+          `${scene.colourTemperature} ${scene.lightDirection}`,
+          `scene ${scene.code} light`,
+          true,
+          "lighting",
+          true,
+          sceneIds,
+        )]
+        : []),
       ...storyItem("scene_story_consistency", scene ? sceneStoryContext(project, scene).expected : "", scene ? `scene ${scene.code} + project setting/period` : "scene card", sceneIds),
     ];
   }

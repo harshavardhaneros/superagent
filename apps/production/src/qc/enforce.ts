@@ -329,7 +329,8 @@ function answersFor(
 export function overruleAdvisoryTextFlags<T extends { item: string; answer: string; mustPass?: boolean; evidence: string }>(answers: T[]): T[] {
   // Shot frames (storyboard, keyframes) judge text and watermarks in storyboard_text.
   const visual = answers.find((answer) => answer.item === "no_visible_text_or_watermark")
-    ?? answers.find((answer) => answer.item === "storyboard_text");
+    ?? answers.find((answer) => answer.item === "storyboard_text")
+    ?? answers.find((answer) => answer.item === "prop_only_the_object");
   if (!visual || visual.answer !== "pass") return answers;
   return answers.map((answer) =>
     (answer.item === "no_unwanted_text" || answer.item === "no_watermark") && answer.mustPass === false && answer.answer === "fail"

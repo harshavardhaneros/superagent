@@ -109,7 +109,7 @@ test("1. Initial generation passes QC; no repair ladder entries beyond pass", as
     maxAttempts: 4,
   }, deps);
   assert.equal(result.assets[0]?.qcStatus, "pass");
-  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "front"));
+  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "front", "character_reference_sheet"));
   assert.equal(ladder?.phase, "qc_passed");
   assert.equal(ladder?.completedAttempts, 1);
 });
@@ -125,7 +125,7 @@ test("2–7. Watermark fail then targeted regenerations until pass or cap", asyn
     authorizeRepair: true,
     maxAttempts: 3,
   }, deps);
-  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "three_quarter"));
+  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "three_quarter", "character_reference_sheet"));
   assert.ok(ladder);
   assert.ok(ladder!.completedAttempts >= 2);
   assert.ok(attempts() <= 3);
@@ -157,7 +157,7 @@ test("8–10. Repair history lists versions; pass enables approval eligibility",
   const { deps, store } = tools((n) => (n < 3 ? watermarkPng() : refPassPng()));
   const design = saveDesign(store);
   await runReferenceSheet({ project, characterCode: "CHAR_KAVYA", identityAssetId: design.assetId, views: ["back"], authorizeRepair: true, maxAttempts: 4 }, deps);
-  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "back"));
+  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "back", "character_reference_sheet"));
   assert.ok((ladder?.entries.length ?? 0) >= 3);
   const latest = store.getAsset(project.projectId, ladder!.entries.at(-1)!.assetId);
   assert.equal(latest.qcStatus, "pass");
@@ -201,6 +201,19 @@ test("12. Seed ladder for existing failure without rewriting qc.json", () => {
   assert.equal(ladder.phase, "repair_eligible");
 });
 
+test("12b. Seeding a slot whose ladder already has history returns that ladder unchanged", async () => {
+  const { deps, store } = tools((n) => (n < 2 ? watermarkPng() : refPassPng()));
+  const design = saveDesign(store);
+  await runReferenceSheet({ project, characterCode: "CHAR_KAVYA", identityAssetId: design.assetId, views: ["three_quarter"], authorizeRepair: true, maxAttempts: 3 }, deps);
+  const projectDir = store.projectDir(project.projectId);
+  const key = repairSlotKey("CHAR_KAVYA", "three_quarter", "character_reference_sheet");
+  const before = readRepairLadder(projectDir, key);
+  assert.ok((before?.entries.length ?? 0) >= 2);
+  const seeded = ensureRepairLadderForSlot(store, project.projectId, "CHAR_KAVYA", "three_quarter");
+  assert.deepEqual(seeded.entries, before!.entries);
+  assert.equal(readRepairLadder(projectDir, key)?.completedAttempts, before!.completedAttempts);
+});
+
 test("17. Hard watermark failure cannot be creatively accepted", () => {
   const store = new FileAssetStore(mkdtempSync(join(tmpdir(), "ll-repair-")));
   const design = saveDesign(store);
@@ -240,18 +253,21 @@ test("6–7. All watermark failures exhaust ladder with unsupported patch record
     authorizeRepair: true,
     maxAttempts: 3,
   }, deps);
-  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "profile"));
+  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "profile", "character_reference_sheet"));
   assert.equal(attempts(), 3);
   assert.equal(ladder?.phase, "repair_exhausted");
   assert.ok(ladder!.entries.every((e) => e.repairAction === "initial" || e.repairAction === "revise_prompt_or_references"));
   assert.equal(ladder!.entries.some((e) => e.repairAction === "unsupported_patch"), false);
   const lastAsset = store.getAsset(project.projectId, ladder!.entries.at(-1)!.assetId);
-  assert.equal(lastAsset.workflowState, "needs_person");
+  // The Last Letter uses lookDevApprovalGate "g1_only": after Gate 1 nothing is parked for a person.
+  // At the cap the image stays failed, but its workflow state resolves to "clear".
+  assert.equal(lastAsset.qcStatus, "fail");
+  assert.equal(lastAsset.workflowState, "clear");
 });
 
-test("13. Missing semantic QC does not trigger repair as definitive failure", async () => {
+function offlineSemanticDeps() {
   const store = new FileAssetStore(mkdtempSync(join(tmpdir(), "ll-repair-")));
-  const design = saveDesign(store);
+  let calls = 0;
   const deps = {
     store,
     provider: {
@@ -259,18 +275,40 @@ test("13. Missing semantic QC does not trigger repair as definitive failure", as
       modelId: "gemini-nano-banana-3",
       mock: true,
       async generate(request: ImageRequest): Promise<ImageResponse> {
+        calls += 1;
         return { modelId: "gemini-nano-banana-3", mimeType: "image/png", bytes: watermarkPng(), referenceAssetIds: request.references.map((r) => r.assetId) };
       },
     },
     imageSize: "1K" as const,
     semanticReviewer: async () => ({ runtimeReady: false, instruction: "offline", answers: [] }),
   };
-  const result = await runReferenceSheet({ project, characterCode: "CHAR_KAVYA", identityAssetId: design.assetId, views: ["front"], authorizeRepair: true, maxAttempts: 4 }, deps);
-  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "front"));
+  return { deps, store, calls: () => calls };
+}
+
+test("13. Missing semantic QC does not trigger repair as definitive failure (per-asset approval gate)", async () => {
+  const perAsset = { ...project, lookDevApprovalGate: "per_asset" as const };
+  const { deps, store, calls } = offlineSemanticDeps();
+  const design = saveDesign(store);
+  const result = await runReferenceSheet({ project: perAsset, characterCode: "CHAR_KAVYA", identityAssetId: design.assetId, views: ["front"], authorizeRepair: true, maxAttempts: 4 }, deps);
+  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "front", "character_reference_sheet"));
   assert.equal(result.assets[0]?.qcStatus, "fail");
+  assert.equal(calls(), 1);
   assert.equal(ladder?.phase, "needs_person");
   assert.equal(ladder?.completedAttempts, 1);
   assert.equal(ladder?.entries.length, 1);
+});
+
+test("13b. Under g1_only, a failing view with missing semantic QC is repaired to the 3-attempt cap, never parked", async () => {
+  const { deps, store, calls } = offlineSemanticDeps();
+  const design = saveDesign(store);
+  const result = await runReferenceSheet({ project, characterCode: "CHAR_KAVYA", identityAssetId: design.assetId, views: ["front"], authorizeRepair: true, maxAttempts: 4 }, deps);
+  const ladder = readRepairLadder(store.projectDir(project.projectId), repairSlotKey("CHAR_KAVYA", "front", "character_reference_sheet"));
+  assert.equal(result.assets.at(-1)?.qcStatus, "fail");
+  assert.equal(calls(), 3, "requested maxAttempts 4 is capped at 3");
+  assert.equal(ladder?.phase, "repair_exhausted");
+  assert.equal(ladder?.completedAttempts, 3);
+  const lastAsset = store.getAsset(project.projectId, ladder!.entries.at(-1)!.assetId);
+  assert.equal(lastAsset.workflowState, "clear");
 });
 
 test("15–16. Concurrent repair rejected while inFlight", async () => {

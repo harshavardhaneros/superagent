@@ -1,3 +1,4 @@
+import { usesDesignFreeze } from "./prj-1147-reference-view-validation.ts";
 import { createHash } from "node:crypto";
 import { expectedAspectRatioForDeliverable } from "./entity-binding.ts";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -136,7 +137,7 @@ export function prepareReQcEvaluation(input: {
     return { ...base, status: "blocked_missing_reference", statusReason: "Asset type requires reference assets but none are attached." };
   }
   if (
-    input.project.projectId === "PRJ_1147_CALL"
+    usesDesignFreeze(input.store, input.project)
     && input.asset.deliverableType === "character_reference_sheet"
     && input.asset.entityCode
   ) {
